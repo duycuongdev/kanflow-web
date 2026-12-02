@@ -10,6 +10,7 @@ import Chip from '@mui/material/Chip'
 import Stack from '@mui/material/Stack'
 import LinearProgress from '@mui/material/LinearProgress'
 import Divider from '@mui/material/Divider'
+import Alert from '@mui/material/Alert'
 import Table from '@mui/material/Table'
 import TableHead from '@mui/material/TableHead'
 import TableBody from '@mui/material/TableBody'
@@ -48,6 +49,28 @@ export default function BillingTab() {
 
   return (
     <Box sx={{ maxWidth: 920, mx: 'auto', display: 'flex', flexDirection: 'column', gap: 3 }}>
+      {sub.needsRenewalReminder && (
+        <Alert
+          severity="warning"
+          sx={{ borderRadius: 3, alignItems: 'center' }}
+          action={
+            <Button
+              size="small"
+              variant="contained"
+              color="warning"
+              onClick={() => dispatch(openUpgradeModal())}
+              sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}
+            >
+              {t('billing.renewNowBtn')}
+            </Button>
+          }
+        >
+          {sub.cancelAtPeriodEnd
+            ? t('billing.canceledGraceNotice', { days: sub.daysRemaining })
+            : t('billing.payosRenewalReminder', { days: sub.daysRemaining })}
+        </Alert>
+      )}
+
       <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3 }}>
         <Box sx={{
           display: 'flex',
@@ -76,6 +99,13 @@ export default function BillingTab() {
                   : t('billing.lifetimeAccessDesc'))
                 : t('billing.freePlanSummary')}
             </Typography>
+            {sub.isPro && sub.endDate && (
+              <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.4 }}>
+                {sub.autoRenew
+                  ? t('billing.autoRenewActiveNote')
+                  : t('billing.manualRenewalPayosNote')}
+              </Typography>
+            )}
           </Box>
 
           <Button

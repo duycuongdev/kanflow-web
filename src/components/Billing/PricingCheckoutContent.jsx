@@ -231,7 +231,7 @@ export default function PricingCheckoutContent({
       navigate('/login')
       return
     }
-    const provider = currency === 'VND' ? 'payos' : 'lemonsqueezy'
+    const provider = currency === 'VND' ? 'payos' : (plansData?.providers?.activeIntlProvider || 'intl')
     setCreatingCheckout(true)
     try {
       const res = await createCheckoutAPI({
@@ -252,7 +252,7 @@ export default function PricingCheckoutContent({
       }
 
       setCheckoutSession(res)
-      if (res.mode === 'live' && res.checkoutUrl && provider === 'lemonsqueezy') {
+      if (res.mode === 'live' && res.checkoutUrl && provider !== 'payos') {
         window.open(res.checkoutUrl, '_blank', 'noopener,noreferrer')
       }
     } catch {
