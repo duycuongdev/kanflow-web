@@ -8,15 +8,18 @@ import TabList from '@mui/lab/TabList'
 import TabPanel from '@mui/lab/TabPanel'
 import SecurityIcon from '@mui/icons-material/Security'
 import PersonIcon from '@mui/icons-material/Person'
+import WorkspacePremiumRoundedIcon from '@mui/icons-material/WorkspacePremiumRounded'
 import { Link, useLocation } from 'react-router-dom'
 import AccountTab from './AccountTab'
 import SecurityTab from './SecurityTab'
+import BillingTab from './BillingTab'
 import { useTranslation } from 'react-i18next'
 
 // Khai báo đống tabs ra biến const để dùng lại cho gọn
 const TABS = {
   ACCOUNT: 'account',
-  SECURITY: 'security'
+  SECURITY: 'security',
+  BILLING: 'billing'
 }
 
 function Settings() {
@@ -25,13 +28,15 @@ function Settings() {
   // Function đơn giản có nhiệm vụ lấy ra cái tab mặc định dựa theo url.
   const getDefaultTab = () => {
     if (location.pathname.includes(TABS.SECURITY)) return TABS.SECURITY
+    if (location.pathname.includes(TABS.BILLING)) return TABS.BILLING
     return TABS.ACCOUNT
   }
   // State lưu trữ giá trị tab nào đang active
   const [activeTab, setActiveTab] = useState(getDefaultTab())
 
   useEffect(() => {
-    setActiveTab(location.pathname.includes(TABS.SECURITY) ? TABS.SECURITY : TABS.ACCOUNT)
+    setActiveTab(getDefaultTab())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname])
 
   // https://mui.com/material-ui/react-tabs
@@ -57,10 +62,18 @@ function Settings() {
               iconPosition="start"
               component={Link}
               to="/settings/security" />
+            <Tab
+              label={t('settings.billing')}
+              value={TABS.BILLING}
+              icon={<WorkspacePremiumRoundedIcon />}
+              iconPosition="start"
+              component={Link}
+              to="/settings/billing" />
           </TabList>
         </Box>
         <TabPanel value={TABS.ACCOUNT} sx={{ pb: { xs: 'calc(80px + env(safe-area-inset-bottom, 0px))', sm: 3 } }}><AccountTab /></TabPanel>
         <TabPanel value={TABS.SECURITY} sx={{ pb: { xs: 'calc(80px + env(safe-area-inset-bottom, 0px))', sm: 3 } }}><SecurityTab /></TabPanel>
+        <TabPanel value={TABS.BILLING} sx={{ pb: { xs: 'calc(80px + env(safe-area-inset-bottom, 0px))', sm: 3 } }}><BillingTab /></TabPanel>
       </TabContext>
     </Container>
   )

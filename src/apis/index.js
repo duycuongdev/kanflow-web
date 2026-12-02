@@ -256,3 +256,50 @@ export const deleteScheduleEntryAPI = async (entryId) => {
   const response = await authorizedAxiosInstance.delete(`${API_ROOT}/v1/schedules/${entryId}`)
   return response.data
 }
+
+/** ================= Billing, Pro Plans, Coupons & Payments ================= */
+
+export const validateCouponAPI = async (data) => {
+  const response = await authorizedAxiosInstance.post(`${API_ROOT}/v1/billing/coupons/validate`, data)
+  return response.data
+}
+
+export const createCheckoutAPI = async (data) => {
+  const response = await authorizedAxiosInstance.post(`${API_ROOT}/v1/billing/checkout`, data)
+  return response.data
+}
+
+export const fetchOrderStatusAPI = async (orderId) => {
+  const response = await authorizedAxiosInstance.get(`${API_ROOT}/v1/billing/orders/${orderId}`)
+  return response.data
+}
+
+export const confirmDemoOrderAPI = async (orderId, action = 'complete') => {
+  const response = await authorizedAxiosInstance.post(`${API_ROOT}/v1/billing/orders/${orderId}/demo-confirm`, { action })
+  return response.data
+}
+
+export const fetchAdminBillingOverviewAPI = async () => {
+  const response = await authorizedAxiosInstance.get(`${API_ROOT}/v1/billing/admin/overview`)
+  return response.data
+}
+
+export const fetchAdminCouponsAPI = async () => {
+  const response = await authorizedAxiosInstance.get(`${API_ROOT}/v1/billing/admin/coupons`)
+  return response.data
+}
+
+export const createAdminCouponAPI = async (data) => {
+  const response = await authorizedAxiosInstance.post(`${API_ROOT}/v1/billing/admin/coupons`, data)
+  return response.data
+}
+
+export const updateAdminCouponAPI = async (couponId, data) => {
+  const response = await authorizedAxiosInstance.put(`${API_ROOT}/v1/billing/admin/coupons/${couponId}`, data)
+  return response.data
+}
+
+export const deleteAdminCouponAPI = async (couponId) => {
+  const response = await authorizedAxiosInstance.delete(`${API_ROOT}/v1/billing/admin/coupons/${couponId}`)
+  return response.data
+}

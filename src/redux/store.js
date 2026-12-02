@@ -4,6 +4,7 @@ import { userReducer } from './user/userSlice'
 import { activeCardReducer } from './activeCard/activeCardSlice'
 import { notificationsReducer } from './notifications/notificationsSlice'
 import { focusTimerReducer } from './focusTimer/focusTimerSlice'
+import { billingReducer } from './billing/billingSlice'
 
 
 /**
@@ -30,7 +31,8 @@ const reducers = combineReducers({
   activeCard: activeCardReducer,
   notifications: notificationsReducer,
   user: userReducer,
-  focusTimer: focusTimerReducer
+  focusTimer: focusTimerReducer,
+  billing: billingReducer
 })
 
 // thực hiện persist reducer

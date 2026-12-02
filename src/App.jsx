@@ -5,15 +5,20 @@ import Box from '@mui/material/Box'
 import CircularProgress from '@mui/material/CircularProgress'
 import { useSelector, useDispatch } from 'react-redux'
 import { selectCurrentUser, fetchCurrentUserAPI } from '~/redux/user/userSlice'
+import { fetchBillingPlansAPI, fetchMyBillingAPI, openUpgradeModal } from '~/redux/billing/billingSlice'
 import KanflowIcon from '~/components/Icons/KanflowIcon'
 import AiCopilotWidget from '~/components/AiCopilot/AiCopilotWidget'
 import FocusTimerTicker from '~/components/FocusTimer/FocusTimerTicker'
+import UpgradeProModal from '~/components/Billing/UpgradeProModal'
+import { socketIoInstance } from '~/socketClient'
 import { usePageLoadingSignal } from '~/utils/pageLoadingState'
 
 // Chỉ tải mã của route đang truy cập.
 const Board = lazy(() => import('~/pages/Boards/_id'))
 const Boards = lazy(() => import('~/pages/Boards/index.jsx'))
 const Home = lazy(() => import('~/pages/Home/Home'))
+const Pricing = lazy(() => import('~/pages/Pricing/index.jsx'))
+const CouponsAdmin = lazy(() => import('~/pages/Admin/CouponsAdmin'))
 const Auth = lazy(() => import('~/pages/Auth/Auth'))
 const AccountVerification = lazy(() => import('~/pages/Auth/AccountVerification'))
 const ForgotPassword = lazy(() => import('~/pages/Auth/ForgotPassword'))
@@ -123,12 +128,40 @@ function App() {
     }
   }, [dispatch, currentUserId, location.pathname])
 
+  // Đồng bộ bảng giá, gói Pro & lắng nghe sự kiện yêu cầu nâng cấp / cập nhật gói realtime
+  useEffect(() => {
+    dispatch(fetchBillingPlansAPI())
+  }, [dispatch])
+
+  useEffect(() => {
+    if (currentUserId) {
+      dispatch(fetchMyBillingAPI())
+    }
+  }, [dispatch, currentUserId])
+
+  useEffect(() => {
+    const handleProRequired = (e) => {
+      dispatch(openUpgradeModal(e?.detail?.feature || null))
+    }
+    const handleSubscriptionSocket = () => {
+      dispatch(fetchMyBillingAPI())
+      dispatch(fetchCurrentUserAPI())
+    }
+    window.addEventListener('KANFLOW_PRO_REQUIRED', handleProRequired)
+    socketIoInstance.on('BE_SUBSCRIPTION_UPDATED', handleSubscriptionSocket)
+    return () => {
+      window.removeEventListener('KANFLOW_PRO_REQUIRED', handleProRequired)
+      socketIoInstance.off('BE_SUBSCRIPTION_UPDATED', handleSubscriptionSocket)
+    }
+  }, [dispatch])
+
   return (
     <Suspense fallback={<PageLoading />}>
       <Routes>
         {/* Landing Page: khách chưa đăng nhập xem trang giới thiệu; đã đăng nhập tự chuyển vào /boards */}
         <Route path='/' element={currentUser ? <Navigate to='/boards/' replace={true} /> : <PageFade><Home /></PageFade>} />
         <Route path='/home' element={<PageFade><Home /></PageFade>} />
+        <Route path='/pricing' element={<PageFade><Pricing /></PageFade>} />
 
         {/* Protected Routes (Hiểu đơn giản trong dự án của chúng ta là những route chỉ cho truy cập sau khi đã login) */}
         <Route element={<ProtectedRoute user={currentUser} />}>
@@ -147,6 +180,10 @@ function App() {
           {/* User Settings */}
           <Route path='settings/account' element={<PageFade><Settings /></PageFade>} />
           <Route path='settings/security' element={<PageFade><Settings /></PageFade>} />
+          <Route path='settings/billing' element={<PageFade><Settings /></PageFade>} />
+
+          {/* Admin Coupons & Revenue Console */}
+          <Route path='admin/coupons' element={<PageFade><CouponsAdmin /></PageFade>} />
         </Route>
 
         {/* Authentication */}
@@ -161,6 +198,7 @@ function App() {
       </Routes>
       <AiCopilotWidget />
       <FocusTimerTicker />
+      <UpgradeProModal />
     </Suspense>
   )
 }
