@@ -37,6 +37,7 @@ import ExpandLessIcon from '@mui/icons-material/ExpandLess'
 
 import AppBar from '~/components/AppBar/AppBar'
 import { selectCurrentUser } from '~/redux/user/userSlice'
+import { selectIsPro, selectPlanLimits, openUpgradeModal } from '~/redux/billing/billingSlice'
 import { updateCardInBoard } from '~/redux/activeBoard/activeBoardSlice'
 import { updateCurrentActiveCard } from '~/redux/activeCard/activeCardSlice'
 import {
@@ -1384,6 +1385,8 @@ export default function Focus() {
   const focusTask = useSelector(selectFocusTask)
   const taskQueue = useSelector(selectFocusQueue)
   const currentUser = useSelector(selectCurrentUser)
+  const isPro = useSelector(selectIsPro)
+  const planLimits = useSelector(selectPlanLimits)
 
   // Quản lý dữ liệu Thẻ đang được chọn (để hiển thị và tương tác Checklist cả trong và ngoài Fullscreen)
   const [activeCardData, setActiveCardData] = useState(null)
@@ -1884,7 +1887,14 @@ export default function Focus() {
                 onSelectCard={(cId) => dispatch(selectCardFromQueue(cId))}
                 onRemoveCard={(cId) => dispatch(removeCardFromQueue(cId))}
                 onClearQueue={() => dispatch(clearTaskQueue())}
-                onAddCard={(cardInfo) => dispatch(addCardToQueue(cardInfo))}
+                onAddCard={(cardInfo) => {
+                  const maxFreeCards = planLimits?.focusQueueMaxCards || 3
+                  if (!isPro && taskQueue.length >= maxFreeCards) {
+                    dispatch(openUpgradeModal('UNLIMITED_FOCUS_QUEUE'))
+                    return
+                  }
+                  dispatch(addCardToQueue(cardInfo))
+                }}
               />
             </Paper>
 

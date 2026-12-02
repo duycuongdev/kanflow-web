@@ -30,9 +30,11 @@ import ReplayRoundedIcon from '@mui/icons-material/ReplayRounded'
 import InsertDriveFileRoundedIcon from '@mui/icons-material/InsertDriveFileRounded'
 
 import KanflowIcon from '~/components/Icons/KanflowIcon'
+import WorkspacePremiumRoundedIcon from '@mui/icons-material/WorkspacePremiumRounded'
 import { selectCurrentActiveBoard, fetchBoardDetailsAPI } from '~/redux/activeBoard/activeBoardSlice'
 import { fetchInvitationsAPI } from '~/redux/notifications/notificationsSlice'
 import { selectCurrentUser } from '~/redux/user/userSlice'
+import { selectIsPro, selectMyBilling, selectPlanLimits, fetchMyBillingAPI, openUpgradeModal } from '~/redux/billing/billingSlice'
 import { chatWithAiCopilotAPI, closeBoardAPI } from '~/apis'
 import { getPageLoading, subscribePageLoading } from '~/utils/pageLoadingState'
 
@@ -48,6 +50,9 @@ export default function AiCopilotWidget() {
 
   const currentUser = useSelector(selectCurrentUser)
   const currentBoard = useSelector(selectCurrentActiveBoard)
+  const isPro = useSelector(selectIsPro)
+  const myBilling = useSelector(selectMyBilling)
+  const planLimits = useSelector(selectPlanLimits)
 
   const [isPageLoading, setIsPageLoading] = useState(getPageLoading())
 
@@ -297,6 +302,7 @@ export default function AiCopilotWidget() {
       }
 
       setMessages(prev => [...prev, botMsg])
+      dispatch(fetchMyBillingAPI())
 
       // Nếu action là tạo/sửa/xóa/di chuyển card, column, board trên board hiện tại, reload lại board
       if ([
@@ -313,9 +319,10 @@ export default function AiCopilotWidget() {
         dispatch(fetchInvitationsAPI())
       }
     } catch (err) {
-      // Đánh dấu tin nhắn gửi thất bại -> hiện nút "Gửi lại" ngay dưới tin nhắn
+      // Đánh dấu tin nhắn gửi thất bại -> hiện nút "Gửi lại" hoặc "Nâng cấp Pro" ngay dưới tin nhắn
       const reason = err?.response?.data?.message || err?.message || t('copilot.errorOccurred')
-      setMessages(prev => prev.map((m) => (m.id === userMessageId ? { ...m, failed: true, failedReason: reason } : m)))
+      const failedIsPro = err?.response?.data?.code === 'PRO_REQUIRED'
+      setMessages(prev => prev.map((m) => (m.id === userMessageId ? { ...m, failed: true, failedReason: reason, failedIsPro } : m)))
     } finally {
       setIsLoading(false)
     }
@@ -450,11 +457,27 @@ export default function AiCopilotWidget() {
               flexShrink: 0
             }}
           >
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               <KanflowIcon sx={{ fontSize: 28, filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))' }} />
               <Typography sx={{ fontWeight: 700, fontSize: '1rem', lineHeight: 1.2, letterSpacing: '-0.01em' }}>
                 {t('copilot.title')}
               </Typography>
+              {isPro ? (
+                <Chip
+                  size="small"
+                  icon={<WorkspacePremiumRoundedIcon sx={{ color: '#fbbf24 !important', fontSize: 13 }} />}
+                  label="PRO"
+                  sx={{ height: 20, fontSize: '0.68rem', fontWeight: 800, color: '#fef3c7', bgcolor: 'rgba(255,255,255,0.16)' }}
+                />
+              ) : (
+                <Chip
+                  size="small"
+                  clickable
+                  onClick={() => dispatch(openUpgradeModal('UNLIMITED_AI'))}
+                  label={`${Math.max(0, (planLimits?.aiDailyLimit || 5) - (myBilling?.usage?.aiUsedToday || 0))}/${planLimits?.aiDailyLimit || 5}`}
+                  sx={{ height: 20, fontSize: '0.7rem', fontWeight: 700, color: 'white', bgcolor: 'rgba(255,255,255,0.18)' }}
+                />
+              )}
             </Box>
 
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
@@ -603,19 +626,32 @@ export default function AiCopilotWidget() {
                         {msg.failed && (
                           <Box sx={{ mt: 0.75, display: 'flex', alignItems: 'center', gap: 0.75, flexWrap: 'wrap' }}>
                             <Typography sx={{ fontSize: '0.72rem', color: '#ff9b7b', flex: 1, minWidth: 100 }}>
-                              ⚠️ {msg.failedReason || t('copilot.errorOccurred')}
+                              {msg.failedReason || t('copilot.errorOccurred')}
                             </Typography>
-                            <Button
-                              size='small'
-                              variant='contained'
-                              color='error'
-                              startIcon={<ReplayRoundedIcon sx={{ fontSize: '15px !important' }} />}
-                              onClick={() => handleResendMessage(msg)}
-                              disabled={isLoading}
-                              sx={{ textTransform: 'none', fontSize: '0.72rem', fontWeight: 700, py: 0.15, borderRadius: 1.5 }}
-                            >
-                              {t('copilot.resend')}
-                            </Button>
+                            {msg.failedIsPro ? (
+                              <Button
+                                size='small'
+                                variant='contained'
+                                color='warning'
+                                startIcon={<WorkspacePremiumRoundedIcon sx={{ fontSize: '15px !important' }} />}
+                                onClick={() => dispatch(openUpgradeModal('UNLIMITED_AI'))}
+                                sx={{ textTransform: 'none', fontSize: '0.72rem', fontWeight: 700, py: 0.15, borderRadius: 1.5 }}
+                              >
+                                {t('billing.upgradeShort')}
+                              </Button>
+                            ) : (
+                              <Button
+                                size='small'
+                                variant='contained'
+                                color='error'
+                                startIcon={<ReplayRoundedIcon sx={{ fontSize: '15px !important' }} />}
+                                onClick={() => handleResendMessage(msg)}
+                                disabled={isLoading}
+                                sx={{ textTransform: 'none', fontSize: '0.72rem', fontWeight: 700, py: 0.15, borderRadius: 1.5 }}
+                              >
+                                {t('copilot.resend')}
+                              </Button>
+                            )}
                           </Box>
                         )}
                       </>

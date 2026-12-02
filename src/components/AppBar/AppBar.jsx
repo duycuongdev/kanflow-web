@@ -3,8 +3,11 @@ import ModeSelect from '~/components/ModeSelect/ModeSelect'
 import LanguageSelect from '~/components/LanguageSelect/LanguageSelect'
 import { useTranslation } from 'react-i18next'
 import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
+import Chip from '@mui/material/Chip'
 import IconButton from '@mui/material/IconButton'
 import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded'
+import WorkspacePremiumRoundedIcon from '@mui/icons-material/WorkspacePremiumRounded'
 import KanflowIcon from '~/components/Icons/KanflowIcon'
 import Typography from '@mui/material/Typography'
 import Tooltip from '@mui/material/Tooltip'
@@ -15,19 +18,22 @@ import { Link, useLocation } from 'react-router-dom'
 import Notifications from './Notifications/Notifications'
 import MobileBottomNav from './MobileBottomNav'
 import AutoCompleteSearchBoard from './SearchBoards/AutoCompleteSearchBoard'
-import { useSelector } from 'react-redux'
+import { useSelector, useDispatch } from 'react-redux'
 import { selectCurrentActiveBoard } from '~/redux/activeBoard/activeBoardSlice'
 import { selectCurrentUser } from '~/redux/user/userSlice'
+import { selectIsPro, openUpgradeModal } from '~/redux/billing/billingSlice'
 import GuidedTour from '~/components/Modal/GuidedTour/GuidedTour'
 import KeyboardShortcutsModal from '~/components/Modal/KeyboardShortcutsModal/KeyboardShortcutsModal'
 
 function AppBar() {
   const { t } = useTranslation()
+  const dispatch = useDispatch()
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const location = useLocation()
   const activeBoard = useSelector(selectCurrentActiveBoard)
   const currentUser = useSelector(selectCurrentUser)
+  const isPro = useSelector(selectIsPro)
   const [openTour, setOpenTour] = useState(false)
   const [openShortcuts, setOpenShortcuts] = useState(false)
 
@@ -128,6 +134,48 @@ function AppBar() {
         </Box>
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 2 } }}>
+          {/* Nút nâng cấp Pro hoặc huy hiệu PRO */}
+          <Box sx={{ display: { xs: 'none', md: 'inline-flex' } }}>
+            {isPro ? (
+              <Chip
+                component={Link}
+                to="/settings/billing"
+                clickable
+                size="small"
+                icon={<WorkspacePremiumRoundedIcon sx={{ color: '#fbbf24 !important', fontSize: 16 }} />}
+                label="PRO"
+                sx={{
+                  fontWeight: 800,
+                  color: '#fef3c7',
+                  bgcolor: 'rgba(245, 158, 11, 0.2)',
+                  border: '1px solid rgba(251, 191, 36, 0.45)',
+                  letterSpacing: '0.5px'
+                }}
+              />
+            ) : (
+              <Button
+                size="small"
+                variant="contained"
+                startIcon={<WorkspacePremiumRoundedIcon sx={{ fontSize: 16 }} />}
+                onClick={() => dispatch(openUpgradeModal())}
+                sx={{
+                  borderRadius: 99,
+                  px: 1.6,
+                  py: 0.5,
+                  fontWeight: 700,
+                  fontSize: '0.78rem',
+                  whiteSpace: 'nowrap',
+                  bgcolor: '#f59e0b',
+                  color: '#0f172a',
+                  boxShadow: '0 2px 10px rgba(245, 158, 11, 0.35)',
+                  '&:hover': { bgcolor: '#fbbf24' }
+                }}
+              >
+                {t('billing.upgradeShort')}
+              </Button>
+            )}
+          </Box>
+
           {/* search board */}
           <Box data-tour="appbar-search">
             <AutoCompleteSearchBoard />

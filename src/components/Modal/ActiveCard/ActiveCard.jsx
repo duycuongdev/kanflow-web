@@ -70,6 +70,7 @@ import {
   restoreCardAPI
 } from '~/apis'
 import { selectCurrentUser } from '~/redux/user/userSlice'
+import { selectIsPro, selectPlanLimits, openUpgradeModal } from '~/redux/billing/billingSlice'
 import ChangeBoardBackgroundPopover from '~/pages/Boards/BoardBar/ChangeBoardBackgroundPopover'
 import { CARD_MEMBER_ACTION } from '~/utils/constants'
 import { useTranslation } from 'react-i18next'
@@ -126,6 +127,8 @@ function ActiveCard() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const currentUser = useSelector(selectCurrentUser)
+  const isPro = useSelector(selectIsPro)
+  const planLimits = useSelector(selectPlanLimits)
   const activeCard = useSelector(selectCurrentActiveCard)
   const isShowModalActiveCard = useSelector(selectIsShowModalActiveCard)
   const activeBoard = useSelector(selectCurrentActiveBoard)
@@ -379,12 +382,25 @@ function ActiveCard() {
   }
 
 
-  // Upload tệp đính kèm vào Card
+  // Upload tệp đính kèm vào Card (Free <= 5MB, Pro <= 25MB)
+  const validateAttachmentSize = (file) => {
+    const allowedBytes = planLimits?.maxAttachmentSizeBytes || (isPro ? 25 * 1024 * 1024 : 5 * 1024 * 1024)
+    if (file.size > allowedBytes) {
+      if (!isPro && file.size <= 25 * 1024 * 1024) {
+        dispatch(openUpgradeModal('LARGE_ATTACHMENTS'))
+      } else {
+        toast.error(t('card.fileTooLarge'))
+      }
+      return false
+    }
+    return true
+  }
+
   const onUploadCardAttachment = (event) => {
     const file = event.target?.files?.[0]
     if (!file) return
-    if (file.size > 10 * 1024 * 1024) {
-      toast.error(t('card.fileTooLarge'))
+    if (!validateAttachmentSize(file)) {
+      event.target.value = ''
       return
     }
     const formData = new FormData()
@@ -410,8 +426,7 @@ function ActiveCard() {
   // Upload tệp đính kèm cho checklist item và đồng bộ vào Card attachments
   const handleUploadChecklistAttachment = async (file) => {
     if (!file) return null
-    if (file.size > 10 * 1024 * 1024) {
-      toast.error(t('card.fileTooLarge'))
+    if (!validateAttachmentSize(file)) {
       return null
     }
     const formData = new FormData()

@@ -24,7 +24,14 @@ import { motion } from 'framer-motion'
 import randomColor from 'randomcolor'
 import { CreateBoardModal } from './create'
 import ImportBoardModal from './ImportBoardModal'
+import AiGenerateBoardModal from './AiGenerateBoardModal'
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined'
+import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded'
+import WorkspacePremiumRoundedIcon from '@mui/icons-material/WorkspacePremiumRounded'
+import Chip from '@mui/material/Chip'
+import { useSelector, useDispatch } from 'react-redux'
+import { selectCurrentUser } from '~/redux/user/userSlice'
+import { selectIsPro, selectMyBilling, selectPlanLimits, openUpgradeModal } from '~/redux/billing/billingSlice'
 import { styled } from '@mui/material/styles'
 import { fetchBoardsAPI, reopenBoardAPI, deleteBoardDetailsAPI } from '~/apis/index.js'
 import { DEFAULT_PAGE, DEFAULT_ITEMS_PER_PAGE } from '~/utils/constants.js'
@@ -147,7 +154,12 @@ function ImportBoardTile({ onClick }) {
 function Boards() {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const dispatch = useDispatch()
   const confirm = useConfirm()
+  const currentUser = useSelector(selectCurrentUser)
+  const isPro = useSelector(selectIsPro)
+  const myBilling = useSelector(selectMyBilling)
+  const limits = useSelector(selectPlanLimits)
   // Số lượng bản ghi boards hiển thị tối đa trên 1 page tùy dự án (thường sẽ là 12 cái)
   const [boards, setBoards] = useState(null)
   // Tổng toàn bộ số lượng bản ghi boards có trong Database mà phía BE trả về để FE dùng tính toán phân trang
@@ -156,6 +168,17 @@ function Boards() {
   // Ô "+ Create new board" trong lưới board mở modal tạo board
   const [openCreateBoardModal, setOpenCreateBoardModal] = useState(false)
   const [openImportBoardModal, setOpenImportBoardModal] = useState(false)
+  const [openAiGenerateModal, setOpenAiGenerateModal] = useState(false)
+
+  const handleRequestCreateBoard = () => {
+    const usedBoards = myBilling?.usage?.activeOwnedBoards ?? 0
+    const isGuestDemo = currentUser?.email === 'guest@duycuong.dev'
+    if (!isPro && !isGuestDemo && limits?.maxActiveBoards && usedBoards >= limits.maxActiveBoards) {
+      dispatch(openUpgradeModal('UNLIMITED_BOARDS'))
+      return
+    }
+    setOpenCreateBoardModal(true)
+  }
 
   // Xử lý phân trang từ url với MUI: https://mui.com/material-ui/react-pagination/#router-integration
   const location = useLocation()
@@ -337,7 +360,7 @@ function Boards() {
               <Button
                 variant="contained"
                 startIcon={<AddIcon />}
-                onClick={() => setOpenCreateBoardModal(true)}
+                onClick={handleRequestCreateBoard}
                 sx={{
                   justifyContent: 'flex-start',
                   px: 2,
@@ -354,6 +377,26 @@ function Boards() {
                 }}
               >
                 {t('boards.createBoard')}
+              </Button>
+
+              <Button
+                variant="outlined"
+                startIcon={<AutoAwesomeRoundedIcon sx={{ color: '#7c3aed' }} />}
+                onClick={() => setOpenAiGenerateModal(true)}
+                sx={{
+                  justifyContent: 'space-between',
+                  px: 2,
+                  py: 1,
+                  borderRadius: '10px',
+                  textTransform: 'none',
+                  fontWeight: 600,
+                  fontSize: '0.85rem',
+                  borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.4)' : 'rgba(124, 58, 237, 0.35)',
+                  color: (theme) => theme.palette.mode === 'dark' ? '#c4b5fd' : '#6d28d9'
+                }}
+              >
+                <span>{t('boards.aiCreateBoardBtn')}</span>
+                {!isPro && <Chip size="small" label="PRO" color="warning" sx={{ height: 18, fontSize: '0.65rem', fontWeight: 800 }} />}
               </Button>
 
               <Button
@@ -379,6 +422,29 @@ function Boards() {
               >
                 {t('boards.importBoardBtn')}
               </Button>
+
+              {!isPro && limits?.maxActiveBoards && currentUser?.email !== 'guest@duycuong.dev' && (
+                <Paper
+                  variant="outlined"
+                  onClick={() => dispatch(openUpgradeModal('UNLIMITED_BOARDS'))}
+                  sx={{
+                    mt: 1,
+                    p: 1.4,
+                    borderRadius: 2.5,
+                    cursor: 'pointer',
+                    bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(245, 158, 11, 0.08)' : '#fffbeb',
+                    borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(245, 158, 11, 0.3)' : '#fde68a'
+                  }}
+                >
+                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 0.4 }}>
+                    <Typography variant="caption" fontWeight={700}>{t('billing.freeBoardsQuota')}</Typography>
+                    <WorkspacePremiumRoundedIcon sx={{ fontSize: 16, color: '#f59e0b' }} />
+                  </Box>
+                  <Typography variant="caption" color="text.secondary">
+                    {myBilling?.usage?.activeOwnedBoards ?? 0} / {limits.maxActiveBoards} {t('boards.sidebarBoards').toLowerCase()}
+                  </Typography>
+                </Paper>
+              )}
             </Stack>
           </Paper>
 
@@ -450,7 +516,7 @@ function Boards() {
                 </Typography>
                 {!isClosedView && (
                   <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))', lg: 'repeat(5, minmax(0, 1fr))' }, gap: 2.5 }}>
-                    <CreateBoardTile onClick={() => setOpenCreateBoardModal(true)} />
+                    <CreateBoardTile onClick={handleRequestCreateBoard} />
                     <ImportBoardTile onClick={() => setOpenImportBoardModal(true)} />
                   </Box>
                 )}
@@ -586,6 +652,13 @@ function Boards() {
               open={openImportBoardModal}
               onClose={() => setOpenImportBoardModal(false)}
               afterImportBoard={afterCreateNewBoard}
+            />
+
+            {/* Modal tạo bảng thông minh bằng AI (Pro) */}
+            <AiGenerateBoardModal
+              open={openAiGenerateModal}
+              onClose={() => setOpenAiGenerateModal(false)}
+              afterCreate={afterCreateNewBoard}
             />
 
             {/* Phân trang */}

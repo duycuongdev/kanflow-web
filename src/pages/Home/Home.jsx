@@ -84,6 +84,22 @@ function Home() {
 
           {/* Action buttons */}
           <Stack direction="row" spacing={{ xs: 0.8, sm: 1.5 }} alignItems="center">
+            <Button
+              component={Link}
+              to="/pricing"
+              variant="text"
+              sx={{
+                display: { xs: 'none', sm: 'inline-flex' },
+                textTransform: 'none',
+                fontWeight: 600,
+                color: 'white',
+                px: 1.5,
+                fontSize: '0.95rem',
+                '&:hover': { bgcolor: 'rgba(255, 255, 255, 0.12)' }
+              }}
+            >
+              {t('billing.pricingNav')}
+            </Button>
             <ModeSelect variant="appbar" />
 
             <LanguageSelect variant="appbar" />
@@ -745,6 +761,9 @@ function Home() {
             </Box>
 
             <Stack direction="row" spacing={3}>
+              <Link to="/pricing" style={{ color: '#94a3b8', textDecoration: 'none', fontSize: '14px' }}>
+                {t('billing.pricingNav')}
+              </Link>
               <Link to="/boards" style={{ color: '#94a3b8', textDecoration: 'none', fontSize: '14px' }}>
                 {t('home.boardsShort')}
               </Link>

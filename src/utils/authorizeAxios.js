@@ -124,6 +124,10 @@ authorizedAxiosInstance.interceptors.response.use(
     if (error.response?.status === 401) {
       // Khi bị 401 (phiên hết hạn hoặc user bị xóa/khóa trong DB), chỉ hiển thị duy nhất 1 toast thông báo bằng toastId cố định
       toast.error(errorMessage, { toastId: 'auth-unauthorized-error' })
+    } else if (error.response?.data?.code === 'PRO_REQUIRED') {
+      // Lỗi yêu cầu gói Pro: mở modal nâng cấp ngay trên giao diện thay vì chỉ báo lỗi đỏ
+      window.dispatchEvent(new CustomEvent('KANFLOW_PRO_REQUIRED', { detail: error.response.data }))
+      toast.info(errorMessage, { toastId: `pro-${error.response?.data?.feature || 'upgrade'}` })
     } else if (error.response?.status !== 410) {
       let displayMessage = errorMessage
       // Thân thiện hóa thông báo nếu gặp lỗi xung đột ghi đồng thời từ DB
