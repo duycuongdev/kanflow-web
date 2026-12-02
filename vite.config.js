@@ -7,12 +7,11 @@ const PRECACHE_EXTENSIONS = /\.(js|css|html|svg|png|woff2)$/
 const MAX_PRECACHE_BYTES = 4 * 1024 * 1024
 const PUBLIC_PRECACHE = [
   '/',
-  '/trello.svg',
+  '/kanflow.svg',
   '/apple-touch-icon.png',
   '/pwa-192.png',
   '/pwa-512.png',
-  '/pwa-maskable-512.png',
-  '/vite.svg'
+  '/pwa-maskable-512.png'
 ]
 
 function serviceWorkerSource(version, urls) {
