@@ -193,9 +193,10 @@ function Home() {
         overflow: 'hidden',
         pt: { xs: 6, md: 10 },
         pb: { xs: 8, md: 14 },
-        background: (theme) => theme.palette.mode === 'dark'
-          ? 'radial-gradient(circle at 50% 20%, rgba(37, 99, 235, 0.15) 0%, rgba(11, 17, 32, 0) 70%)'
-          : 'radial-gradient(circle at 50% 20%, rgba(0, 82, 204, 0.12) 0%, rgba(12, 102, 228, 0.04) 40%, rgba(255, 255, 255, 0) 70%)'
+        backgroundImage: (theme) => theme.palette.mode === 'dark'
+          ? 'radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.14) 0%, rgba(11, 17, 32, 0) 65%), radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px)'
+          : 'radial-gradient(circle at 50% 15%, rgba(0, 82, 204, 0.10) 0%, rgba(14, 165, 233, 0.04) 40%, rgba(255, 255, 255, 0) 70%), radial-gradient(#cbd5e1 1px, transparent 1px)',
+        backgroundSize: '100% 100%, 24px 24px'
       }}>
         <Container maxWidth="lg">
           <Box sx={{ textAlign: 'center', maxWidth: 840, mx: 'auto', mb: { xs: 5, md: 8 } }}>
@@ -225,10 +226,10 @@ function Home() {
               component="h1"
               variant="h2"
               sx={{
-                fontWeight: 900,
-                letterSpacing: { xs: '-0.8px', sm: '-1.5px' },
-                lineHeight: 1.18,
-                fontSize: { xs: '1.9rem', sm: '3rem', md: '4.2rem' },
+                fontWeight: 800,
+                letterSpacing: { xs: '-0.025em', sm: '-0.035em' },
+                lineHeight: 1.12,
+                fontSize: { xs: '2rem', sm: '3.1rem', md: '4.1rem' },
                 mb: { xs: 2, sm: 3 }
               }}
             >
@@ -301,11 +302,15 @@ function Home() {
           {/* 3. Interactive-Style Kanban Mockup Preview */}
           <Box sx={{
             p: { xs: 1.5, sm: 2.5 },
-            borderRadius: 3.5,
-            bgcolor: (theme) => theme.palette.mode === 'dark' ? '#1e293b' : '#0052cc',
-            boxShadow: '0 25px 60px -12px rgba(0, 0, 0, 0.35)',
+            borderRadius: 4,
+            background: (theme) => theme.palette.mode === 'dark'
+              ? 'linear-gradient(145deg, #0f172a 0%, #1e293b 100%)'
+              : 'linear-gradient(135deg, #0052cc 0%, #1d4ed8 55%, #4f46e5 100%)',
+            boxShadow: (theme) => theme.palette.mode === 'dark'
+              ? '0 24px 64px -16px rgba(0, 0, 0, 0.6)'
+              : '0 24px 64px -16px rgba(15, 23, 42, 0.25)',
             border: '1px solid',
-            borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(255, 255, 255, 0.2)'
+            borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(255, 255, 255, 0.22)'
           }}>
             {/* Mockup Header */}
             <Box sx={{
@@ -547,11 +552,26 @@ function Home() {
                 p: 1,
                 border: '1px solid',
                 borderColor: 'divider',
-                transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                '&:hover': { transform: 'translateY(-4px)', boxShadow: 6 }
+                boxShadow: '0 1px 2px rgba(15, 23, 42, 0.04)',
+                transition: 'transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease',
+                '&:hover': {
+                  transform: 'translateY(-3px)',
+                  boxShadow: '0 12px 28px -6px rgba(15, 23, 42, 0.1)',
+                  borderColor: 'primary.light'
+                }
               }}>
                 <CardContent>
-                  <Box sx={{ width: 48, height: 48, borderRadius: 2, bgcolor: 'primary.main', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', mb: 2.5 }}>
+                  <Box sx={{
+                    width: 46,
+                    height: 46,
+                    borderRadius: 2.5,
+                    bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(56, 189, 248, 0.14)' : 'rgba(0, 82, 204, 0.09)',
+                    color: 'primary.main',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    mb: 2.5
+                  }}>
                     <DashboardIcon />
                   </Box>
                   <Typography component="h3" variant="h6" fontWeight={700} sx={{ mb: 1 }}>
@@ -572,11 +592,26 @@ function Home() {
                 p: 1,
                 border: '1px solid',
                 borderColor: 'divider',
-                transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                '&:hover': { transform: 'translateY(-4px)', boxShadow: 6 }
+                boxShadow: '0 1px 2px rgba(15, 23, 42, 0.04)',
+                transition: 'transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease',
+                '&:hover': {
+                  transform: 'translateY(-3px)',
+                  boxShadow: '0 12px 28px -6px rgba(15, 23, 42, 0.1)',
+                  borderColor: '#10b981'
+                }
               }}>
                 <CardContent>
-                  <Box sx={{ width: 48, height: 48, borderRadius: 2, bgcolor: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', mb: 2.5 }}>
+                  <Box sx={{
+                    width: 46,
+                    height: 46,
+                    borderRadius: 2.5,
+                    bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(5, 150, 105, 0.10)',
+                    color: (t) => t.palette.mode === 'dark' ? '#34d399' : '#059669',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    mb: 2.5
+                  }}>
                     <TaskAltIcon />
                   </Box>
                   <Typography component="h3" variant="h6" fontWeight={700} sx={{ mb: 1 }}>
@@ -597,11 +632,26 @@ function Home() {
                 p: 1,
                 border: '1px solid',
                 borderColor: 'divider',
-                transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                '&:hover': { transform: 'translateY(-4px)', boxShadow: 6 }
+                boxShadow: '0 1px 2px rgba(15, 23, 42, 0.04)',
+                transition: 'transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease',
+                '&:hover': {
+                  transform: 'translateY(-3px)',
+                  boxShadow: '0 12px 28px -6px rgba(15, 23, 42, 0.1)',
+                  borderColor: '#8b5cf6'
+                }
               }}>
                 <CardContent>
-                  <Box sx={{ width: 48, height: 48, borderRadius: 2, bgcolor: '#8b5cf6', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', mb: 2.5 }}>
+                  <Box sx={{
+                    width: 46,
+                    height: 46,
+                    borderRadius: 2.5,
+                    bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.16)' : 'rgba(124, 58, 237, 0.10)',
+                    color: (t) => t.palette.mode === 'dark' ? '#a78bfa' : '#7c3aed',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    mb: 2.5
+                  }}>
                     <WallpaperOutlinedIcon />
                   </Box>
                   <Typography component="h3" variant="h6" fontWeight={700} sx={{ mb: 1 }}>
@@ -622,11 +672,26 @@ function Home() {
                 p: 1,
                 border: '1px solid',
                 borderColor: 'divider',
-                transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                '&:hover': { transform: 'translateY(-4px)', boxShadow: 6 }
+                boxShadow: '0 1px 2px rgba(15, 23, 42, 0.04)',
+                transition: 'transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease',
+                '&:hover': {
+                  transform: 'translateY(-3px)',
+                  boxShadow: '0 12px 28px -6px rgba(15, 23, 42, 0.1)',
+                  borderColor: '#f59e0b'
+                }
               }}>
                 <CardContent>
-                  <Box sx={{ width: 48, height: 48, borderRadius: 2, bgcolor: '#f59e0b', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', mb: 2.5 }}>
+                  <Box sx={{
+                    width: 46,
+                    height: 46,
+                    borderRadius: 2.5,
+                    bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(245, 158, 11, 0.16)' : 'rgba(217, 119, 6, 0.10)',
+                    color: (t) => t.palette.mode === 'dark' ? '#fbbf24' : '#d97706',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    mb: 2.5
+                  }}>
                     <GroupOutlinedIcon />
                   </Box>
                   <Typography component="h3" variant="h6" fontWeight={700} sx={{ mb: 1 }}>

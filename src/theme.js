@@ -22,10 +22,68 @@ const theme = extendTheme({
     columnHeaderheight: COLUMN_HEADER_HEIGHT,
     columnFooterHeight: COLUMN_FOOTER_HEIGHT
   },
-  // màu giao diện
+  // màu giao diện (Notion + Stripe + Kanflow Blue)
+  typography: {
+    fontFamily: '\'Plus Jakarta Sans\', system-ui, -apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif',
+    h1: { fontWeight: 800, letterSpacing: '-0.03em' },
+    h2: { fontWeight: 700, letterSpacing: '-0.02em' },
+    h3: { fontWeight: 700, letterSpacing: '-0.015em' },
+    h4: { fontWeight: 700, letterSpacing: '-0.01em' },
+    h5: { fontWeight: 700, letterSpacing: '-0.01em' },
+    h6: { fontWeight: 700 },
+    button: { fontWeight: 600 }
+  },
   colorSchemes: {
-    light: {},
-    dark: {}
+    light: {
+      palette: {
+        primary: {
+          main: '#0052CC',
+          light: '#0EA5E9',
+          dark: '#0747A6',
+          contrastText: '#FFFFFF'
+        },
+        secondary: {
+          main: '#4F46E5',
+          light: '#818CF8',
+          dark: '#3730A3',
+          contrastText: '#FFFFFF'
+        },
+        background: {
+          default: '#F8FAFC',
+          paper: '#FFFFFF'
+        },
+        text: {
+          primary: '#0F172A',
+          secondary: '#475569'
+        },
+        divider: '#E2E8F0'
+      }
+    },
+    dark: {
+      palette: {
+        primary: {
+          main: '#38BDF8',
+          light: '#7DD3FC',
+          dark: '#0284C7',
+          contrastText: '#091229'
+        },
+        secondary: {
+          main: '#818CF8',
+          light: '#A5B4FC',
+          dark: '#4F46E5',
+          contrastText: '#0F172A'
+        },
+        background: {
+          default: '#0B1120',
+          paper: '#0F172A'
+        },
+        text: {
+          primary: '#F8FAFC',
+          secondary: '#94A3B8'
+        },
+        divider: 'rgba(255, 255, 255, 0.08)'
+      }
+    }
   },
   // other properties
   components: {
@@ -63,8 +121,21 @@ const theme = extendTheme({
           }
         },
         '[data-mui-color-scheme="dark"], [data-color-scheme="dark"]': {
+          colorScheme: 'dark',
           '--trello-scrollbar-thumb': 'rgba(255, 255, 255, 0.22)',
           '--trello-scrollbar-thumb-hover': 'rgba(255, 255, 255, 0.4)'
+        },
+        'button:focus-visible, a:focus-visible, [role="button"]:focus-visible': {
+          outline: '2px solid #0EA5E9',
+          outlineOffset: '2px'
+        },
+        '@media (prefers-reduced-motion: reduce)': {
+          '*, *::before, *::after': {
+            animationDuration: '0.01ms !important',
+            animationIterationCount: '1 !important',
+            transitionDuration: '0.01ms !important',
+            scrollBehavior: 'auto !important'
+          }
         },
         '*': {
           scrollbarWidth: 'thin',
@@ -89,14 +160,28 @@ const theme = extendTheme({
         }
       }
     },
+    MuiPaper: {
+      styleOverrides: {
+        root: {
+          backgroundImage: 'none'
+        }
+      }
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          borderRadius: 16
+        }
+      }
+    },
     // chuyển về chữ bình thường (viết hoa chữ cái đầu)
     MuiButton: {
       styleOverrides: {
         root: {
           textTransform: 'none',
-          // border
-          borderWidth: '0.5px',
-          '&:hover': { borderWidth: '1.5px' }
+          borderRadius: 8,
+          fontWeight: 600,
+          transition: 'background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease, box-shadow 180ms ease, transform 120ms ease'
         }
       }
     },
@@ -121,9 +206,10 @@ const theme = extendTheme({
       styleOverrides: {
         root: {
           fontSize: '0.875rem',
-          '& fieldset': { borderWidth: '0.5px !important' },
-          '&:hover fieldset': { borderWidth: '1.5px !important' },
-          '&.Mui-focused fieldset': { borderWidth: '1px !important' }
+          borderRadius: 8,
+          '& fieldset': { borderWidth: '1px' },
+          '&:hover fieldset': { borderWidth: '1px' },
+          '&.Mui-focused fieldset': { borderWidth: '1.5px' }
         }
       }
     }
