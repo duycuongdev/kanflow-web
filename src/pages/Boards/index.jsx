@@ -243,8 +243,8 @@ function Boards() {
     return (
       <Box sx={{
         minHeight: '100vh',
-        bgcolor: (theme) => theme.palette.mode === 'dark' ? '#0f172a' : '#f4f5f7',
-        color: (theme) => theme.palette.mode === 'dark' ? '#f1f5f9' : '#172b4d'
+        bgcolor: 'background.default',
+        color: 'text.primary'
       }}>
         <AppBar />
         <Box sx={{ p: 4, textAlign: 'center' }}>
@@ -257,8 +257,8 @@ function Boards() {
   return (
     <Box sx={{
       minHeight: '100vh',
-      bgcolor: (theme) => theme.palette.mode === 'dark' ? '#0f172a' : '#f4f5f7',
-      color: (theme) => theme.palette.mode === 'dark' ? '#f1f5f9' : '#172b4d',
+      bgcolor: 'background.default',
+      color: 'text.primary',
       transition: 'background-color 0.3s ease, color 0.3s ease'
     }}>
       <AppBar />
@@ -277,9 +277,9 @@ function Boards() {
               p: 2,
               borderRadius: 3.5,
               border: '1px solid',
-              borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-              bgcolor: (theme) => theme.palette.mode === 'dark' ? '#101828' : '#ffffff',
-              boxShadow: (theme) => theme.palette.mode === 'dark' ? '0 4px 20px rgba(0,0,0,0.25)' : '0 4px 24px rgba(0, 82, 204, 0.05)',
+              borderColor: 'divider',
+              bgcolor: 'background.paper',
+              boxShadow: (theme) => theme.palette.mode === 'dark' ? '0 4px 20px rgba(0,0,0,0.25)' : '0 1px 3px rgba(15, 23, 42, 0.05)',
               alignSelf: 'flex-start'
             }}
           >

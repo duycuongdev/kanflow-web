@@ -709,12 +709,12 @@ export default function PricingCheckoutContent({
                 {t(`billing.plans.${plan.id}.desc`)}
               </Typography>
 
-              <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1, flexWrap: 'wrap' }}>
-                <Typography variant="h5" fontWeight={900} color={isSelected ? 'primary.main' : 'text.primary'}>
+              <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1, flexWrap: 'wrap', fontVariantNumeric: 'tabular-nums' }}>
+                <Typography variant="h5" fontWeight={800} color={isSelected ? 'primary.main' : 'text.primary'} sx={{ fontVariantNumeric: 'tabular-nums' }}>
                   {formatMoney(finalPrice, currency)}
                 </Typography>
                 {hasDiscount && (
-                  <Typography variant="body2" color="text.secondary" sx={{ textDecoration: 'line-through' }}>
+                  <Typography variant="body2" color="text.secondary" sx={{ textDecoration: 'line-through', fontVariantNumeric: 'tabular-nums' }}>
                     {formatMoney(originalPrice, currency)}
                   </Typography>
                 )}
@@ -844,7 +844,7 @@ export default function PricingCheckoutContent({
             <Divider />
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <Typography variant="subtitle1" fontWeight={800}>{t('billing.totalDue')}</Typography>
-              <Typography variant="h5" fontWeight={900} color="primary.main">
+              <Typography variant="h5" fontWeight={800} color="primary.main" sx={{ fontVariantNumeric: 'tabular-nums' }}>
                 {formatMoney(activeFinalPrice, currency)}
               </Typography>
             </Box>
