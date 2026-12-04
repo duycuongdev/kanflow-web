@@ -3,6 +3,9 @@ import { useSelector, useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'react-toastify'
+import QRCode from 'qrcode'
+import { PolarEmbedCheckout } from '@polar-sh/checkout/embed'
+import { useTheme } from '@mui/material/styles'
 import Box from '@mui/material/Box'
 import Paper from '@mui/material/Paper'
 import Typography from '@mui/material/Typography'
@@ -62,6 +65,7 @@ export default function PricingCheckoutContent({
   const { t, i18n } = useTranslation()
   const dispatch = useDispatch()
   const navigate = useNavigate()
+  const theme = useTheme()
 
   const currentUser = useSelector(selectCurrentUser)
   const plansData = useSelector(selectBillingPlansData)
@@ -76,6 +80,8 @@ export default function PricingCheckoutContent({
   const [validatingCoupon, setValidatingCoupon] = useState(false)
   const [creatingCheckout, setCreatingCheckout] = useState(false)
   const [checkoutSession, setCheckoutSession] = useState(null)
+  const [qrDataUrl, setQrDataUrl] = useState('')
+  const [embedOpen, setEmbedOpen] = useState(false)
   const [confirmingDemo, setConfirmingDemo] = useState(false)
   const [paymentSucceeded, setPaymentSucceeded] = useState(false)
   const [nowTick, setNowTick] = useState(Date.now())
@@ -226,6 +232,43 @@ export default function PricingCheckoutContent({
   const activeDiscountAmount = appliedCoupon?.valid ? appliedCoupon.discountAmount : 0
   const activeFinalPrice = appliedCoupon?.valid ? appliedCoupon.finalPrice : activeOriginalPrice
 
+  // Tạo ảnh VietQR inline từ chuỗi EMVCo khi thanh toán PayOS
+  useEffect(() => {
+    let active = true
+    if (checkoutSession?.mode === 'live' && checkoutSession?.qrCode) {
+      QRCode.toDataURL(checkoutSession.qrCode, {
+        width: 240,
+        margin: 2,
+        color: { dark: '#0f172a', light: '#ffffff' }
+      })
+        .then((url) => { if (active) setQrDataUrl(url) })
+        .catch(() => { if (active) setQrDataUrl('') })
+    } else {
+      setQrDataUrl('')
+    }
+    return () => { active = false }
+  }, [checkoutSession?.mode, checkoutSession?.qrCode])
+
+  const openPolarEmbeddedCheckout = useCallback(async (url) => {
+    if (!url) return
+    try {
+      setEmbedOpen(true)
+      const instance = await PolarEmbedCheckout.create(
+        url,
+        theme.palette.mode === 'dark' ? 'dark' : 'light'
+      )
+      instance.addEventListener('close', () => setEmbedOpen(false))
+      instance.addEventListener('success', () => {
+        setEmbedOpen(false)
+        dispatch(fetchMyBillingAPI())
+        dispatch(fetchCurrentUserAPI())
+      })
+    } catch {
+      setEmbedOpen(false)
+      window.open(url, '_blank', 'noopener,noreferrer')
+    }
+  }, [theme.palette.mode, dispatch])
+
   const handleCheckout = async () => {
     if (!currentUser) {
       navigate('/login')
@@ -253,7 +296,11 @@ export default function PricingCheckoutContent({
 
       setCheckoutSession(res)
       if (res.mode === 'live' && res.checkoutUrl && provider !== 'payos') {
-        window.open(res.checkoutUrl, '_blank', 'noopener,noreferrer')
+        if (provider === 'polar') {
+          openPolarEmbeddedCheckout(res.checkoutUrl)
+        } else {
+          window.open(res.checkoutUrl, '_blank', 'noopener,noreferrer')
+        }
       }
     } catch {
       // Lỗi đã được interceptor thông báo
@@ -404,22 +451,153 @@ export default function PricingCheckoutContent({
           </Stack>
         </Paper>
 
-        {checkoutSession.mode === 'live' && checkoutSession.checkoutUrl && (
+        {checkoutSession.mode === 'live' && isVnd && (checkoutSession.qrCode || checkoutSession.checkoutUrl) && (
+          <Paper
+            variant="outlined"
+            sx={{
+              p: { xs: 2, sm: 2.5 },
+              borderRadius: 3,
+              mb: 1,
+              bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(15, 23, 42, 0.7)' : '#f8fafc'
+            }}
+          >
+            <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: 'center', gap: 3 }}>
+              {/* Mã VietQR quét trực tiếp trong web */}
+              <Box
+                sx={{
+                  p: 1.5,
+                  borderRadius: 2.5,
+                  bgcolor: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  boxShadow: '0 4px 16px rgba(15, 23, 42, 0.06)',
+                  flexShrink: 0,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: 224,
+                  height: 224
+                }}
+              >
+                {qrDataUrl ? (
+                  <Box
+                    component="img"
+                    src={qrDataUrl}
+                    alt="VietQR"
+                    sx={{ width: '100%', height: '100%', display: 'block', borderRadius: 1 }}
+                  />
+                ) : (
+                  <CircularProgress size={28} />
+                )}
+              </Box>
+
+              {/* Thông tin chuyển khoản thủ công & Copy nhanh */}
+              <Box sx={{ flex: 1, width: '100%' }}>
+                <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1, display: 'flex', alignItems: 'center', gap: 0.75 }}>
+                  <AccountBalanceRoundedIcon fontSize="small" color="primary" />
+                  {t('billing.payosLiveInstruction')}
+                </Typography>
+
+                <Stack spacing={1} sx={{ mb: 2 }}>
+                  {checkoutSession.bankInfo?.accountName && (
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
+                      <Typography variant="caption" color="text.secondary">Chủ TK</Typography>
+                      <Typography variant="body2" fontWeight={700}>{checkoutSession.bankInfo.accountName}</Typography>
+                    </Box>
+                  )}
+                  {checkoutSession.bankInfo?.accountNumber && (
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
+                      <Typography variant="caption" color="text.secondary">Số TK</Typography>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                        <Typography variant="body2" fontWeight={700} sx={{ fontFamily: 'monospace', fontVariantNumeric: 'tabular-nums' }}>
+                          {checkoutSession.bankInfo.accountNumber}
+                        </Typography>
+                        <IconButton
+                          size="small"
+                          aria-label="Copy account number"
+                          onClick={() => {
+                            navigator.clipboard?.writeText(checkoutSession.bankInfo.accountNumber)
+                            toast.success('Đã sao chép số tài khoản')
+                          }}
+                        >
+                          <ContentCopyRoundedIcon sx={{ fontSize: 14 }} />
+                        </IconButton>
+                      </Box>
+                    </Box>
+                  )}
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
+                    <Typography variant="caption" color="text.secondary">Nội dung CK</Typography>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                      <Typography variant="body2" fontWeight={700} sx={{ fontFamily: 'monospace' }}>
+                        {`Kanflow ${order?.orderNumber || ''}`}
+                      </Typography>
+                      <IconButton
+                        size="small"
+                        aria-label="Copy transfer note"
+                        onClick={() => {
+                          navigator.clipboard?.writeText(`Kanflow ${order?.orderNumber || ''}`)
+                          toast.success('Đã sao chép nội dung chuyển khoản')
+                        }}
+                      >
+                        <ContentCopyRoundedIcon sx={{ fontSize: 14 }} />
+                      </IconButton>
+                    </Box>
+                  </Box>
+                </Stack>
+
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.5 }}>
+                  <CircularProgress size={16} />
+                  <Typography variant="caption" color="text.secondary">
+                    {t('billing.waitingPaymentSync')}
+                  </Typography>
+                </Box>
+
+                {checkoutSession.checkoutUrl && (
+                  <Button
+                    size="small"
+                    variant="text"
+                    endIcon={<OpenInNewRoundedIcon sx={{ fontSize: 14 }} />}
+                    href={checkoutSession.checkoutUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    sx={{ px: 0, fontWeight: 600 }}
+                  >
+                    {t('billing.openPayosCheckout')}
+                  </Button>
+                )}
+              </Box>
+            </Box>
+          </Paper>
+        )}
+
+        {checkoutSession.mode === 'live' && !isVnd && checkoutSession.checkoutUrl && (
           <Box sx={{ textAlign: 'center', py: 2 }}>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-              {isVnd ? t('billing.payosLiveInstruction') : t('billing.lsLiveInstruction')}
+              {t('billing.lsLiveInstruction')}
             </Typography>
-            <Button
-              variant="contained"
-              size="large"
-              endIcon={<OpenInNewRoundedIcon />}
-              href={checkoutSession.checkoutUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              sx={{ borderRadius: 2.5, px: 3.5, py: 1.3, fontWeight: 700, bgcolor: '#0052cc', mb: 2 }}
-            >
-              {isVnd ? t('billing.openPayosCheckout') : t('billing.openLemonCheckout')}
-            </Button>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} justifyContent="center" alignItems="center" sx={{ mb: 2 }}>
+              <Button
+                variant="contained"
+                size="large"
+                disabled={embedOpen}
+                startIcon={<CreditCardRoundedIcon />}
+                onClick={() => openPolarEmbeddedCheckout(checkoutSession.checkoutUrl)}
+                sx={{ borderRadius: 2.5, px: 3.5, py: 1.3, fontWeight: 700, bgcolor: '#0052cc' }}
+              >
+                {embedOpen ? t('billing.waitingPaymentSync') : t('billing.openLemonCheckout')}
+              </Button>
+              <Button
+                variant="text"
+                size="small"
+                endIcon={<OpenInNewRoundedIcon />}
+                href={checkoutSession.checkoutUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                sx={{ fontWeight: 600 }}
+              >
+                Mở tab mới
+              </Button>
+            </Stack>
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1, mt: 1 }}>
               <CircularProgress size={16} />
               <Typography variant="caption" color="text.secondary">
