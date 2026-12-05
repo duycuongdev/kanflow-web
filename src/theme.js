@@ -174,6 +174,18 @@ const theme = extendTheme({
         }
       }
     },
+    MuiCard: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          backgroundImage: 'none',
+          borderRadius: 10,
+          border: `1px solid ${theme.palette.divider}`,
+          boxShadow: theme.palette.mode === 'dark'
+            ? '0 1px 2px rgba(0, 0, 0, 0.25)'
+            : '0 1px 2px rgba(15, 23, 42, 0.04)'
+        })
+      }
+    },
     // chuyển về chữ bình thường (viết hoa chữ cái đầu)
     MuiButton: {
       styleOverrides: {
@@ -181,6 +193,10 @@ const theme = extendTheme({
           textTransform: 'none',
           borderRadius: 8,
           fontWeight: 600,
+          boxShadow: 'none',
+          '&:hover': {
+            boxShadow: 'none'
+          },
           transition: 'background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease, box-shadow 180ms ease, transform 120ms ease'
         }
       }

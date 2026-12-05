@@ -180,7 +180,7 @@ function RegisterForm() {
                     borderRadius: 2,
                     fontWeight: 700,
                     textTransform: 'none',
-                    boxShadow: '0 4px 14px rgba(12, 102, 228, 0.35)'
+                    boxShadow: 'none'
                   }}
                 >
                   {t('auth.openGmail')}
@@ -198,8 +198,7 @@ function RegisterForm() {
                   py: 1.3,
                   borderRadius: 2,
                   fontWeight: 700,
-                  textTransform: 'none',
-                  ...(!isGmail && { boxShadow: '0 4px 14px rgba(12, 102, 228, 0.35)' })
+                  textTransform: 'none'
                 }}
               >
                 {t('auth.goToLogin')}

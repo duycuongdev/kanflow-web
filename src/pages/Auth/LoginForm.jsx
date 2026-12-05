@@ -197,7 +197,7 @@ function LoginForm() {
                 fontWeight: 700,
                 fontSize: '1rem',
                 textTransform: 'none',
-                boxShadow: '0 4px 14px rgba(12, 102, 228, 0.35)'
+                boxShadow: 'none'
               }}
             >
               {t('auth.login')}

@@ -370,9 +370,10 @@ function Boards() {
                   fontWeight: 700,
                   fontSize: '0.875rem',
                   bgcolor: '#0052cc',
-                  boxShadow: '0 4px 14px rgba(0, 82, 204, 0.28)',
+                  boxShadow: 'none',
                   '&:hover': {
-                    bgcolor: '#0747a6'
+                    bgcolor: '#0747a6',
+                    boxShadow: 'none'
                   }
                 }}
               >
@@ -499,7 +500,7 @@ function Boards() {
                       textTransform: 'none',
                       fontWeight: 600,
                       borderRadius: 2,
-                      boxShadow: '0 4px 14px rgba(12, 102, 228, 0.35)'
+                      boxShadow: 'none'
                     }}
                   >
                     {t('boards.createBoard')}

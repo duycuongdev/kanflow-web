@@ -1621,7 +1621,7 @@ export default function Focus() {
             p: { xs: 2.5, md: 3 }, borderRadius: 4,
             border: '1px solid', borderColor: 'divider',
             bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#101828' : '#fff',
-            boxShadow: '0 8px 30px rgba(0, 82, 204, 0.10)'
+            boxShadow: (themeBg) => themeBg.palette.mode === 'dark' ? '0 2px 12px rgba(0, 0, 0, 0.35)' : '0 1px 3px rgba(15, 23, 42, 0.06)'
           }}>
             {/* Vòng lặp đang chạy */}
             {plan.active && (

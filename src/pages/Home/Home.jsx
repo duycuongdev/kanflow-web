@@ -194,12 +194,11 @@ function Home() {
       <Box sx={{
         position: 'relative',
         overflow: 'hidden',
-        pt: { xs: 6, md: 10 },
-        pb: { xs: 8, md: 14 },
-        backgroundImage: (theme) => theme.palette.mode === 'dark'
-          ? 'radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.14) 0%, rgba(11, 17, 32, 0) 65%), radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px)'
-          : 'radial-gradient(circle at 50% 15%, rgba(0, 82, 204, 0.10) 0%, rgba(14, 165, 233, 0.04) 40%, rgba(255, 255, 255, 0) 70%), radial-gradient(#cbd5e1 1px, transparent 1px)',
-        backgroundSize: '100% 100%, 24px 24px'
+        pt: { xs: 6, md: 9 },
+        pb: { xs: 8, md: 12 },
+        bgcolor: (theme) => theme.palette.mode === 'dark' ? '#0b1120' : '#f8fafc',
+        borderBottom: '1px solid',
+        borderColor: 'divider'
       }}>
         <Container maxWidth="lg">
           <Box sx={{ textAlign: 'center', maxWidth: 840, mx: 'auto', mb: { xs: 5, md: 8 } }}>
@@ -276,7 +275,7 @@ function Home() {
                   textTransform: 'none',
                   width: { xs: '100%', sm: 'auto' },
                   maxWidth: { xs: '320px', sm: 'none' },
-                  boxShadow: '0 8px 24px rgba(12, 102, 228, 0.35)'
+                  boxShadow: '0 1px 2px rgba(15, 23, 42, 0.08)'
                 }}
               >
                 {currentUser ? t('home.goToBoards') : t('home.getTrelloFree')}
@@ -305,15 +304,13 @@ function Home() {
           {/* 3. Interactive-Style Kanban Mockup Preview */}
           <Box sx={{
             p: { xs: 1.5, sm: 2.5 },
-            borderRadius: 4,
-            background: (theme) => theme.palette.mode === 'dark'
-              ? 'linear-gradient(145deg, #0f172a 0%, #1e293b 100%)'
-              : 'linear-gradient(135deg, #0052cc 0%, #1d4ed8 55%, #4f46e5 100%)',
+            borderRadius: 3,
+            bgcolor: (theme) => theme.palette.mode === 'dark' ? '#0f172a' : '#0052cc',
             boxShadow: (theme) => theme.palette.mode === 'dark'
-              ? '0 24px 64px -16px rgba(0, 0, 0, 0.6)'
-              : '0 24px 64px -16px rgba(15, 23, 42, 0.25)',
+              ? '0 16px 40px -12px rgba(0, 0, 0, 0.5)'
+              : '0 16px 40px -12px rgba(15, 23, 42, 0.18)',
             border: '1px solid',
-            borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(255, 255, 255, 0.22)'
+            borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 82, 204, 0.2)'
           }}>
             {/* Mockup Header */}
             <Box sx={{
