@@ -21,3 +21,6 @@ export const CARD_MEMBER_ACTION = {
 }
 
 export const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '450608219312-6tmujfnjku68koncdd1hihnsl9td226a.apps.googleusercontent.com'
+
+// Tắt tạm thời luồng thanh toán / gói Pro; bật lại thành true khi sẵn sàng mở bán
+export const BILLING_ENABLED = false

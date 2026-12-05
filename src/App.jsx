@@ -6,6 +6,7 @@ import CircularProgress from '@mui/material/CircularProgress'
 import { useSelector, useDispatch } from 'react-redux'
 import { selectCurrentUser, fetchCurrentUserAPI } from '~/redux/user/userSlice'
 import { fetchBillingPlansAPI, fetchMyBillingAPI, openUpgradeModal } from '~/redux/billing/billingSlice'
+import { BILLING_ENABLED } from '~/utils/constants'
 import KanflowIcon from '~/components/Icons/KanflowIcon'
 import AiCopilotWidget from '~/components/AiCopilot/AiCopilotWidget'
 import FocusTimerTicker from '~/components/FocusTimer/FocusTimerTicker'
@@ -130,16 +131,19 @@ function App() {
 
   // Đồng bộ bảng giá, gói Pro & lắng nghe sự kiện yêu cầu nâng cấp / cập nhật gói realtime
   useEffect(() => {
+    if (!BILLING_ENABLED) return
     dispatch(fetchBillingPlansAPI())
   }, [dispatch])
 
   useEffect(() => {
+    if (!BILLING_ENABLED) return
     if (currentUserId) {
       dispatch(fetchMyBillingAPI())
     }
   }, [dispatch, currentUserId])
 
   useEffect(() => {
+    if (!BILLING_ENABLED) return
     const handleProRequired = (e) => {
       dispatch(openUpgradeModal(e?.detail?.feature || null))
     }
@@ -161,7 +165,7 @@ function App() {
         {/* Landing Page: khách chưa đăng nhập xem trang giới thiệu; đã đăng nhập tự chuyển vào /boards */}
         <Route path='/' element={currentUser ? <Navigate to='/boards/' replace={true} /> : <PageFade><Home /></PageFade>} />
         <Route path='/home' element={<PageFade><Home /></PageFade>} />
-        <Route path='/pricing' element={<PageFade><Pricing /></PageFade>} />
+        <Route path='/pricing' element={BILLING_ENABLED ? <PageFade><Pricing /></PageFade> : <Navigate to='/' replace={true} />} />
 
         {/* Protected Routes (Hiểu đơn giản trong dự án của chúng ta là những route chỉ cho truy cập sau khi đã login) */}
         <Route element={<ProtectedRoute user={currentUser} />}>
@@ -180,7 +184,7 @@ function App() {
           {/* User Settings */}
           <Route path='settings/account' element={<PageFade><Settings /></PageFade>} />
           <Route path='settings/security' element={<PageFade><Settings /></PageFade>} />
-          <Route path='settings/billing' element={<PageFade><Settings /></PageFade>} />
+          <Route path='settings/billing' element={BILLING_ENABLED ? <PageFade><Settings /></PageFade> : <Navigate to='/settings/account' replace={true} />} />
 
           {/* Admin Coupons & Revenue Console */}
           <Route path='admin/coupons' element={<PageFade><CouponsAdmin /></PageFade>} />
@@ -198,7 +202,7 @@ function App() {
       </Routes>
       <AiCopilotWidget />
       <FocusTimerTicker />
-      <UpgradeProModal />
+      {BILLING_ENABLED && <UpgradeProModal />}
     </Suspense>
   )
 }

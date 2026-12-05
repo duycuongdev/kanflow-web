@@ -22,6 +22,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import { selectCurrentActiveBoard } from '~/redux/activeBoard/activeBoardSlice'
 import { selectCurrentUser } from '~/redux/user/userSlice'
 import { selectIsPro, openUpgradeModal } from '~/redux/billing/billingSlice'
+import { BILLING_ENABLED } from '~/utils/constants'
 import GuidedTour from '~/components/Modal/GuidedTour/GuidedTour'
 import KeyboardShortcutsModal from '~/components/Modal/KeyboardShortcutsModal/KeyboardShortcutsModal'
 
@@ -135,7 +136,8 @@ function AppBar() {
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 2 } }}>
           {/* Nút nâng cấp Pro hoặc huy hiệu PRO */}
-          <Box sx={{ display: { xs: 'none', md: 'inline-flex' } }}>
+          {BILLING_ENABLED && (
+            <Box sx={{ display: { xs: 'none', md: 'inline-flex' } }}>
             {isPro ? (
               <Chip
                 component={Link}
@@ -174,7 +176,8 @@ function AppBar() {
                 {t('billing.upgradeShort')}
               </Button>
             )}
-          </Box>
+            </Box>
+          )}
 
           {/* search board */}
           <Box data-tour="appbar-search">

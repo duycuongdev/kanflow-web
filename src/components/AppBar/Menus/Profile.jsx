@@ -22,6 +22,7 @@ import LocalOfferRoundedIcon from '@mui/icons-material/LocalOfferRounded'
 import { useSelector, useDispatch } from 'react-redux'
 import { selectCurrentUser, logoutUserAPI } from '~/redux/user/userSlice'
 import { selectIsPro, selectIsAdmin } from '~/redux/billing/billingSlice'
+import { BILLING_ENABLED } from '~/utils/constants'
 import { useConfirm } from 'material-ui-confirm'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -121,15 +122,17 @@ function Profile({ onOpenTour, onOpenShortcuts, openUpward = false, showPreferen
             /> {t('profileMenu.profile')}
           </MenuItem>
         </Link>
-        <Link to='/settings/billing' style={{ color: 'inherit', textDecoration: 'none' }}>
-          <MenuItem>
-            <ListItemIcon>
-              <WorkspacePremiumRoundedIcon fontSize="small" sx={{ color: isPro ? '#f59e0b' : '#2563EB' }} />
-            </ListItemIcon>
-            {isPro ? t('profileMenu.managePlanPro') : t('profileMenu.upgradePro')}
-          </MenuItem>
-        </Link>
-        {isAdmin && (
+        {BILLING_ENABLED && (
+          <Link to='/settings/billing' style={{ color: 'inherit', textDecoration: 'none' }}>
+            <MenuItem>
+              <ListItemIcon>
+                <WorkspacePremiumRoundedIcon fontSize="small" sx={{ color: isPro ? '#f59e0b' : '#2563EB' }} />
+              </ListItemIcon>
+              {isPro ? t('profileMenu.managePlanPro') : t('profileMenu.upgradePro')}
+            </MenuItem>
+          </Link>
+        )}
+        {BILLING_ENABLED && isAdmin && (
           <Link to='/admin/coupons' style={{ color: 'inherit', textDecoration: 'none' }}>
             <MenuItem>
               <ListItemIcon>

@@ -14,6 +14,7 @@ import AccountTab from './AccountTab'
 import SecurityTab from './SecurityTab'
 import BillingTab from './BillingTab'
 import { useTranslation } from 'react-i18next'
+import { BILLING_ENABLED } from '~/utils/constants'
 
 // Khai báo đống tabs ra biến const để dùng lại cho gọn
 const TABS = {
@@ -28,7 +29,7 @@ function Settings() {
   // Function đơn giản có nhiệm vụ lấy ra cái tab mặc định dựa theo url.
   const getDefaultTab = () => {
     if (location.pathname.includes(TABS.SECURITY)) return TABS.SECURITY
-    if (location.pathname.includes(TABS.BILLING)) return TABS.BILLING
+    if (BILLING_ENABLED && location.pathname.includes(TABS.BILLING)) return TABS.BILLING
     return TABS.ACCOUNT
   }
   // State lưu trữ giá trị tab nào đang active
@@ -62,18 +63,22 @@ function Settings() {
               iconPosition="start"
               component={Link}
               to="/settings/security" />
-            <Tab
-              label={t('settings.billing')}
-              value={TABS.BILLING}
-              icon={<WorkspacePremiumRoundedIcon />}
-              iconPosition="start"
-              component={Link}
-              to="/settings/billing" />
+            {BILLING_ENABLED && (
+              <Tab
+                label={t('settings.billing')}
+                value={TABS.BILLING}
+                icon={<WorkspacePremiumRoundedIcon />}
+                iconPosition="start"
+                component={Link}
+                to="/settings/billing" />
+            )}
           </TabList>
         </Box>
         <TabPanel value={TABS.ACCOUNT} sx={{ pb: { xs: 'calc(80px + env(safe-area-inset-bottom, 0px))', sm: 3 } }}><AccountTab /></TabPanel>
         <TabPanel value={TABS.SECURITY} sx={{ pb: { xs: 'calc(80px + env(safe-area-inset-bottom, 0px))', sm: 3 } }}><SecurityTab /></TabPanel>
-        <TabPanel value={TABS.BILLING} sx={{ pb: { xs: 'calc(80px + env(safe-area-inset-bottom, 0px))', sm: 3 } }}><BillingTab /></TabPanel>
+        {BILLING_ENABLED && (
+          <TabPanel value={TABS.BILLING} sx={{ pb: { xs: 'calc(80px + env(safe-area-inset-bottom, 0px))', sm: 3 } }}><BillingTab /></TabPanel>
+        )}
       </TabContext>
     </Container>
   )
