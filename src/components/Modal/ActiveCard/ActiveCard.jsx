@@ -540,7 +540,7 @@ function ActiveCard() {
           maxHeight: { xs: '92dvh', sm: 'calc(100dvh - 70px)' },
           maxWidth: 900,
           boxShadow: 24,
-          borderRadius: { xs: '20px 20px 0 0', sm: '10px' },
+          borderRadius: { xs: '5px 5px 0 0', sm: '5px' },
           border: 'none',
           outline: 0,
           overflow: 'hidden',
@@ -698,10 +698,11 @@ function ActiveCard() {
                             textTransform: 'none',
                             fontSize: '0.85rem',
                             fontWeight: 500,
-                            borderRadius: '4px',
+                            borderRadius: '5px',
                             borderColor: 'divider',
-                            px: 1,
+                            px: 1.25,
                             py: 0.5,
+                            whiteSpace: 'nowrap',
                             bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.05)' : '#f4f5f7'
                           }}
                         >

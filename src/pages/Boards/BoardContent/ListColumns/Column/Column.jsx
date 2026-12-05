@@ -207,7 +207,7 @@ function Column({ column }) {
           ml: { xs: 0, sm: 2 },
           mr: { xs: 1.5, sm: 0 },
           scrollSnapAlign: { xs: 'center', sm: 'none' },
-          borderRadius: { xs: '12px', sm: '6px' },
+          borderRadius: '5px',
           height: 'fit-content',
           maxHeight: (theme) => `calc(${theme.trello.boardContentHeight} - ${theme.spacing(4)})`
         }

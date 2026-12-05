@@ -86,31 +86,33 @@ function InviteBoardUser({ boardId, board, iconOnly = false }) {
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
       >
-        <form onSubmit={handleSubmit(submitInviteUserToBoard)} style={{ width: '340px', maxWidth: 'calc(100vw - 32px)' }}>
-          <Box sx={{ p: '15px 20px 20px 20px', display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <Typography variant="span" sx={{ fontWeight: 'bold', fontSize: '16px' }}>{t('board.inviteUser')}</Typography>
-            <Box>
-              <TextField
-                autoFocus
-                fullWidth
-                label={t('board.inviteEmailPlaceholder')}
-                type="text"
-                variant="outlined"
-                {...register('inviteeEmail', {
-                  required: t('validation.required'),
-                  pattern: { value: EMAIL_RULE, message: t('validation.emailInvalid') }
-                })}
-                error={!!errors['inviteeEmail']}
-              />
-              <FieldErrorAlert errors={errors} fieldName={'inviteeEmail'} />
-            </Box>
+        <form onSubmit={handleSubmit(submitInviteUserToBoard)} style={{ width: '360px', maxWidth: 'calc(100vw - 32px)' }}>
+          <Box sx={{ p: '16px 18px', display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+            <Typography variant="span" sx={{ fontWeight: 'bold', fontSize: '15px' }}>{t('board.inviteUser')}</Typography>
+            <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
+              <Box sx={{ flex: 1, minWidth: 0 }}>
+                <TextField
+                  autoFocus
+                  fullWidth
+                  size="small"
+                  label={t('board.inviteEmailPlaceholder')}
+                  type="text"
+                  variant="outlined"
+                  {...register('inviteeEmail', {
+                    required: t('validation.required'),
+                    pattern: { value: EMAIL_RULE, message: t('validation.emailInvalid') }
+                  })}
+                  error={!!errors['inviteeEmail']}
+                />
+                <FieldErrorAlert errors={errors} fieldName={'inviteeEmail'} />
+              </Box>
 
-            <Box sx={{ alignSelf: 'flex-end' }}>
               <Button
                 className="interceptor-loading"
                 type="submit"
                 variant="contained"
-                color="info"
+                color="primary"
+                sx={{ height: 40, px: 2, flexShrink: 0, borderRadius: '5px' }}
               >
                 {t('board.invite')}
               </Button>

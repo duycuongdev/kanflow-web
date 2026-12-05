@@ -13,6 +13,9 @@ const BOARD_CONTENT_HEIGHT = 'var(--trello-board-content-height)'
 
 // Create a theme instance.
 const theme = extendTheme({
+  shape: {
+    borderRadius: 5
+  },
   // kích thước giao diện
   trello: {
     appBarHeight: APP_BAR_HEIGHT,
@@ -163,14 +166,29 @@ const theme = extendTheme({
     MuiPaper: {
       styleOverrides: {
         root: {
-          backgroundImage: 'none'
+          backgroundImage: 'none',
+          borderRadius: 5
         }
       }
     },
     MuiDialog: {
       styleOverrides: {
         paper: {
-          borderRadius: 16
+          borderRadius: 5
+        }
+      }
+    },
+    MuiMenu: {
+      styleOverrides: {
+        paper: {
+          borderRadius: 5
+        }
+      }
+    },
+    MuiChip: {
+      styleOverrides: {
+        root: {
+          borderRadius: 5
         }
       }
     },
@@ -178,7 +196,7 @@ const theme = extendTheme({
       styleOverrides: {
         root: ({ theme }) => ({
           backgroundImage: 'none',
-          borderRadius: 10,
+          borderRadius: 5,
           border: `1px solid ${theme.palette.divider}`,
           boxShadow: theme.palette.mode === 'dark'
             ? '0 1px 2px rgba(0, 0, 0, 0.25)'
@@ -191,7 +209,7 @@ const theme = extendTheme({
       styleOverrides: {
         root: {
           textTransform: 'none',
-          borderRadius: 8,
+          borderRadius: 5,
           fontWeight: 600,
           boxShadow: 'none',
           '&:hover': {
@@ -222,7 +240,7 @@ const theme = extendTheme({
       styleOverrides: {
         root: {
           fontSize: '0.875rem',
-          borderRadius: 8,
+          borderRadius: 5,
           '& fieldset': { borderWidth: '1px' },
           '&:hover fieldset': { borderWidth: '1px' },
           '&.Mui-focused fieldset': { borderWidth: '1.5px' }

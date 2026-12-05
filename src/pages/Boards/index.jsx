@@ -24,11 +24,8 @@ import { motion } from 'framer-motion'
 import randomColor from 'randomcolor'
 import { CreateBoardModal } from './create'
 import ImportBoardModal from './ImportBoardModal'
-import AiGenerateBoardModal from './AiGenerateBoardModal'
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined'
-import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded'
 import WorkspacePremiumRoundedIcon from '@mui/icons-material/WorkspacePremiumRounded'
-import Chip from '@mui/material/Chip'
 import { useSelector, useDispatch } from 'react-redux'
 import { selectCurrentUser } from '~/redux/user/userSlice'
 import { selectIsPro, selectMyBilling, selectPlanLimits, openUpgradeModal } from '~/redux/billing/billingSlice'
@@ -47,8 +44,8 @@ const SidebarItem = styled(Box)(({ theme }) => ({
   gap: '12px',
   cursor: 'pointer',
   color: theme.palette.mode === 'dark' ? '#94a3b8' : '#475569',
-  padding: '10px 14px',
-  borderRadius: '10px',
+  padding: '8px 12px',
+  borderRadius: '5px',
   fontWeight: 500,
   fontSize: '0.885rem',
   transition: 'all 0.18s cubic-bezier(0.4, 0, 0.2, 1)',
@@ -94,7 +91,7 @@ function CreateBoardTile({ onClick }) {
         alignItems: 'center',
         justifyContent: 'center',
         gap: 1,
-        borderRadius: '10px',
+        borderRadius: '5px',
         bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.04)' : 'rgba(0, 82, 204, 0.04)',
         border: '2px dashed',
         borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.2)' : 'rgba(0, 82, 204, 0.35)',
@@ -129,7 +126,7 @@ function ImportBoardTile({ onClick }) {
         alignItems: 'center',
         justifyContent: 'center',
         gap: 1,
-        borderRadius: '10px',
+        borderRadius: '5px',
         bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.04)' : 'rgba(14, 165, 233, 0.04)',
         border: '2px dashed',
         borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.2)' : 'rgba(14, 165, 233, 0.4)',
@@ -167,7 +164,6 @@ function Boards() {
   // Ô "+ Create new board" trong lưới board mở modal tạo board
   const [openCreateBoardModal, setOpenCreateBoardModal] = useState(false)
   const [openImportBoardModal, setOpenImportBoardModal] = useState(false)
-  const [openAiGenerateModal, setOpenAiGenerateModal] = useState(false)
 
   const handleRequestCreateBoard = () => {
     const usedBoards = myBilling?.usage?.activeOwnedBoards ?? 0
@@ -269,16 +265,16 @@ function Boards() {
             elevation={0}
             data-tour="boards-sidebar"
             sx={{
-              width: { xs: '100%', md: '260px' },
+              width: { xs: '100%', md: '240px' },
               flexShrink: 0,
-              mr: { xs: 0, md: 4 },
+              mr: { xs: 0, md: 2 },
               display: { xs: 'none', md: 'block' },
-              p: 2,
-              borderRadius: 3.5,
+              p: 1.5,
+              borderRadius: '5px',
               border: '1px solid',
               borderColor: 'divider',
               bgcolor: 'background.paper',
-              boxShadow: (theme) => theme.palette.mode === 'dark' ? '0 4px 20px rgba(0,0,0,0.25)' : '0 1px 3px rgba(15, 23, 42, 0.05)',
+              boxShadow: 'none',
               alignSelf: 'flex-start'
             }}
           >
@@ -362,12 +358,12 @@ function Boards() {
                 onClick={handleRequestCreateBoard}
                 sx={{
                   justifyContent: 'flex-start',
-                  px: 2,
-                  py: 1.1,
-                  borderRadius: '10px',
+                  px: 1.5,
+                  py: 0.9,
+                  borderRadius: '5px',
                   textTransform: 'none',
-                  fontWeight: 700,
-                  fontSize: '0.875rem',
+                  fontWeight: 600,
+                  fontSize: '0.85rem',
                   bgcolor: '#0052cc',
                   boxShadow: 'none',
                   '&:hover': {
@@ -381,42 +377,23 @@ function Boards() {
 
               <Button
                 variant="outlined"
-                startIcon={<AutoAwesomeRoundedIcon sx={{ color: '#7c3aed' }} />}
-                onClick={() => setOpenAiGenerateModal(true)}
-                sx={{
-                  justifyContent: 'space-between',
-                  px: 2,
-                  py: 1,
-                  borderRadius: '10px',
-                  textTransform: 'none',
-                  fontWeight: 600,
-                  fontSize: '0.85rem',
-                  borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.4)' : 'rgba(124, 58, 237, 0.35)',
-                  color: (theme) => theme.palette.mode === 'dark' ? '#c4b5fd' : '#6d28d9'
-                }}
-              >
-                <span>{t('boards.aiCreateBoardBtn')}</span>
-                {!isPro && <Chip size="small" label="PRO" color="warning" sx={{ height: 18, fontSize: '0.65rem', fontWeight: 800 }} />}
-              </Button>
-
-              <Button
-                variant="outlined"
                 startIcon={<FileUploadOutlinedIcon />}
                 onClick={() => setOpenImportBoardModal(true)}
                 sx={{
                   justifyContent: 'flex-start',
-                  px: 2,
-                  py: 1,
-                  borderRadius: '10px',
+                  px: 1.5,
+                  py: 0.9,
+                  borderRadius: '5px',
                   textTransform: 'none',
                   fontWeight: 600,
                   fontSize: '0.85rem',
                   border: '1px solid',
-                  borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.18)' : 'rgba(0, 82, 204, 0.25)',
-                  color: (theme) => theme.palette.mode === 'dark' ? '#93c5fd' : '#0052cc',
+                  borderColor: 'divider',
+                  color: 'text.primary',
                   '&:hover': {
-                    borderColor: '#0052cc',
-                    bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(0, 82, 204, 0.12)' : 'rgba(0, 82, 204, 0.05)'
+                    borderColor: 'primary.main',
+                    color: 'primary.main',
+                    bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(56, 189, 248, 0.08)' : 'rgba(0, 82, 204, 0.04)'
                   }
                 }}
               >
@@ -552,7 +529,7 @@ function Boards() {
                         display: 'flex',
                         flexDirection: 'column',
                         justifyContent: 'space-between',
-                        borderRadius: '10px',
+                        borderRadius: '5px',
                         overflow: 'hidden',
                         bgcolor: (theme) => theme.palette.mode === 'dark' ? '#1e293b' : '#ffffff',
                         border: '1px solid',
@@ -652,13 +629,6 @@ function Boards() {
               open={openImportBoardModal}
               onClose={() => setOpenImportBoardModal(false)}
               afterImportBoard={afterCreateNewBoard}
-            />
-
-            {/* Modal tạo bảng thông minh bằng AI (Pro) */}
-            <AiGenerateBoardModal
-              open={openAiGenerateModal}
-              onClose={() => setOpenAiGenerateModal(false)}
-              afterCreate={afterCreateNewBoard}
             />
 
             {/* Phân trang */}
