@@ -138,44 +138,44 @@ function AppBar() {
           {/* Nút nâng cấp Pro hoặc huy hiệu PRO */}
           {BILLING_ENABLED && (
             <Box sx={{ display: { xs: 'none', md: 'inline-flex' } }}>
-            {isPro ? (
-              <Chip
-                component={Link}
-                to="/settings/billing"
-                clickable
-                size="small"
-                icon={<WorkspacePremiumRoundedIcon sx={{ color: '#fbbf24 !important', fontSize: 16 }} />}
-                label="PRO"
-                sx={{
-                  fontWeight: 800,
-                  color: '#fef3c7',
-                  bgcolor: 'rgba(245, 158, 11, 0.2)',
-                  border: '1px solid rgba(251, 191, 36, 0.45)',
-                  letterSpacing: '0.5px'
-                }}
-              />
-            ) : (
-              <Button
-                size="small"
-                variant="contained"
-                startIcon={<WorkspacePremiumRoundedIcon sx={{ fontSize: 16 }} />}
-                onClick={() => dispatch(openUpgradeModal())}
-                sx={{
-                  borderRadius: 99,
-                  px: 1.6,
-                  py: 0.5,
-                  fontWeight: 700,
-                  fontSize: '0.78rem',
-                  whiteSpace: 'nowrap',
-                  bgcolor: '#f59e0b',
-                  color: '#0f172a',
-                  boxShadow: '0 2px 10px rgba(245, 158, 11, 0.35)',
-                  '&:hover': { bgcolor: '#fbbf24' }
-                }}
-              >
-                {t('billing.upgradeShort')}
-              </Button>
-            )}
+              {isPro ? (
+                <Chip
+                  component={Link}
+                  to="/settings/billing"
+                  clickable
+                  size="small"
+                  icon={<WorkspacePremiumRoundedIcon sx={{ color: '#fbbf24 !important', fontSize: 16 }} />}
+                  label="PRO"
+                  sx={{
+                    fontWeight: 800,
+                    color: '#fef3c7',
+                    bgcolor: 'rgba(245, 158, 11, 0.2)',
+                    border: '1px solid rgba(251, 191, 36, 0.45)',
+                    letterSpacing: '0.5px'
+                  }}
+                />
+              ) : (
+                <Button
+                  size="small"
+                  variant="contained"
+                  startIcon={<WorkspacePremiumRoundedIcon sx={{ fontSize: 16 }} />}
+                  onClick={() => dispatch(openUpgradeModal())}
+                  sx={{
+                    borderRadius: 99,
+                    px: 1.6,
+                    py: 0.5,
+                    fontWeight: 700,
+                    fontSize: '0.78rem',
+                    whiteSpace: 'nowrap',
+                    bgcolor: '#f59e0b',
+                    color: '#0f172a',
+                    boxShadow: '0 2px 10px rgba(245, 158, 11, 0.35)',
+                    '&:hover': { bgcolor: '#fbbf24' }
+                  }}
+                >
+                  {t('billing.upgradeShort')}
+                </Button>
+              )}
             </Box>
           )}
 

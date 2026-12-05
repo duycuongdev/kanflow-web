@@ -110,14 +110,14 @@ export const selectPlanLimits = (state) => {
   }
   return state.billing.myBilling?.subscription?.limits ||
     state.user.currentUser?.subscription?.limits || {
-      maxActiveBoards: 5,
-      aiDailyLimit: 5,
-      aiBoardGenerateAllowed: false,
-      exportBoardAllowed: false,
-      focusQueueMaxCards: 3,
-      maxAttachmentSizeBytes: 5 * 1024 * 1024,
-      maxAttachmentSizeMB: 5
-    }
+    maxActiveBoards: 5,
+    aiDailyLimit: 5,
+    aiBoardGenerateAllowed: false,
+    exportBoardAllowed: false,
+    focusQueueMaxCards: 3,
+    maxAttachmentSizeBytes: 5 * 1024 * 1024,
+    maxAttachmentSizeMB: 5
+  }
 }
 
 export const selectUpgradeModalState = (state) => ({

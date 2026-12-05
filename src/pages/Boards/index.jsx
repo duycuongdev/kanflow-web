@@ -39,7 +39,6 @@ import { useConfirm } from 'material-ui-confirm'
 import { toast } from 'react-toastify'
 import { slugify } from '~/utils/formatter'
 import { useTranslation } from 'react-i18next'
-import FocusTimerSidebarCard from '~/components/FocusTimer/FocusTimerSidebarCard'
 
 // Styles của các Sidebar item menu - thiết kế dạng pill phẳng hiện đại, chuyển động êm
 const SidebarItem = styled(Box)(({ theme }) => ({
@@ -63,16 +62,16 @@ const SidebarItem = styled(Box)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(0, 82, 204, 0.05)',
     color: theme.palette.mode === 'dark' ? '#f1f5f9' : '#0f172a',
     '& .MuiSvgIcon-root': {
-      color: '#0052cc'
+      color: theme.palette.mode === 'dark' ? '#38bdf8' : '#0052cc'
     }
   },
   '&.active': {
-    color: '#0052cc',
+    color: theme.palette.mode === 'dark' ? '#38bdf8' : '#0052cc',
     fontWeight: 700,
-    backgroundColor: theme.palette.mode === 'dark' ? 'rgba(0, 82, 204, 0.18)' : 'rgba(0, 82, 204, 0.08)',
-    boxShadow: theme.palette.mode === 'dark' ? 'inset 0 0 0 1px rgba(0, 82, 204, 0.3)' : 'inset 0 0 0 1px rgba(0, 82, 204, 0.14)',
+    backgroundColor: theme.palette.mode === 'dark' ? 'rgba(56, 189, 248, 0.14)' : 'rgba(0, 82, 204, 0.08)',
+    boxShadow: theme.palette.mode === 'dark' ? 'inset 0 0 0 1px rgba(56, 189, 248, 0.28)' : 'inset 0 0 0 1px rgba(0, 82, 204, 0.14)',
     '& .MuiSvgIcon-root': {
-      color: '#0052cc'
+      color: theme.palette.mode === 'dark' ? '#38bdf8' : '#0052cc'
     }
   }
 }))

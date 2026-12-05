@@ -30,7 +30,6 @@ import PauseRoundedIcon from '@mui/icons-material/PauseRounded'
 import StopRoundedIcon from '@mui/icons-material/StopRounded'
 import RestartAltRoundedIcon from '@mui/icons-material/RestartAltRounded'
 import TimerRoundedIcon from '@mui/icons-material/TimerRounded'
-import EventNoteRoundedIcon from '@mui/icons-material/EventNoteRounded'
 import EmojiEventsRoundedIcon from '@mui/icons-material/EmojiEventsRounded'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import ExpandLessIcon from '@mui/icons-material/ExpandLess'
@@ -53,7 +52,6 @@ import {
   resetFocusTimer,
   switchTimerMode,
   setCustomMinutes,
-  setFocusTask,
   startFocusPlan,
   selectFocusQueue,
   addCardToQueue,
@@ -69,9 +67,7 @@ import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded'
 import RadioButtonUncheckedRoundedIcon from '@mui/icons-material/RadioButtonUncheckedRounded'
 import RadioButtonCheckedRoundedIcon from '@mui/icons-material/RadioButtonCheckedRounded'
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded'
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded'
 import SwapHorizRoundedIcon from '@mui/icons-material/SwapHorizRounded'
-import TaskAltRoundedIcon from '@mui/icons-material/TaskAltRounded'
 import Pagination from '@mui/material/Pagination'
 
 import Checkbox from '@mui/material/Checkbox'
@@ -292,6 +288,7 @@ function CardChecklistPanel({
 }
 
 /** Cascade chọn nhiệm vụ: Bảng → Card → Checklist → Item (tái dùng pattern của Schedule popover) */
+// eslint-disable-next-line no-unused-vars
 function TaskCascade({ onChainChange, initialTask, onClearTask, onActiveCardChange, activeCardChecklists, onToggleChecklistItem }) {
   const { t } = useTranslation()
   const [boards, setBoards] = useState(() => cachedBoards || [])
@@ -303,7 +300,7 @@ function TaskCascade({ onChainChange, initialTask, onClearTask, onActiveCardChan
   const [loadingBoard, setLoadingBoard] = useState(false)
   // false = đã chọn xong nhiệm vụ (thu gọn chỉ hiện nhiệm vụ); true = đang mở lại các ô chọn
   const [editingAttach, setEditingAttach] = useState(false)
-  const [savingComplete, setSavingComplete] = useState(false)
+  const [, setSavingComplete] = useState(false)
 
   // Đồng bộ khi initialTask từ bên ngoài thay đổi (ví dụ khi user bấm "Tập trung" từ thẻ khác hoặc lịch)
   useEffect(() => {
@@ -320,6 +317,7 @@ function TaskCascade({ onChainChange, initialTask, onClearTask, onActiveCardChan
       setItemId('')
       setEditingAttach(false)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialTask?.cardId, initialTask?.boardId, initialTask?.checklistId, initialTask?.checklistItemId])
 
   const selectedCardLocal = cardOptions.find((c) => c._id === cardId)

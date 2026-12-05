@@ -203,7 +203,7 @@ function Column({ column }) {
         sx={{
           minWidth: { xs: '84vw', sm: '300px' },
           maxWidth: { xs: '84vw', sm: '300px' },
-          bgcolor: (theme) => (theme.palette.mode === 'dark' ? '#333643' : '#ebecf0'),
+          bgcolor: (theme) => (theme.palette.mode === 'dark' ? '#1E293B' : '#ebecf0'),
           ml: { xs: 0, sm: 2 },
           mr: { xs: 1.5, sm: 0 },
           scrollSnapAlign: { xs: 'center', sm: 'none' },

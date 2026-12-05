@@ -62,10 +62,10 @@ const theme = extendTheme({
     dark: {
       palette: {
         primary: {
-          main: '#38BDF8',
-          light: '#7DD3FC',
-          dark: '#0284C7',
-          contrastText: '#091229'
+          main: '#3B82F6',
+          light: '#38BDF8',
+          dark: '#2563EB',
+          contrastText: '#FFFFFF'
         },
         secondary: {
           main: '#818CF8',
