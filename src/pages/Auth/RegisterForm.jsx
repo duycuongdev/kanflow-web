@@ -114,7 +114,7 @@ function RegisterForm() {
         <CardEntrance delay={0.1}>
           <MuiCard sx={{
             width: '100%',
-            borderRadius: 3.5,
+            borderRadius: '5px',
             boxShadow: (theme) => theme.palette.mode === 'dark'
               ? '0 12px 40px rgba(0, 0, 0, 0.45)'
               : '0 12px 36px rgba(0, 0, 0, 0.08)',
@@ -153,7 +153,7 @@ function RegisterForm() {
               p: 1.5,
               mb: 2.5,
               bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.05)' : '#f4f5f7',
-              borderRadius: 2,
+              borderRadius: '5px',
               border: '1px dashed',
               borderColor: 'primary.main'
             }}>
@@ -162,7 +162,7 @@ function RegisterForm() {
               </Typography>
             </Box>
 
-            <Alert severity="info" sx={{ mb: 3, borderRadius: 2, textAlign: 'left', fontSize: '0.825rem' }}>
+            <Alert severity="info" sx={{ mb: 3, borderRadius: '5px', textAlign: 'left', fontSize: '0.825rem' }}>
               {t('auth.activationHint')}
             </Alert>
 
@@ -177,7 +177,7 @@ function RegisterForm() {
                   onClick={() => window.open('https://mail.google.com', '_blank')}
                   sx={{
                     py: 1.3,
-                    borderRadius: 2,
+                    borderRadius: '5px',
                     fontWeight: 700,
                     textTransform: 'none',
                     boxShadow: 'none'
@@ -196,7 +196,7 @@ function RegisterForm() {
                 fullWidth
                 sx={{
                   py: 1.3,
-                  borderRadius: 2,
+                  borderRadius: '5px',
                   fontWeight: 700,
                   textTransform: 'none'
                 }}
@@ -227,7 +227,7 @@ function RegisterForm() {
       <CardEntrance delay={0.1}>
         <MuiCard sx={{
           width: '100%',
-          borderRadius: 3.5,
+          borderRadius: '5px',
           boxShadow: (theme) => theme.palette.mode === 'dark'
             ? '0 12px 40px rgba(0, 0, 0, 0.45)'
             : '0 12px 36px rgba(0, 0, 0, 0.08)',
@@ -245,19 +245,7 @@ function RegisterForm() {
             alignItems: 'center',
             gap: 1
           }}>
-            <Box sx={{
-              width: 44,
-              height: 44,
-              borderRadius: 2,
-              bgcolor: 'primary.main',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'white',
-              boxShadow: '0 4px 12px rgba(12, 102, 228, 0.3)'
-            }}>
-              <KanflowIcon fontSize="medium" sx={{ color: 'white' }} />
-            </Box>
+            <KanflowIcon variant="color" sx={{ fontSize: 40 }} />
             <Typography component="h1" variant="h5" fontWeight={800} sx={{ letterSpacing: '-0.5px' }}>
               {t('auth.registerHeader')}
             </Typography>
@@ -350,7 +338,7 @@ function RegisterForm() {
               fullWidth
               sx={{
                 py: 1.3,
-                borderRadius: 2,
+                borderRadius: '5px',
                 fontWeight: 700,
                 fontSize: '1rem',
                 textTransform: 'none',

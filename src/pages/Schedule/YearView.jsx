@@ -41,7 +41,7 @@ function MiniMonth({ monthDate, entries, holidayMap, onDayClick }) {
   return (
     <Box sx={{
       bgcolor: (theme) => theme.palette.mode === 'dark' ? '#101828' : '#fff',
-      borderRadius: 2, border: '1px solid', borderColor: 'divider', p: 1.25
+      borderRadius: '5px', border: '1px solid', borderColor: 'divider', p: 1.25
     }}>
       <Typography
         onClick={(e) => { e.stopPropagation(); onDayClick(monthDate.startOf('month'), 'month') }}

@@ -198,7 +198,7 @@ function CardActivitySection({
                     p: '8px 12px',
                     mt: '4px',
                     border: '0.5px solid rgba(0, 0, 0, 0.2)',
-                    borderRadius: '4px',
+                    borderRadius: '5px',
                     wordBreak: 'break-word',
                     boxShadow: '0 0 1px rgba(0, 0, 0, 0.2)'
                   }}>

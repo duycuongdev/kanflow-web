@@ -72,7 +72,7 @@ function Auth() {
       }}>
         <Card sx={{
           width: 220,
-          borderRadius: 3,
+          borderRadius: '5px',
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',
           bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.95)' : 'rgba(255, 255, 255, 0.95)',
           backdropFilter: 'blur(10px)',
@@ -108,7 +108,7 @@ function Auth() {
       }}>
         <Card sx={{
           width: 220,
-          borderRadius: 3,
+          borderRadius: '5px',
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',
           bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.95)' : 'rgba(255, 255, 255, 0.95)',
           backdropFilter: 'blur(10px)',
@@ -149,19 +149,7 @@ function Auth() {
         justifyContent: 'space-between'
       }}>
         <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <Box sx={{
-            width: 36,
-            height: 36,
-            borderRadius: 1.5,
-            bgcolor: 'rgba(255, 255, 255, 0.2)',
-            backdropFilter: 'blur(6px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            border: '1px solid rgba(255, 255, 255, 0.3)'
-          }}>
-            <KanflowIcon fontSize="small" sx={{ color: 'white' }} />
-          </Box>
+          <KanflowIcon sx={{ fontSize: 26, color: 'white' }} />
           <Typography variant="h5" sx={{ fontWeight: 800, color: 'white', letterSpacing: '-0.5px' }}>
             Kanflow
           </Typography>

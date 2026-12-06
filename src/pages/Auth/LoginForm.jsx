@@ -70,7 +70,7 @@ function LoginForm() {
       <CardEntrance delay={0.1}>
         <MuiCard sx={{
           width: '100%',
-          borderRadius: 3.5,
+          borderRadius: '5px',
           boxShadow: (theme) => theme.palette.mode === 'dark'
             ? '0 12px 40px rgba(0, 0, 0, 0.45)'
             : '0 12px 36px rgba(0, 0, 0, 0.08)',
@@ -88,19 +88,7 @@ function LoginForm() {
             alignItems: 'center',
             gap: 1
           }}>
-            <Box sx={{
-              width: 44,
-              height: 44,
-              borderRadius: 2,
-              bgcolor: 'primary.main',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'white',
-              boxShadow: '0 4px 12px rgba(12, 102, 228, 0.3)'
-            }}>
-              <KanflowIcon fontSize="medium" sx={{ color: 'white' }} />
-            </Box>
+            <KanflowIcon variant="color" sx={{ fontSize: 40 }} />
             <Typography component="h1" variant="h5" fontWeight={800} sx={{ letterSpacing: '-0.5px' }}>
               {t('auth.loginTitle')}
             </Typography>
@@ -112,17 +100,17 @@ function LoginForm() {
           {/* Email verification alerts */}
           <Box sx={{ px: 1.5, mb: 1, display: 'flex', flexDirection: 'column', gap: 1 }}>
             {verifiedEmail &&
-              <Alert severity="success" sx={{ borderRadius: 2, '.MuiAlert-message': { overflow: 'hidden' } }}>
+              <Alert severity="success" sx={{ borderRadius: '5px', '.MuiAlert-message': { overflow: 'hidden' } }}>
                 {t('auth.verifiedAlert', { email: verifiedEmail })}
               </Alert>
             }
             {registeredEmail &&
-              <Alert severity="info" sx={{ borderRadius: 2, '.MuiAlert-message': { overflow: 'hidden' } }}>
+              <Alert severity="info" sx={{ borderRadius: '5px', '.MuiAlert-message': { overflow: 'hidden' } }}>
                 {t('auth.registeredAlert', { email: registeredEmail })}
               </Alert>
             }
             {resetSuccessEmail &&
-              <Alert severity="success" sx={{ borderRadius: 2, '.MuiAlert-message': { overflow: 'hidden' } }}>
+              <Alert severity="success" sx={{ borderRadius: '5px', '.MuiAlert-message': { overflow: 'hidden' } }}>
                 {t('auth.resetSuccessAlert')}
               </Alert>
             }
@@ -194,7 +182,7 @@ function LoginForm() {
               fullWidth
               sx={{
                 py: 1.3,
-                borderRadius: 2,
+                borderRadius: '5px',
                 fontWeight: 700,
                 fontSize: '1rem',
                 textTransform: 'none',

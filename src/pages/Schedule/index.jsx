@@ -270,7 +270,7 @@ export default function Schedule() {
         <Box sx={{
           display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap',
           mb: 2, bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#101828' : '#fff',
-          borderRadius: 2, px: 2, py: 1.5, boxShadow: '0 1px 4px rgba(0,0,0,0.06)'
+          borderRadius: '5px', px: 2, py: 1.5, boxShadow: '0 1px 4px rgba(0,0,0,0.06)'
         }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
             <IconButton onClick={goPrev} size='small' aria-label={t('schedule.prev')}>

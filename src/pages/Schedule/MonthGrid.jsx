@@ -41,7 +41,7 @@ export default function MonthGrid({ anchorDate, entries, onDayClick, onEntryClic
   return (
     <Box sx={{
       bgcolor: (theme) => theme.palette.mode === 'dark' ? '#101828' : '#fff',
-      borderRadius: 2, overflow: 'hidden', boxShadow: '0 1px 4px rgba(0,0,0,0.06)'
+      borderRadius: '5px', overflow: 'hidden', boxShadow: '0 1px 4px rgba(0,0,0,0.06)'
     }}>
       {/* Header thứ trong tuần */}
       <Box sx={{ display: 'flex', borderBottom: '1px solid', borderColor: 'divider' }}>

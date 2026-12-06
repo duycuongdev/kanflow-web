@@ -71,7 +71,7 @@ export function CreateBoardModal({ open, onClose, afterCreateNewBoard }) {
         bgcolor: (theme) => theme.palette.mode === 'dark' ? '#1e293b' : '#ffffff',
         color: (theme) => theme.palette.mode === 'dark' ? '#f1f5f9' : '#172b4d',
         boxShadow: '0 20px 40px rgba(0,0,0,0.25)',
-        borderRadius: '12px',
+        borderRadius: '5px',
         border: '1px solid',
         borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)',
         outline: 0,
@@ -125,7 +125,7 @@ export function CreateBoardModal({ open, onClose, afterCreateNewBoard }) {
                     sx={{
                       cursor: 'pointer',
                       p: 1.8,
-                      borderRadius: '10px',
+                      borderRadius: '5px',
                       transition: 'all 0.2s ease',
                       border: '2px solid',
                       borderColor: selectedTemplate === 'kanban'
@@ -150,7 +150,7 @@ export function CreateBoardModal({ open, onClose, afterCreateNewBoard }) {
                         justifyContent: 'center',
                         width: 34,
                         height: 34,
-                        borderRadius: '8px',
+                        borderRadius: '5px',
                         bgcolor: 'primary.main',
                         color: '#fff'
                       }}>
@@ -193,7 +193,7 @@ export function CreateBoardModal({ open, onClose, afterCreateNewBoard }) {
                     sx={{
                       cursor: 'pointer',
                       p: 1.8,
-                      borderRadius: '10px',
+                      borderRadius: '5px',
                       transition: 'all 0.2s ease',
                       border: '2px solid',
                       borderColor: selectedTemplate === 'blank'
@@ -218,7 +218,7 @@ export function CreateBoardModal({ open, onClose, afterCreateNewBoard }) {
                         justifyContent: 'center',
                         width: 34,
                         height: 34,
-                        borderRadius: '8px',
+                        borderRadius: '5px',
                         bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.06)',
                         color: 'text.secondary'
                       }}>

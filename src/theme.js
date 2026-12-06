@@ -25,16 +25,23 @@ const theme = extendTheme({
     columnHeaderheight: COLUMN_HEADER_HEIGHT,
     columnFooterHeight: COLUMN_FOOTER_HEIGHT
   },
-  // màu giao diện (Notion + Stripe + Kanflow Blue)
+  // màu giao diện & hệ chữ cân đối (Plus Jakarta Sans)
   typography: {
     fontFamily: '\'Plus Jakarta Sans\', system-ui, -apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif',
-    h1: { fontWeight: 800, letterSpacing: '-0.03em' },
-    h2: { fontWeight: 700, letterSpacing: '-0.02em' },
-    h3: { fontWeight: 700, letterSpacing: '-0.015em' },
-    h4: { fontWeight: 700, letterSpacing: '-0.01em' },
-    h5: { fontWeight: 700, letterSpacing: '-0.01em' },
-    h6: { fontWeight: 700 },
-    button: { fontWeight: 600 }
+    fontSize: 14,
+    h1: { fontSize: '2.5rem', lineHeight: 1.15, fontWeight: 800, letterSpacing: '-0.03em' },
+    h2: { fontSize: '1.875rem', lineHeight: 1.2, fontWeight: 700, letterSpacing: '-0.02em' },
+    h3: { fontSize: '1.5rem', lineHeight: 1.25, fontWeight: 700, letterSpacing: '-0.015em' },
+    h4: { fontSize: '1.25rem', lineHeight: 1.3, fontWeight: 700, letterSpacing: '-0.01em' },
+    h5: { fontSize: '1.125rem', lineHeight: 1.35, fontWeight: 700, letterSpacing: '-0.01em' },
+    h6: { fontSize: '1rem', lineHeight: 1.4, fontWeight: 600 },
+    subtitle1: { fontSize: '0.9375rem', lineHeight: 1.5, fontWeight: 600 },
+    subtitle2: { fontSize: '0.875rem', lineHeight: 1.45, fontWeight: 600 },
+    body1: { fontSize: '0.875rem', lineHeight: 1.6, fontWeight: 400 },
+    body2: { fontSize: '0.8125rem', lineHeight: 1.5, fontWeight: 400 },
+    caption: { fontSize: '0.75rem', lineHeight: 1.45, fontWeight: 400 },
+    overline: { fontSize: '0.75rem', lineHeight: 1.4, fontWeight: 700, letterSpacing: '0.06em' },
+    button: { fontSize: '0.875rem', lineHeight: 1.43, fontWeight: 600 }
   },
   colorSchemes: {
     light: {
@@ -153,7 +160,7 @@ const theme = extendTheme({
         },
         '*::-webkit-scrollbar-thumb': {
           backgroundColor: 'var(--trello-scrollbar-thumb)',
-          borderRadius: '8px'
+          borderRadius: '5px'
         },
         '*::-webkit-scrollbar-thumb:hover': {
           backgroundColor: 'var(--trello-scrollbar-thumb-hover)'
@@ -188,6 +195,22 @@ const theme = extendTheme({
     MuiChip: {
       styleOverrides: {
         root: {
+          borderRadius: 5,
+          fontSize: '0.75rem'
+        }
+      }
+    },
+    MuiAlert: {
+      styleOverrides: {
+        root: {
+          borderRadius: 5,
+          fontSize: '0.8125rem'
+        }
+      }
+    },
+    MuiPopover: {
+      styleOverrides: {
+        paper: {
           borderRadius: 5
         }
       }

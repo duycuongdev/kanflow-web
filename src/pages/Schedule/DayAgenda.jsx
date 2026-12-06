@@ -45,7 +45,7 @@ export default function DayAgenda({ day, entries, onPrev, onNext, onAddClick, on
         <Box sx={{
           bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,86,48,0.14)' : 'rgba(255,86,48,0.08)',
           border: '1px solid rgba(255,86,48,0.35)',
-          borderRadius: 2, px: 2, py: 1.25, mb: 1.5
+          borderRadius: '5px', px: 2, py: 1.25, mb: 1.5
         }}>
           <Typography sx={{ color: '#ff5630', fontWeight: 700, fontSize: '0.9rem' }}>
             🎉 {holiday.name}
@@ -58,7 +58,7 @@ export default function DayAgenda({ day, entries, onPrev, onNext, onAddClick, on
         <Box sx={{
           textAlign: 'center', py: 6,
           bgcolor: (theme) => theme.palette.mode === 'dark' ? '#101828' : '#fff',
-          borderRadius: 2
+          borderRadius: '5px'
         }}>
           <Typography sx={{ fontSize: 40, mb: 1 }}>🗓️</Typography>
           <Typography sx={{ color: 'text.secondary', mb: 2 }}>
@@ -76,7 +76,7 @@ export default function DayAgenda({ day, entries, onPrev, onNext, onAddClick, on
             sx={{
               display: 'flex', gap: 1.5, alignItems: 'flex-start',
               bgcolor: (theme) => theme.palette.mode === 'dark' ? '#101828' : '#fff',
-              borderRadius: 2, p: 1.5, mb: 1,
+              borderRadius: '5px', p: 1.5, mb: 1,
               boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
               cursor: 'pointer',
               borderLeft: `4px solid ${color}`,

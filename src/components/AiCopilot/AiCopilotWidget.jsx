@@ -430,7 +430,7 @@ export default function AiCopilotWidget() {
             // Dùng 100dvh để khi bàn phím ảo mobile bật lên, ô nhập chat tự co giãn và không bị che
             height: { xs: '100dvh', sm: 600 },
             maxHeight: { xs: '100dvh', sm: 'min(640px, calc(100dvh - 48px))' },
-            borderRadius: { xs: 0, sm: 3.5 },
+            borderRadius: { xs: 0, sm: '5px' },
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
@@ -553,7 +553,7 @@ export default function AiCopilotWidget() {
                     sx={{
                       maxWidth: '88%',
                       p: 1.5,
-                      borderRadius: 2.5,
+                      borderRadius: '5px',
                       ...(isUser
                         ? {
                           bgcolor: '#6366f1',
@@ -587,7 +587,7 @@ export default function AiCopilotWidget() {
                                 sx={{
                                   maxHeight: 140,
                                   maxWidth: '100%',
-                                  borderRadius: 1.5,
+                                  borderRadius: '5px',
                                   objectFit: 'cover',
                                   cursor: 'pointer',
                                   border: '1px solid rgba(255,255,255,0.3)',
@@ -635,7 +635,7 @@ export default function AiCopilotWidget() {
                                 color='warning'
                                 startIcon={<WorkspacePremiumRoundedIcon sx={{ fontSize: '15px !important' }} />}
                                 onClick={() => dispatch(openUpgradeModal('UNLIMITED_AI'))}
-                                sx={{ textTransform: 'none', fontSize: '0.72rem', fontWeight: 700, py: 0.15, borderRadius: 1.5 }}
+                                sx={{ textTransform: 'none', fontSize: '0.72rem', fontWeight: 700, py: 0.15, borderRadius: '5px' }}
                               >
                                 {t('billing.upgradeShort')}
                               </Button>
@@ -647,7 +647,7 @@ export default function AiCopilotWidget() {
                                 startIcon={<ReplayRoundedIcon sx={{ fontSize: '15px !important' }} />}
                                 onClick={() => handleResendMessage(msg)}
                                 disabled={isLoading}
-                                sx={{ textTransform: 'none', fontSize: '0.72rem', fontWeight: 700, py: 0.15, borderRadius: 1.5 }}
+                                sx={{ textTransform: 'none', fontSize: '0.72rem', fontWeight: 700, py: 0.15, borderRadius: '5px' }}
                               >
                                 {t('copilot.resend')}
                               </Button>
@@ -681,7 +681,7 @@ export default function AiCopilotWidget() {
                         sx={{
                           mt: 1.5,
                           p: 1.25,
-                          borderRadius: 2,
+                          borderRadius: '5px',
                           bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(16, 185, 129, 0.08)',
                           border: '1px solid rgba(16, 185, 129, 0.3)',
                           display: 'flex',
@@ -705,7 +705,7 @@ export default function AiCopilotWidget() {
                               sx={{
                                 mt: 1.5,
                                 p: 1.25,
-                                borderRadius: 2,
+                                borderRadius: '5px',
                                 bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(255, 86, 48, 0.12)' : 'rgba(255, 86, 48, 0.08)',
                                 border: '1px solid rgba(255, 86, 48, 0.35)',
                                 display: 'flex',
@@ -735,7 +735,7 @@ export default function AiCopilotWidget() {
                                   fontSize: '0.775rem',
                                   fontWeight: 700,
                                   py: 0.5,
-                                  borderRadius: 1.5
+                                  borderRadius: '5px'
                                 }}
                               >
                                 {t('copilot.confirmCloseBoard')}
@@ -759,7 +759,7 @@ export default function AiCopilotWidget() {
                               fontSize: '0.775rem',
                               fontWeight: 600,
                               py: 0.5,
-                              borderRadius: 1.5
+                              borderRadius: '5px'
                             }}
                           >
                             {t('copilot.openBoard')}
@@ -781,7 +781,7 @@ export default function AiCopilotWidget() {
                               fontSize: '0.775rem',
                               fontWeight: 600,
                               py: 0.5,
-                              borderRadius: 1.5
+                              borderRadius: '5px'
                             }}
                           >
                             {t('copilot.openSchedule')}
@@ -855,7 +855,7 @@ export default function AiCopilotWidget() {
                 sx={{
                   mb: 1,
                   p: 1,
-                  borderRadius: 2,
+                  borderRadius: '5px',
                   bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
                   border: (t) => `1px dashed ${t.palette.mode === 'dark' ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.12)'}`,
                   display: 'flex',
@@ -884,7 +884,7 @@ export default function AiCopilotWidget() {
                           sx={{
                             width: 52,
                             height: 52,
-                            borderRadius: 1.5,
+                            borderRadius: '5px',
                             objectFit: 'cover',
                             border: '1px solid rgba(99, 102, 241, 0.3)'
                           }}
@@ -941,7 +941,7 @@ export default function AiCopilotWidget() {
                 p: '4px 6px',
                 display: 'flex',
                 alignItems: 'center',
-                borderRadius: 2.5,
+                borderRadius: '5px',
                 bgcolor: (t) => t.palette.mode === 'dark' ? '#1e293b' : '#f1f5f9',
                 border: (t) => `1px solid ${t.palette.mode === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'}`,
                 boxShadow: 'none',

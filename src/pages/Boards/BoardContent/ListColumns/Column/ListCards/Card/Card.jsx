@@ -84,7 +84,7 @@ function Card({ card }) {
                 sx={{
                   height: '8px',
                   minWidth: '40px',
-                  borderRadius: '4px',
+                  borderRadius: '5px',
                   bgcolor: label.color
                 }}
                 title={label.title}

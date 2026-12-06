@@ -110,7 +110,7 @@ function ChangeBoardBackgroundPopover({
             width: 400,
             maxWidth: 'calc(100vw - 32px)',
             p: 2,
-            borderRadius: 2,
+            borderRadius: '5px',
             boxShadow: '0 8px 24px rgba(0,0,0,0.2)'
           }
         }
@@ -175,7 +175,7 @@ function ChangeBoardBackgroundPopover({
                 sx={{
                   position: 'relative',
                   height: 70,
-                  borderRadius: 1.5,
+                  borderRadius: '5px',
                   cursor: 'pointer',
                   overflow: 'hidden',
                   backgroundImage: `url("${photo.thumb}")`,
@@ -249,7 +249,7 @@ function ChangeBoardBackgroundPopover({
                   }}
                   sx={{
                     height: 52,
-                    borderRadius: 1.5,
+                    borderRadius: '5px',
                     cursor: 'pointer',
                     background: grad.value,
                     display: 'flex',
@@ -290,7 +290,7 @@ function ChangeBoardBackgroundPopover({
                   }}
                   sx={{
                     height: 52,
-                    borderRadius: 1.5,
+                    borderRadius: '5px',
                     cursor: 'pointer',
                     bgcolor: col.value,
                     display: 'flex',
@@ -329,7 +329,7 @@ function ChangeBoardBackgroundPopover({
               py: 1,
               borderStyle: 'dashed',
               borderWidth: '1.5px',
-              borderRadius: 2
+              borderRadius: '5px'
             }}
           >
             {t('background.chooseImage')}

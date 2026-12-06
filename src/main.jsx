@@ -75,7 +75,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                   zIndex: '99999 !important'
                 },
                 '.Toastify__toast': {
-                  borderRadius: '14px !important',
+                  borderRadius: '5px !important',
                   minHeight: '46px !important',
                   padding: '10px 14px !important',
                   fontSize: '14px !important',

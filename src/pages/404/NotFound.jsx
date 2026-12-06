@@ -169,7 +169,7 @@ export default function NotFound() {
                 color: '#2e3440',
                 px: 4,
                 py: 1.5,
-                borderRadius: 2,
+                borderRadius: '5px',
                 textTransform: 'none',
                 fontWeight: 600,
                 '&:hover': {

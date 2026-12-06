@@ -407,7 +407,7 @@ function Boards() {
                   sx={{
                     mt: 1,
                     p: 1.4,
-                    borderRadius: 2.5,
+                    borderRadius: '5px',
                     cursor: 'pointer',
                     bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(245, 158, 11, 0.08)' : '#fffbeb',
                     borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(245, 158, 11, 0.3)' : '#fde68a'
@@ -445,7 +445,7 @@ function Boards() {
                       minHeight: 36,
                       textTransform: 'none',
                       fontWeight: 600,
-                      borderRadius: 2
+                      borderRadius: '5px'
                     }}
                   >
                     {t('boards.sidebarClosedBoards')}
@@ -460,7 +460,7 @@ function Boards() {
                       minHeight: 36,
                       textTransform: 'none',
                       fontWeight: 600,
-                      borderRadius: 2
+                      borderRadius: '5px'
                     }}
                   >
                     {t('boards.importBoardBtn')}
@@ -475,7 +475,7 @@ function Boards() {
                       minHeight: 36,
                       textTransform: 'none',
                       fontWeight: 600,
-                      borderRadius: 2,
+                      borderRadius: '5px',
                       boxShadow: 'none'
                     }}
                   >

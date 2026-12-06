@@ -353,10 +353,10 @@ function CardChecklistSection({ checklists = [], onUpdateCardChecklists, onUploa
                   color={isComplete ? 'success' : 'primary'}
                   sx={{
                     height: 8,
-                    borderRadius: 4,
+                    borderRadius: '5px',
                     bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.1)' : '#e0e0e0'),
                     '& .MuiLinearProgress-bar': {
-                      borderRadius: 4,
+                      borderRadius: '5px',
                       transition: 'transform 0.3s ease'
                     }
                   }}
@@ -381,7 +381,7 @@ function CardChecklistSection({ checklists = [], onUpdateCardChecklists, onUploa
                         key={item._id}
                         sx={{
                           p: 1.5,
-                          borderRadius: 1.5,
+                          borderRadius: '5px',
                           bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.06)' : '#f8fafc',
                           border: (theme) => `1px solid ${theme.palette.divider}`,
                           display: 'flex',
@@ -682,7 +682,7 @@ function CardChecklistSection({ checklists = [], onUpdateCardChecklists, onUploa
               {isAddingItem ? (
                 <Box sx={{
                   p: 1.5,
-                  borderRadius: 1.5,
+                  borderRadius: '5px',
                   bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.06)' : '#f8fafc',
                   border: (theme) => `1px solid ${theme.palette.divider}`,
                   display: 'flex',

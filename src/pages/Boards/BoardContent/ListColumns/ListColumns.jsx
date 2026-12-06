@@ -112,7 +112,7 @@ function ListColumns({ columns = [] }) {
               bgcolor: 'rgba(0, 0, 0, 0.35)',
               backdropFilter: 'blur(6px)',
               border: '1px dashed rgba(255, 255, 255, 0.4)',
-              borderRadius: 3,
+              borderRadius: '5px',
               p: { xs: 3, md: 4 },
               maxWidth: 400
             }}>
@@ -134,7 +134,7 @@ function ListColumns({ columns = [] }) {
                   textTransform: 'none',
                   px: 3,
                   py: 1,
-                  borderRadius: 2,
+                  borderRadius: '5px',
                   boxShadow: '0 4px 14px rgba(0, 0, 0, 0.3)',
                   '&:hover': { bgcolor: 'rgba(255, 255, 255, 0.85)' }
                 }}

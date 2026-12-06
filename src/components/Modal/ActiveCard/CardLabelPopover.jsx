@@ -201,7 +201,7 @@ function CardLabelPopover({ anchorEl, isOpen, onClose, activeCardLabels = [], on
                 px: 1.5,
                 textAlign: 'center',
                 bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.05)' : '#f4f5f7'),
-                borderRadius: 1.5,
+                borderRadius: '5px',
                 border: '1px dashed',
                 borderColor: 'divider',
                 mb: 1.5
@@ -246,7 +246,7 @@ function CardLabelPopover({ anchorEl, isOpen, onClose, activeCardLabels = [], on
                           color: '#fff',
                           px: 1.5,
                           py: 0.8,
-                          borderRadius: '4px',
+                          borderRadius: '5px',
                           cursor: 'pointer',
                           fontWeight: '600',
                           fontSize: '13px',
@@ -346,7 +346,7 @@ function CardLabelPopover({ anchorEl, isOpen, onClose, activeCardLabels = [], on
                     }}
                     sx={{
                       height: '32px',
-                      borderRadius: '4px',
+                      borderRadius: '5px',
                       bgcolor: color,
                       cursor: 'pointer',
                       display: 'flex',

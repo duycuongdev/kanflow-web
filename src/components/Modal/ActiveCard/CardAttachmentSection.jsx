@@ -46,7 +46,7 @@ function CardAttachmentSection({ attachments = [], cardCover, onDeleteAttachment
                 alignItems: 'center',
                 gap: 2,
                 p: 1,
-                borderRadius: 1.5,
+                borderRadius: '5px',
                 bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.03)' : '#091e420f'),
                 '&:hover': {
                   bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.08)' : '#091e4214')

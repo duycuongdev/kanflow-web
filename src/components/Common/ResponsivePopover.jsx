@@ -60,7 +60,7 @@ function ResponsivePopover({
           <Box sx={{
             width: 40,
             height: 4,
-            borderRadius: 2,
+            borderRadius: '5px',
             bgcolor: (t) => (t.palette.mode === 'dark' ? 'rgba(255,255,255,0.28)' : 'rgba(15,23,42,0.2)')
           }} />
         </Box>

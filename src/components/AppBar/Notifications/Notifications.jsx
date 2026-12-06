@@ -270,7 +270,7 @@ function Notifications({ openUpward = false }) {
           sx: {
             maxHeight: 520,
             width: { xs: 'min(360px, 92vw)', sm: 400 },
-            borderRadius: 2,
+            borderRadius: '5px',
             boxShadow: '0 10px 30px rgba(0,0,0,0.2)',
             overflow: 'hidden'
           }

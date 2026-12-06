@@ -40,7 +40,7 @@ const MENU_STYLES = {
   bgcolor: 'transparent',
   border: 'none',
   paddingX: '5px',
-  borderRadius: '4px',
+  borderRadius: '5px',
   '& .MuiSvgIcon-root': {
     color: 'white'
   },
@@ -344,7 +344,7 @@ function BoardBar({ board, onlineUsers = [] }) {
               height: 32,
               pl: { xs: 0, sm: 1 },
               pr: 1,
-              borderRadius: '4px',
+              borderRadius: '5px',
               bgcolor: (theme) => theme.palette.mode === 'dark' ? '#22272b' : '#ffffff',
               boxShadow: '0 0 0 2px #0052cc'
             }}

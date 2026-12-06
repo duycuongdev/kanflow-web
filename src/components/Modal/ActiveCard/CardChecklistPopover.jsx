@@ -54,7 +54,7 @@ function CardChecklistPopover({ anchorEl, isOpen, onClose, onAddChecklist }) {
           sx: {
             width: { xs: 'min(300px, 88vw)', sm: 300 },
             p: 2,
-            borderRadius: 2,
+            borderRadius: '5px',
             boxShadow: '0 8px 24px rgba(0,0,0,0.15)'
           }
         }

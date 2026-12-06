@@ -161,7 +161,7 @@ function ImportBoardModal({ open, onClose, afterImportBoard }) {
         bgcolor: (theme) => theme.palette.mode === 'dark' ? '#1e293b' : '#ffffff',
         color: (theme) => theme.palette.mode === 'dark' ? '#f1f5f9' : '#172b4d',
         boxShadow: '0 20px 40px rgba(0,0,0,0.25)',
-        borderRadius: '12px',
+        borderRadius: '5px',
         border: '1px solid',
         borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)',
         outline: 0,
@@ -188,7 +188,7 @@ function ImportBoardModal({ open, onClose, afterImportBoard }) {
 
         {/* Lỗi nếu file không hợp lệ */}
         {parseError && (
-          <Alert severity="error" sx={{ mb: 2, borderRadius: '8px' }}>
+          <Alert severity="error" sx={{ mb: 2, borderRadius: '5px' }}>
             {parseError}
           </Alert>
         )}
@@ -204,7 +204,7 @@ function ImportBoardModal({ open, onClose, afterImportBoard }) {
               border: '2px dashed',
               borderColor: isDragging ? '#0052cc' : (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.2)' : '#d0d7de',
               bgcolor: isDragging ? 'rgba(0, 82, 204, 0.08)' : (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.02)' : '#fafbfc',
-              borderRadius: '12px',
+              borderRadius: '5px',
               p: 4,
               textAlign: 'center',
               cursor: 'pointer',
@@ -236,7 +236,7 @@ function ImportBoardModal({ open, onClose, afterImportBoard }) {
             <Box
               sx={{
                 p: 2,
-                borderRadius: '10px',
+                borderRadius: '5px',
                 bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.04)' : '#f8fafc',
                 border: '1px solid',
                 borderColor: 'divider'
@@ -278,7 +278,7 @@ function ImportBoardModal({ open, onClose, afterImportBoard }) {
                         fontSize: '0.75rem',
                         px: 1,
                         py: 0.3,
-                        borderRadius: '6px',
+                        borderRadius: '5px',
                         bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.08)' : '#e2e8f0',
                         color: 'text.primary',
                         fontWeight: 600

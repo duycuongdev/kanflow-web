@@ -27,12 +27,15 @@ import WallpaperOutlinedIcon from '@mui/icons-material/WallpaperOutlined'
 import GroupOutlinedIcon from '@mui/icons-material/GroupOutlined'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
 import ArchiveOutlinedIcon from '@mui/icons-material/ArchiveOutlined'
 import FilterListIcon from '@mui/icons-material/FilterList'
 import AttachFileIcon from '@mui/icons-material/AttachFile'
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline'
-import SecurityIcon from '@mui/icons-material/Security'
 import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined'
+import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined'
+import TranslateIcon from '@mui/icons-material/Translate'
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz'
 
 function Home() {
   const { t } = useTranslation()
@@ -65,18 +68,7 @@ function Home() {
         <Container maxWidth="lg" sx={{ pt: 'calc(12px + env(safe-area-inset-top, 0px))', pb: 1.5, px: { xs: 1.5, sm: 3 }, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           {/* Logo */}
           <Link to="/" aria-label="Kanflow" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
-            <Box sx={{
-              width: 34,
-              height: 34,
-              borderRadius: 1.5,
-              bgcolor: 'rgba(255, 255, 255, 0.16)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'white'
-            }}>
-              <KanflowIcon fontSize="small" sx={{ color: 'white' }} />
-            </Box>
+            <KanflowIcon sx={{ fontSize: 26, color: 'white' }} />
             {/* Mobile hẹp: ẩn chữ để đủ chỗ cho Mode + Language + Log in + Sign up, chỉ giữ icon */}
             <Typography component="span" variant="h5" sx={{ display: { xs: 'none', sm: 'inline' }, fontWeight: 800, color: 'white', letterSpacing: '-0.5px' }}>
               Kanflow
@@ -131,7 +123,7 @@ function Home() {
                     px: { xs: 1.8, sm: 2.5 },
                     py: { xs: 0.8, sm: 1 },
                     fontSize: { xs: '0.85rem', sm: '0.95rem' },
-                    borderRadius: 2,
+                    borderRadius: '5px',
                     whiteSpace: 'nowrap',
                     bgcolor: 'white',
                     // Dark mode: primary.main là xanh nhạt, không đủ tương phản trên nền nút trắng
@@ -172,7 +164,7 @@ function Home() {
                     px: { xs: 1.8, sm: 2.5 },
                     py: { xs: 0.8, sm: 1 },
                     fontSize: { xs: '0.85rem', sm: '0.95rem' },
-                    borderRadius: 2,
+                    borderRadius: '5px',
                     whiteSpace: 'nowrap',
                     bgcolor: 'white',
                     // Dark mode: primary.main là xanh nhạt, không đủ tương phản trên nền nút trắng
@@ -210,7 +202,7 @@ function Home() {
                 mb: 3,
                 fontWeight: 600,
                 fontSize: { xs: '0.75rem', sm: '0.85rem' },
-                borderRadius: 4,
+                borderRadius: '5px',
                 maxWidth: '100%',
                 height: 'auto',
                 py: { xs: 0.5, sm: 0.8 },
@@ -228,26 +220,26 @@ function Home() {
               component="h1"
               variant="h2"
               sx={{
-                fontWeight: 800,
-                letterSpacing: { xs: '-0.025em', sm: '-0.035em' },
-                lineHeight: 1.12,
-                fontSize: { xs: '2rem', sm: '3.1rem', md: '4.1rem' },
-                mb: { xs: 2, sm: 3 }
+                fontWeight: 700,
+                letterSpacing: { xs: '-0.02em', sm: '-0.025em' },
+                lineHeight: 1.18,
+                fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.75rem' },
+                mb: { xs: 2, sm: 2.5 }
               }}
             >
               {t('home.heroTitle')}
             </Typography>
 
             <Typography
-              variant="h6"
+              variant="body1"
               sx={{
                 color: (theme) => theme.palette.mode === 'dark' ? '#94a3b8' : '#475569',
                 fontWeight: 400,
                 lineHeight: 1.6,
-                maxWidth: 680,
+                maxWidth: 640,
                 mx: 'auto',
-                mb: { xs: 3.5, sm: 4 },
-                fontSize: { xs: '0.95rem', sm: '1.1rem', md: '1.25rem' }
+                mb: { xs: 3, sm: 4 },
+                fontSize: { xs: '0.9375rem', md: '1.0625rem' }
               }}
             >
               {t('home.heroSubtitle')}
@@ -271,7 +263,7 @@ function Home() {
                   px: { xs: 3, sm: 4 },
                   fontSize: { xs: '1rem', sm: '1.1rem' },
                   fontWeight: 700,
-                  borderRadius: 2.5,
+                  borderRadius: '5px',
                   textTransform: 'none',
                   width: { xs: '100%', sm: 'auto' },
                   maxWidth: { xs: '320px', sm: 'none' },
@@ -290,7 +282,7 @@ function Home() {
                   px: { xs: 3, sm: 3.5 },
                   fontSize: { xs: '1rem', sm: '1.1rem' },
                   fontWeight: 600,
-                  borderRadius: 2.5,
+                  borderRadius: '5px',
                   textTransform: 'none',
                   width: { xs: '100%', sm: 'auto' },
                   maxWidth: { xs: '320px', sm: 'none' }
@@ -304,7 +296,7 @@ function Home() {
           {/* 3. Interactive-Style Kanban Mockup Preview */}
           <Box sx={{
             p: { xs: 1.5, sm: 2.5 },
-            borderRadius: 3,
+            borderRadius: '5px',
             bgcolor: (theme) => theme.palette.mode === 'dark' ? '#0f172a' : '#0052cc',
             boxShadow: (theme) => theme.palette.mode === 'dark'
               ? '0 16px 40px -12px rgba(0, 0, 0, 0.5)'
@@ -348,7 +340,7 @@ function Home() {
               <Grid xs={12} md={4}>
                 <Box sx={{
                   bgcolor: (theme) => theme.palette.mode === 'dark' ? '#0f172a' : '#ebecf0',
-                  borderRadius: 2,
+                  borderRadius: '5px',
                   p: 1.5,
                   minHeight: 280
                 }}>
@@ -357,7 +349,7 @@ function Home() {
                   </Typography>
 
                   {/* Card 1 */}
-                  <Card sx={{ mb: 1.5, borderRadius: 1.5, boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
+                  <Card sx={{ mb: 1.5, borderRadius: '5px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
                     <CardContent sx={{ p: 1.5, '&:last-child': { p: 1.5 } }}>
                       <Box sx={{ display: 'flex', gap: 0.5, mb: 1 }}>
                         <Box sx={{ width: 40, height: 6, bgcolor: '#8b5cf6', borderRadius: 1 }} />
@@ -379,7 +371,7 @@ function Home() {
                   </Card>
 
                   {/* Card 2 */}
-                  <Card sx={{ borderRadius: 1.5, boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
+                  <Card sx={{ borderRadius: '5px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
                     <CardContent sx={{ p: 1.5, '&:last-child': { p: 1.5 } }}>
                       <Typography variant="body2" fontWeight={600}>
                         {t('home.mockCard2')}
@@ -393,7 +385,7 @@ function Home() {
               <Grid xs={12} md={4}>
                 <Box sx={{
                   bgcolor: (theme) => theme.palette.mode === 'dark' ? '#0f172a' : '#ebecf0',
-                  borderRadius: 2,
+                  borderRadius: '5px',
                   p: 1.5,
                   minHeight: 280
                 }}>
@@ -402,7 +394,7 @@ function Home() {
                   </Typography>
 
                   {/* Card with cover & checklist */}
-                  <Card sx={{ mb: 1.5, borderRadius: 1.5, overflow: 'hidden', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
+                  <Card sx={{ mb: 1.5, borderRadius: '5px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
                     <Box sx={{ height: 38, bgcolor: '#22c55e' }} />
                     <CardContent sx={{ p: 1.5, '&:last-child': { p: 1.5 } }}>
                       <Box sx={{ display: 'flex', gap: 0.5, mb: 1 }}>
@@ -440,7 +432,7 @@ function Home() {
               <Grid xs={12} md={4}>
                 <Box sx={{
                   bgcolor: (theme) => theme.palette.mode === 'dark' ? '#0f172a' : '#ebecf0',
-                  borderRadius: 2,
+                  borderRadius: '5px',
                   p: 1.5,
                   minHeight: 280
                 }}>
@@ -448,7 +440,7 @@ function Home() {
                     {t('home.colDone')}
                   </Typography>
 
-                  <Card sx={{ mb: 1.5, borderRadius: 1.5, boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
+                  <Card sx={{ mb: 1.5, borderRadius: '5px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
                     <CardContent sx={{ p: 1.5, '&:last-child': { p: 1.5 } }}>
                       <Box sx={{ display: 'flex', gap: 0.5, mb: 1 }}>
                         <Box sx={{ width: 40, height: 6, bgcolor: '#3b82f6', borderRadius: 1 }} />
@@ -463,7 +455,7 @@ function Home() {
                     </CardContent>
                   </Card>
 
-                  <Card sx={{ borderRadius: 1.5, boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
+                  <Card sx={{ borderRadius: '5px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
                     <CardContent sx={{ p: 1.5, '&:last-child': { p: 1.5 } }}>
                       <Typography variant="body2" fontWeight={600}>
                         {t('home.mockCard5')}
@@ -484,71 +476,186 @@ function Home() {
             <Typography variant="overline" color="primary" fontWeight={700} letterSpacing={1.5}>
               {t('home.capabilitiesTag')}
             </Typography>
-            <Typography component="h2" variant="h3" fontWeight={800} letterSpacing="-1px" sx={{ mt: 1, mb: 2 }}>
+            <Typography component="h2" variant="h3" fontWeight={700} letterSpacing="-0.02em" sx={{ mt: 1, mb: 1.5, fontSize: { xs: '1.5rem', md: '2rem' } }}>
               {t('home.capabilitiesTitle')}
             </Typography>
-            <Typography variant="body1" color="text.secondary" fontSize="1.1rem">
+            <Typography variant="body1" color="text.secondary" fontSize="0.95rem">
               {t('home.capabilitiesSubtitle')}
             </Typography>
           </Box>
 
-          {/* Featured Chatbot Highlight Banner */}
-          <Card sx={{
-            mb: 4,
-            borderRadius: '5px',
-            bgcolor: 'background.paper',
-            border: '1px solid',
-            borderColor: 'divider',
-            boxShadow: (theme) => theme.palette.mode === 'dark' ? '0 2px 8px rgba(0, 0, 0, 0.28)' : '0 1px 3px rgba(15, 23, 42, 0.05)',
-            transition: 'border-color 0.2s ease',
-            '&:hover': { borderColor: 'primary.main' }
-          }}>
-            <CardContent sx={{ p: { xs: 3, md: 4 }, display: 'flex', flexDirection: { xs: 'column', md: 'row' }, alignItems: { xs: 'flex-start', md: 'center' }, gap: 3 }}>
-              <Box sx={{
-                width: 56,
-                height: 56,
-                borderRadius: '5px',
-                flexShrink: 0,
-                bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(56, 189, 248, 0.14)' : 'rgba(0, 82, 204, 0.08)',
-                border: '1px solid',
-                borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(56, 189, 248, 0.3)' : 'rgba(0, 82, 204, 0.2)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'primary.main'
-              }}>
-                <SmartToyOutlinedIcon sx={{ fontSize: 28 }} />
-              </Box>
-              <Box sx={{ flex: 1 }}>
-                <Chip
-                  label={t('home.aiCardBadge')}
-                  size="small"
-                  sx={{
-                    mb: 1,
-                    borderRadius: '5px',
-                    fontWeight: 700,
-                    fontSize: '0.7rem',
-                    letterSpacing: 0.6,
-                    bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(56, 189, 248, 0.14)' : 'rgba(0, 82, 204, 0.08)',
-                    color: (theme) => theme.palette.mode === 'dark' ? '#38bdf8' : '#0052cc'
-                  }}
-                />
-                <Typography component="h3" variant="h5" fontWeight={800} sx={{ mb: 1 }}>
-                  {t('home.aiCardTitle')}
-                </Typography>
-                <Typography variant="body1" color="text.secondary" lineHeight={1.65}>
-                  {t('home.aiCardDesc')}
-                </Typography>
-              </Box>
-            </CardContent>
-          </Card>
+          {/* Featured Chatbot Highlight Section (2-Column) */}
+          <Grid container spacing={{ xs: 4, md: 6 }} alignItems="center" sx={{ mb: 6 }}>
+            <Grid xs={12} md={5}>
+              <Typography
+                variant="overline"
+                sx={{
+                  display: 'block',
+                  color: 'primary.main',
+                  fontWeight: 700,
+                  letterSpacing: 1,
+                  mb: 1
+                }}
+              >
+                {t('home.aiCardBadge')}
+              </Typography>
+              <Typography
+                component="h3"
+                variant="h4"
+                fontWeight={700}
+                letterSpacing="-0.015em"
+                sx={{ mb: 1.5, lineHeight: 1.25, fontSize: { xs: '1.375rem', md: '1.75rem' } }}
+              >
+                {t('home.aiCardTitle')}
+              </Typography>
+              <Typography variant="body1" color="text.secondary" sx={{ mb: 2.5, lineHeight: 1.65, fontSize: '0.9375rem' }}>
+                {t('home.aiCardDesc')}
+              </Typography>
+              <Stack spacing={1.5}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
+                  <AutoAwesomeOutlinedIcon sx={{ fontSize: 18, color: 'primary.main', flexShrink: 0 }} />
+                  <Typography variant="body2" fontWeight={500}>
+                    {t('home.aiPoint1')}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
+                  <TranslateIcon sx={{ fontSize: 18, color: 'primary.main', flexShrink: 0 }} />
+                  <Typography variant="body2" fontWeight={500}>
+                    {t('home.aiPoint2')}
+                  </Typography>
+                </Box>
+              </Stack>
+            </Grid>
+
+            <Grid xs={12} md={7}>
+              <Card
+                sx={{
+                  borderRadius: '5px',
+                  bgcolor: 'background.paper',
+                  border: '1px solid',
+                  borderColor: 'divider',
+                  boxShadow: (theme) => theme.palette.mode === 'dark' ? '0 4px 16px rgba(0, 0, 0, 0.35)' : '0 2px 10px rgba(15, 23, 42, 0.05)'
+                }}
+              >
+                <CardContent sx={{ p: { xs: 2.5, sm: 3 } }}>
+                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pb: 2, mb: 2.5, borderBottom: '1px solid', borderColor: 'divider' }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
+                      <Box
+                        sx={{
+                          width: 30,
+                          height: 30,
+                          borderRadius: '5px',
+                          bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(56, 189, 248, 0.14)' : 'rgba(0, 82, 204, 0.08)',
+                          color: 'primary.main',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center'
+                        }}
+                      >
+                        <SmartToyOutlinedIcon sx={{ fontSize: 18 }} />
+                      </Box>
+                      <Typography variant="subtitle1" fontWeight={700}>
+                        {t('home.aiDemoTitle')}
+                      </Typography>
+                    </Box>
+                    <Chip
+                      label={t('home.aiDemoBadge')}
+                      size="small"
+                      sx={{
+                        borderRadius: '5px',
+                        fontWeight: 600,
+                        fontSize: '0.75rem',
+                        bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(22, 163, 74, 0.18)' : '#dcfce7',
+                        color: (theme) => theme.palette.mode === 'dark' ? '#86efac' : '#15803d'
+                      }}
+                    />
+                  </Box>
+
+                  <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 2 }}>
+                    <Box
+                      sx={{
+                        px: 2,
+                        py: 1.25,
+                        borderRadius: '5px',
+                        bgcolor: 'primary.main',
+                        color: 'primary.contrastText',
+                        fontSize: '0.85rem',
+                        fontWeight: 600,
+                        maxWidth: '90%'
+                      }}
+                    >
+                      {t('home.aiDemoPrompt')}
+                    </Box>
+                  </Box>
+
+                  <Box
+                    sx={{
+                      p: 2,
+                      borderRadius: '5px',
+                      bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.03)' : '#f8fafc',
+                      border: '1px solid',
+                      borderColor: 'divider',
+                      maxWidth: '90%'
+                    }}
+                  >
+                    <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+                      {t('home.aiDemoReplyPrefix')}
+                      <Box component="strong" sx={{ color: 'text.primary' }}>
+                        {t('home.aiDemoReplyBoard')}
+                      </Box>
+                      :
+                    </Typography>
+
+                    <Grid container spacing={1.5}>
+                      <Grid xs={12} sm={6}>
+                        <Box
+                          sx={{
+                            p: 1.5,
+                            borderRadius: '5px',
+                            bgcolor: 'background.paper',
+                            border: '1px solid',
+                            borderColor: 'divider'
+                          }}
+                        >
+                          <Typography variant="caption" sx={{ display: 'block', fontWeight: 700, color: 'primary.main', mb: 0.25 }}>
+                            {t('home.aiDemoCard1Title')}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            {t('home.aiDemoCard1Desc')}
+                          </Typography>
+                        </Box>
+                      </Grid>
+                      <Grid xs={12} sm={6}>
+                        <Box
+                          sx={{
+                            p: 1.5,
+                            borderRadius: '5px',
+                            bgcolor: 'background.paper',
+                            border: '1px solid',
+                            borderColor: 'divider'
+                          }}
+                        >
+                          <Typography variant="caption" sx={{ display: 'block', fontWeight: 700, color: 'success.main', mb: 0.25 }}>
+                            {t('home.aiDemoCard2Title')}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            {t('home.aiDemoCard2Desc')}
+                          </Typography>
+                        </Box>
+                      </Grid>
+                    </Grid>
+                  </Box>
+                </CardContent>
+              </Card>
+            </Grid>
+          </Grid>
 
           <Grid container spacing={3}>
             {/* Feature 1 */}
             <Grid xs={12} sm={6} md={3}>
               <Card sx={{
                 height: '100%',
-                borderRadius: 3,
+                borderRadius: '5px',
                 p: 1,
                 border: '1px solid',
                 borderColor: 'divider',
@@ -564,7 +671,7 @@ function Home() {
                   <Box sx={{
                     width: 46,
                     height: 46,
-                    borderRadius: 2.5,
+                    borderRadius: '5px',
                     bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(56, 189, 248, 0.14)' : 'rgba(0, 82, 204, 0.09)',
                     color: 'primary.main',
                     display: 'flex',
@@ -588,7 +695,7 @@ function Home() {
             <Grid xs={12} sm={6} md={3}>
               <Card sx={{
                 height: '100%',
-                borderRadius: 3,
+                borderRadius: '5px',
                 p: 1,
                 border: '1px solid',
                 borderColor: 'divider',
@@ -604,7 +711,7 @@ function Home() {
                   <Box sx={{
                     width: 46,
                     height: 46,
-                    borderRadius: 2.5,
+                    borderRadius: '5px',
                     bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(5, 150, 105, 0.10)',
                     color: (t) => t.palette.mode === 'dark' ? '#34d399' : '#059669',
                     display: 'flex',
@@ -628,7 +735,7 @@ function Home() {
             <Grid xs={12} sm={6} md={3}>
               <Card sx={{
                 height: '100%',
-                borderRadius: 3,
+                borderRadius: '5px',
                 p: 1,
                 border: '1px solid',
                 borderColor: 'divider',
@@ -644,7 +751,7 @@ function Home() {
                   <Box sx={{
                     width: 46,
                     height: 46,
-                    borderRadius: 2.5,
+                    borderRadius: '5px',
                     bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.16)' : 'rgba(124, 58, 237, 0.10)',
                     color: (t) => t.palette.mode === 'dark' ? '#a78bfa' : '#7c3aed',
                     display: 'flex',
@@ -668,7 +775,7 @@ function Home() {
             <Grid xs={12} sm={6} md={3}>
               <Card sx={{
                 height: '100%',
-                borderRadius: 3,
+                borderRadius: '5px',
                 p: 1,
                 border: '1px solid',
                 borderColor: 'divider',
@@ -684,7 +791,7 @@ function Home() {
                   <Box sx={{
                     width: 46,
                     height: 46,
-                    borderRadius: 2.5,
+                    borderRadius: '5px',
                     bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(245, 158, 11, 0.16)' : 'rgba(217, 119, 6, 0.10)',
                     color: (t) => t.palette.mode === 'dark' ? '#fbbf24' : '#d97706',
                     display: 'flex',
@@ -707,60 +814,142 @@ function Home() {
         </Container>
       </Box>
 
-      {/* 5. Deep Dive Feature Highlights (2-Column Alternating) */}
-      <Container maxWidth="lg" sx={{ py: { xs: 8, md: 14 } }}>
-        <Grid container spacing={6} alignItems="center">
+      {/* 5. Deep Dive Feature Highlights (2-Column) */}
+      <Container maxWidth="lg" sx={{ py: { xs: 8, md: 12 } }}>
+        <Grid container spacing={{ xs: 4, md: 6 }} alignItems="center">
           <Grid xs={12} md={6}>
-            <Chip label={t('home.deepTag')} color="primary" size="small" sx={{ fontWeight: 700, mb: 2 }} />
-            <Typography component="h2" variant="h3" fontWeight={800} letterSpacing="-1px" sx={{ mb: 2.5 }}>
+            <Typography
+              variant="overline"
+              sx={{
+                display: 'block',
+                color: 'primary.main',
+                fontWeight: 700,
+                letterSpacing: 1,
+                mb: 1
+              }}
+            >
+              {t('home.deepTag')}
+            </Typography>
+            <Typography component="h2" variant="h3" fontWeight={700} letterSpacing="-0.02em" sx={{ mb: 2, lineHeight: 1.2, fontSize: { xs: '1.5rem', md: '1.875rem' } }}>
               {t('home.deepTitle')}
             </Typography>
-            <Typography variant="body1" color="text.secondary" sx={{ mb: 3, fontSize: '1.1rem', lineHeight: 1.7 }}>
+            <Typography variant="body1" color="text.secondary" sx={{ mb: 2.5, fontSize: '0.9375rem', lineHeight: 1.65 }}>
               {t('home.deepDesc')}
             </Typography>
 
             <Stack spacing={1.5}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                <CheckCircleIcon color="success" />
-                <Typography fontWeight={600}>{t('home.deepPoint1')}</Typography>
+                <CheckCircleOutlineIcon color="success" sx={{ fontSize: 20, flexShrink: 0 }} />
+                <Typography variant="body2" fontWeight={500}>{t('home.deepPoint1')}</Typography>
               </Box>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                <CheckCircleIcon color="success" />
-                <Typography fontWeight={600}>{t('home.deepPoint2')}</Typography>
+                <CheckCircleOutlineIcon color="success" sx={{ fontSize: 20, flexShrink: 0 }} />
+                <Typography variant="body2" fontWeight={500}>{t('home.deepPoint2')}</Typography>
               </Box>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                <CheckCircleIcon color="success" />
-                <Typography fontWeight={600}>{t('home.deepPoint3')}</Typography>
+                <CheckCircleOutlineIcon color="success" sx={{ fontSize: 20, flexShrink: 0 }} />
+                <Typography variant="body2" fontWeight={500}>{t('home.deepPoint3')}</Typography>
               </Box>
             </Stack>
           </Grid>
 
           <Grid xs={12} md={6}>
-            <Box sx={{
-              p: 3,
-              borderRadius: 3,
-              bgcolor: (theme) => theme.palette.mode === 'dark' ? '#1e293b' : '#f1f5f9',
-              border: '1px solid',
-              borderColor: 'divider',
-              boxShadow: '0 12px 30px rgba(0,0,0,0.06)'
-            }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
-                <ArchiveOutlinedIcon color="primary" />
-                <Typography variant="h6" fontWeight={700}>
-                  {t('home.archiveTitle')}
+            <Card
+              sx={{
+                borderRadius: '5px',
+                overflow: 'hidden',
+                bgcolor: 'background.paper',
+                border: '1px solid',
+                borderColor: 'divider',
+                boxShadow: (theme) => theme.palette.mode === 'dark' ? '0 4px 16px rgba(0, 0, 0, 0.35)' : '0 4px 18px rgba(15, 23, 42, 0.06)'
+              }}
+            >
+              <Box
+                sx={{
+                  px: 2.5,
+                  py: 1.5,
+                  bgcolor: 'primary.main',
+                  color: 'primary.contrastText',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between'
+                }}
+              >
+                <Typography variant="caption" fontWeight={700}>
+                  {t('home.deepCardHeader')}
                 </Typography>
+                <MoreHorizIcon sx={{ fontSize: 18, opacity: 0.9 }} />
               </Box>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2, lineHeight: 1.6 }}>
-                {t('home.archiveDescPrefix')}<strong>{t('home.archivedItemsDrawer')}</strong>{t('home.archiveDescSuffix')}
-              </Typography>
-              <Divider sx={{ my: 2 }} />
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                <SecurityIcon color="primary" />
-                <Typography variant="body2" color="text.secondary">
-                  {t('home.securityNote')}
+
+              <Box sx={{ p: { xs: 2.5, sm: 3 } }}>
+                <Stack direction="row" spacing={1} sx={{ mb: 2 }}>
+                  <Chip
+                    label={t('home.deepCardTag1')}
+                    size="small"
+                    sx={{
+                      borderRadius: '5px',
+                      fontWeight: 600,
+                      fontSize: '0.75rem',
+                      bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(56, 189, 248, 0.14)' : 'rgba(0, 82, 204, 0.08)',
+                      color: 'primary.main'
+                    }}
+                  />
+                  <Chip
+                    label={t('home.deepCardTag2')}
+                    size="small"
+                    sx={{
+                      borderRadius: '5px',
+                      fontWeight: 600,
+                      fontSize: '0.75rem',
+                      bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(22, 163, 74, 0.18)' : '#dcfce7',
+                      color: (theme) => theme.palette.mode === 'dark' ? '#86efac' : '#15803d'
+                    }}
+                  />
+                </Stack>
+
+                <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+                  {t('home.deepCardTitle')}
                 </Typography>
+
+                <Box
+                  sx={{
+                    p: 2,
+                    mb: 2.5,
+                    borderRadius: '5px',
+                    bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.03)' : '#f8fafc',
+                    border: '1px solid',
+                    borderColor: 'divider'
+                  }}
+                >
+                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+                    <Typography variant="caption" fontWeight={700}>
+                      {t('home.deepCardSubtasks')}
+                    </Typography>
+                    <Typography variant="caption" fontWeight={700} color="success.main">
+                      {t('home.deepCardProgress')}
+                    </Typography>
+                  </Box>
+                  <Box sx={{ height: 6, borderRadius: 99, bgcolor: 'success.main', width: '100%' }} />
+                </Box>
+
+                <Divider sx={{ mb: 1.5 }} />
+
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'text.secondary' }}>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+                    <AttachFileIcon sx={{ fontSize: 16 }} />
+                    <Typography variant="caption" fontWeight={500}>
+                      {t('home.deepCardAttachment')}
+                    </Typography>
+                  </Box>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+                    <ArchiveOutlinedIcon sx={{ fontSize: 16 }} />
+                    <Typography variant="caption" fontWeight={500}>
+                      {t('home.deepCardArchive')}
+                    </Typography>
+                  </Box>
+                </Box>
               </Box>
-            </Box>
+            </Card>
           </Grid>
         </Grid>
       </Container>
@@ -773,10 +962,10 @@ function Home() {
         textAlign: 'center'
       }}>
         <Container maxWidth="md">
-          <Typography component="h2" variant="h3" fontWeight={800} letterSpacing="-1px" sx={{ mb: 2, fontSize: { xs: '2rem', md: '2.8rem' } }}>
+          <Typography component="h2" variant="h3" fontWeight={700} letterSpacing="-0.02em" sx={{ mb: 1.5, fontSize: { xs: '1.5rem', md: '2.125rem' } }}>
             {t('home.ctaTitle')}
           </Typography>
-          <Typography variant="h6" sx={{ opacity: 0.9, fontWeight: 400, mb: 4, maxWidth: 600, mx: 'auto' }}>
+          <Typography variant="body1" sx={{ opacity: 0.9, fontWeight: 400, mb: 3.5, maxWidth: 560, mx: 'auto', fontSize: '0.95rem' }}>
             {t('home.ctaSubtitle')}
           </Typography>
           <Button
@@ -788,11 +977,11 @@ function Home() {
             sx={{
               bgcolor: 'white',
               color: 'primary.main',
-              py: 1.8,
-              px: 4.5,
-              fontSize: '1.15rem',
-              fontWeight: 800,
-              borderRadius: 2.5,
+              py: 1.5,
+              px: 3.5,
+              fontSize: '0.95rem',
+              fontWeight: 700,
+              borderRadius: '5px',
               textTransform: 'none',
               '&:hover': {
                 bgcolor: '#f8fafc',

@@ -129,7 +129,7 @@ export default function CouponsAdmin() {
       <AppBar />
       <Container maxWidth="xl" sx={{ pt: 4 }}>
         {!isAdmin ? (
-          <Alert severity="error" sx={{ borderRadius: 3 }}>
+          <Alert severity="error" sx={{ borderRadius: '5px' }}>
             {t('adminCoupons.forbiddenNotice')}{' '}
             <Button component={Link} to="/boards" size="small" sx={{ ml: 1 }}>
               {t('board.goToMyBoards')}
@@ -158,7 +158,7 @@ export default function CouponsAdmin() {
                 variant="contained"
                 startIcon={<AddRoundedIcon />}
                 onClick={() => { setEditingCoupon(null); setDialogOpen(true) }}
-                sx={{ borderRadius: 2.5, px: 2.5, py: 1.1, fontWeight: 700, bgcolor: '#2563EB' }}
+                sx={{ borderRadius: '5px', px: 2.5, py: 1.1, fontWeight: 700, bgcolor: '#2563EB' }}
               >
                 {t('adminCoupons.newCouponBtn')}
               </Button>
@@ -171,26 +171,26 @@ export default function CouponsAdmin() {
               gap: 2,
               mb: 3
             }}>
-              <Paper variant="outlined" sx={{ p: 2.2, borderRadius: 3 }}>
+              <Paper variant="outlined" sx={{ p: 2.2, borderRadius: '5px' }}>
                 <Typography variant="caption" color="text.secondary" fontWeight={700}>{t('adminCoupons.revVnd')}</Typography>
                 <Typography variant="h5" fontWeight={900} color="primary.main" sx={{ mt: 0.5 }}>{formatMoney(vndRev, 'VND')}</Typography>
               </Paper>
-              <Paper variant="outlined" sx={{ p: 2.2, borderRadius: 3 }}>
+              <Paper variant="outlined" sx={{ p: 2.2, borderRadius: '5px' }}>
                 <Typography variant="caption" color="text.secondary" fontWeight={700}>{t('adminCoupons.revUsd')}</Typography>
                 <Typography variant="h5" fontWeight={900} color="primary.main" sx={{ mt: 0.5 }}>{formatMoney(usdRev, 'USD')}</Typography>
               </Paper>
-              <Paper variant="outlined" sx={{ p: 2.2, borderRadius: 3 }}>
+              <Paper variant="outlined" sx={{ p: 2.2, borderRadius: '5px' }}>
                 <Typography variant="caption" color="text.secondary" fontWeight={700}>{t('adminCoupons.activeProUsers')}</Typography>
                 <Typography variant="h5" fontWeight={900} sx={{ mt: 0.5 }}>{overview?.activeProCount ?? 0}</Typography>
               </Paper>
-              <Paper variant="outlined" sx={{ p: 2.2, borderRadius: 3 }}>
+              <Paper variant="outlined" sx={{ p: 2.2, borderRadius: '5px' }}>
                 <Typography variant="caption" color="text.secondary" fontWeight={700}>{t('adminCoupons.runningCampaigns')}</Typography>
                 <Typography variant="h5" fontWeight={900} color="success.main" sx={{ mt: 0.5 }}>{overview?.activeCouponsCount ?? 0}</Typography>
               </Paper>
             </Box>
 
             {/* Bảng quản lý mã giảm giá */}
-            <Paper variant="outlined" sx={{ borderRadius: 3, overflow: 'hidden', mb: 3 }}>
+            <Paper variant="outlined" sx={{ borderRadius: '5px', overflow: 'hidden', mb: 3 }}>
               <TableContainer>
                 <Table>
                   <TableHead>

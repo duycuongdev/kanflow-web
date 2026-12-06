@@ -102,7 +102,7 @@ function CardChecklistPanel({
   return (
     <Box
       sx={{
-        borderRadius: 2.5,
+        borderRadius: '5px',
         p: 1.5,
         border: '1px solid',
         ...(isGlassmorphic ? {
@@ -161,11 +161,11 @@ function CardChecklistPanel({
         value={progressPercent}
         sx={{
           height: 5,
-          borderRadius: 2.5,
+          borderRadius: '5px',
           mb: expanded ? 1 : 0,
           bgcolor: isGlassmorphic ? 'rgba(255,255,255,0.12)' : (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(0,82,204,0.1)',
           '& .MuiLinearProgress-bar': {
-            borderRadius: 2.5,
+            borderRadius: '5px',
             bgcolor: progressPercent === 100 ? '#36b37e' : (isGlassmorphic ? '#4c9aff' : '#0052cc')
           }
         }}
@@ -182,7 +182,7 @@ function CardChecklistPanel({
           gap: 0.5,
           '&::-webkit-scrollbar': { width: 5 },
           '&::-webkit-scrollbar-thumb': {
-            borderRadius: 2.5,
+            borderRadius: '5px',
             bgcolor: isGlassmorphic ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.15)'
           }
         }}>
@@ -213,7 +213,7 @@ function CardChecklistPanel({
                         gap: 1,
                         px: 1,
                         py: 0.6,
-                        borderRadius: 1.5,
+                        borderRadius: '5px',
                         cursor: 'pointer',
                         transition: 'all 0.15s ease',
                         border: '1px solid',
@@ -636,7 +636,7 @@ function TaskCascade({ onChainChange, initialTask, onClearTask, onActiveCardChan
           display: 'flex', alignItems: 'center', gap: 0.5, flexWrap: 'wrap',
           bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? 'rgba(255,255,255,0.04)' : 'rgba(0,82,204,0.05)',
           border: '1px solid', borderColor: 'divider',
-          borderRadius: 1.5, p: 1.25, mb: 1.25
+          borderRadius: '5px', p: 1.25, mb: 1.25
         }}>
           {boardTitleDisplay && <Chip size='small' label={`🗂 ${boardTitleDisplay}`} sx={{ height: 22, fontSize: '0.7rem' }} />}
           {cardTitleDisplay && <Typography sx={{ fontSize: '0.7rem', color: 'text.secondary' }}>›</Typography>}
@@ -799,7 +799,7 @@ function FocusQueueSection({
               textTransform: 'none',
               fontSize: '0.8rem',
               fontWeight: 600,
-              borderRadius: 2,
+              borderRadius: '5px',
               py: 0.5,
               px: 1.5
             }}
@@ -823,7 +823,7 @@ function FocusQueueSection({
           sx={{
             p: 2,
             mb: 2,
-            borderRadius: 2.5,
+            borderRadius: '5px',
             bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.03)' : 'rgba(0,82,204,0.02)',
             borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(0,82,204,0.15)'
           }}
@@ -920,7 +920,7 @@ function FocusQueueSection({
           sx={{
             p: 2.5,
             mb: 2,
-            borderRadius: 3,
+            borderRadius: '5px',
             bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(0,135,90,0.12)' : 'rgba(0,135,90,0.08)',
             border: '1px solid',
             borderColor: 'rgba(54,179,126,0.4)',
@@ -938,7 +938,7 @@ function FocusQueueSection({
             variant='contained'
             startIcon={<AddRoundedIcon sx={{ fontSize: 16 }} />}
             onClick={() => setShowAddDrawer(true)}
-            sx={{ textTransform: 'none', fontWeight: 700, bgcolor: '#00875a', '&:hover': { bgcolor: '#006644' }, borderRadius: 2, px: 2 }}
+            sx={{ textTransform: 'none', fontWeight: 700, bgcolor: '#00875a', '&:hover': { bgcolor: '#006644' }, borderRadius: '5px', px: 2 }}
           >
             {t('focusPage.addCardToQueue')}
           </Button>
@@ -952,7 +952,7 @@ function FocusQueueSection({
           sx={{
             p: 2,
             mb: 2.5,
-            borderRadius: 3,
+            borderRadius: '5px',
             border: '1.5px solid',
             borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(0,82,204,0.4)' : '#0052cc',
             bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(0,82,204,0.08)' : 'rgba(0,82,204,0.03)',
@@ -992,7 +992,7 @@ function FocusQueueSection({
                 textTransform: 'none',
                 fontWeight: 700,
                 fontSize: '0.85rem',
-                borderRadius: 2,
+                borderRadius: '5px',
                 px: 2,
                 py: 0.6,
                 bgcolor: '#00875a',
@@ -1041,7 +1041,7 @@ function FocusQueueSection({
                     justifyContent: 'space-between',
                     p: 1.2,
                     px: 1.5,
-                    borderRadius: 2,
+                    borderRadius: '5px',
                     cursor: item.isCompleted ? 'default' : 'pointer',
                     border: '1px solid',
                     borderColor: isActive
@@ -1109,7 +1109,7 @@ function FocusQueueSection({
                             e.stopPropagation()
                             onSelectCard(item.cardId)
                           }}
-                          sx={{ textTransform: 'none', fontSize: '0.75rem', fontWeight: 600, py: 0.2, px: 1, borderRadius: 1.5 }}
+                          sx={{ textTransform: 'none', fontSize: '0.75rem', fontWeight: 600, py: 0.2, px: 1, borderRadius: '5px' }}
                         >
                           {t('focusPage.switchCard')}
                         </Button>
@@ -1306,7 +1306,7 @@ function FocusFullscreen({
                     fontWeight: 700,
                     fontSize: '0.82rem',
                     textTransform: 'none',
-                    borderRadius: 2,
+                    borderRadius: '5px',
                     px: 2.5,
                     py: 0.5,
                     boxShadow: '0 4px 14px rgba(0,135,90,0.4)',
@@ -1616,7 +1616,7 @@ export default function Focus() {
           <Paper elevation={0} sx={{
             flexShrink: 0, width: { xs: '100%', md: 400 },
             display: 'flex', flexDirection: 'column', alignItems: 'center',
-            p: { xs: 2.5, md: 3 }, borderRadius: 4,
+            p: { xs: 2.5, md: 3 }, borderRadius: '5px',
             border: '1px solid', borderColor: 'divider',
             bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#101828' : '#fff',
             boxShadow: (themeBg) => themeBg.palette.mode === 'dark' ? '0 2px 12px rgba(0, 0, 0, 0.35)' : '0 1px 3px rgba(15, 23, 42, 0.06)'
@@ -1710,7 +1710,7 @@ export default function Focus() {
                   onClick={handleStartWithPlan}
                   sx={{
                     textTransform: 'none', fontWeight: 700, px: 4, py: 1.2,
-                    borderRadius: 3, bgcolor: modeConfig.color,
+                    borderRadius: '5px', bgcolor: modeConfig.color,
                     boxShadow: '0 4px 14px rgba(0, 82, 204, 0.35)'
                   }}
                 >
@@ -1723,7 +1723,7 @@ export default function Focus() {
                   size='large'
                   startIcon={<PauseRoundedIcon />}
                   onClick={() => dispatch(pauseFocusTimer({ now: Date.now() }))}
-                  sx={{ textTransform: 'none', fontWeight: 700, px: 3, py: 1.2, borderRadius: 3 }}
+                  sx={{ textTransform: 'none', fontWeight: 700, px: 3, py: 1.2, borderRadius: '5px' }}
                 >
                   {t('focusTimer.pause')}
                 </Button>
@@ -1814,7 +1814,7 @@ export default function Focus() {
                     sx={{
                       gap: 0.75,
                       '& .MuiToggleButtonGroup-grouped': {
-                        borderRadius: '10px !important',
+                        borderRadius: '5px !important',
                         border: '1px solid',
                         borderColor: 'divider',
                         textTransform: 'none',
@@ -1871,7 +1871,7 @@ export default function Focus() {
           <Box sx={{ flex: 1, width: '100%', display: 'flex', flexDirection: 'column', gap: 2.5 }}>
             {/* CARD 1: HÀNG ĐỢI TẬP TRUNG (FOCUS QUEUE) & ACTIVE CARD WORKSPACE */}
             <Paper elevation={0} sx={{
-              p: { xs: 2.5, md: 3 }, borderRadius: 4,
+              p: { xs: 2.5, md: 3 }, borderRadius: '5px',
               border: '1px solid', borderColor: 'divider',
               bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#101828' : '#fff',
               boxShadow: '0 4px 20px rgba(0, 82, 204, 0.08)'
@@ -1898,7 +1898,7 @@ export default function Focus() {
 
             {/* CARD 2: BẢNG XẾP HẠNG (LEADERBOARD) */}
             <Paper elevation={0} sx={{
-              p: { xs: 2, md: 2.5 }, borderRadius: 4,
+              p: { xs: 2, md: 2.5 }, borderRadius: '5px',
               border: '1px solid', borderColor: 'divider',
               bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#101828' : '#fff',
               boxShadow: '0 4px 18px rgba(0, 82, 204, 0.07)'

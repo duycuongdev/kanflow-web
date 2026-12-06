@@ -46,7 +46,7 @@ const PageLoading = () => {
       <Box sx={{
         width: 52,
         height: 52,
-        borderRadius: 2.5,
+        borderRadius: '5px',
         bgcolor: '#0052cc',
         display: 'flex',
         alignItems: 'center',

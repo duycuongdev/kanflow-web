@@ -28,7 +28,7 @@ export default function UpgradeProModal() {
       fullWidth
       PaperProps={{
         sx: {
-          borderRadius: 3.5,
+          borderRadius: '5px',
           p: { xs: 0.5, sm: 1 },
           bgcolor: (theme) => theme.palette.mode === 'dark' ? '#0f172a' : '#ffffff'
         }
@@ -39,7 +39,7 @@ export default function UpgradeProModal() {
           <Box sx={{
             width: 36,
             height: 36,
-            borderRadius: 2,
+            borderRadius: '5px',
             bgcolor: '#2563EB',
             color: 'white',
             display: 'flex',

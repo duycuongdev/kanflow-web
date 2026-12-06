@@ -96,7 +96,7 @@ export default function Pricing() {
           elevation={0}
           sx={{
             p: { xs: 2, sm: 4 },
-            borderRadius: 4,
+            borderRadius: '5px',
             border: '1px solid',
             borderColor: 'divider',
             bgcolor: (theme) => theme.palette.mode === 'dark' ? '#101828' : '#ffffff'

@@ -307,7 +307,7 @@ export default function WeekGrid({ weekStart, entries, isLoading, onSlotClick, o
   return (
     <Box sx={{
       bgcolor: (theme) => theme.palette.mode === 'dark' ? '#101828' : '#fff',
-      borderRadius: 2, overflow: 'hidden', boxShadow: '0 1px 4px rgba(0,0,0,0.06)'
+      borderRadius: '5px', overflow: 'hidden', boxShadow: '0 1px 4px rgba(0,0,0,0.06)'
     }}>
       {/* MỘT scroll container duy nhất chứa header (sticky) + body ⇒ header và 7 cột
           luôn thẳng hàng (không bị lệch do scrollbar chiếm chỗ) */}

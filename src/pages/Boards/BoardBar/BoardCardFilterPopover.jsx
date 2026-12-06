@@ -150,7 +150,7 @@ function BoardCardFilterPopover({ anchorEl, isOpen, onClose, board }) {
             maxHeight: 'calc(100vh - 80px)',
             overflowY: 'auto',
             p: 2,
-            borderRadius: 2,
+            borderRadius: '5px',
             boxShadow: '0 8px 24px rgba(0,0,0,0.15)'
           }
         }
@@ -220,7 +220,7 @@ function BoardCardFilterPopover({ anchorEl, isOpen, onClose, board }) {
             px: 1.5,
             py: 1,
             mb: 1,
-            borderRadius: 1.5,
+            borderRadius: '5px',
             bgcolor: cardFilter.onlyMyCards
               ? (theme) => (theme.palette.mode === 'dark' ? 'rgba(25, 118, 210, 0.2)' : 'primary.50')
               : (theme) => (theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.05)' : '#f4f5f7'),
@@ -318,7 +318,7 @@ function BoardCardFilterPopover({ anchorEl, isOpen, onClose, board }) {
             px: 1.5,
             textAlign: 'center',
             bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.05)' : '#f4f5f7'),
-            borderRadius: 1.5,
+            borderRadius: '5px',
             border: '1px dashed',
             borderColor: 'divider'
           }}>
@@ -350,7 +350,7 @@ function BoardCardFilterPopover({ anchorEl, isOpen, onClose, board }) {
                     justifyContent: 'space-between',
                     px: 1.5,
                     py: 0.8,
-                    borderRadius: 1.5,
+                    borderRadius: '5px',
                     bgcolor: label.color,
                     color: 'white',
                     cursor: 'pointer',

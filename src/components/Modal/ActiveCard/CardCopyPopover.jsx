@@ -152,7 +152,7 @@ function CardCopyPopover({ anchorEl, isOpen, onClose, card, board }) {
           sx: {
             width: { xs: 'min(330px, 88vw)', sm: 330 },
             p: 2,
-            borderRadius: 2,
+            borderRadius: '5px',
             boxShadow: '0 8px 24px rgba(0,0,0,0.18)'
           }
         }

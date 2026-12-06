@@ -70,7 +70,7 @@ function KeyboardShortcutsModal({ open, onClose }) {
           width: { xs: '92%', sm: 460 },
           maxWidth: 'calc(100vw - 32px)',
           bgcolor: 'background.paper',
-          borderRadius: 3,
+          borderRadius: '5px',
           boxShadow: 24,
           p: 3,
           outline: 'none',
@@ -132,7 +132,7 @@ function KeyboardShortcutsModal({ open, onClose }) {
           sx={{
             mt: 3,
             p: 1.5,
-            borderRadius: 1.5,
+            borderRadius: '5px',
             bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(0, 82, 204, 0.15)' : 'rgba(0, 82, 204, 0.08)'),
             border: '1px dashed rgba(0, 82, 204, 0.3)'
           }}

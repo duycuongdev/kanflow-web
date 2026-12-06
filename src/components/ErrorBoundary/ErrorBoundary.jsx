@@ -97,7 +97,7 @@ class ErrorBoundary extends React.Component {
                   textAlign: 'left',
                   p: 2,
                   bgcolor: (theme) => theme.palette.mode === 'dark' ? '#1e293b' : '#f1f5f9',
-                  borderRadius: 2,
+                  borderRadius: '5px',
                   border: '1px solid',
                   borderColor: (theme) => theme.palette.mode === 'dark' ? '#334155' : '#e2e8f0',
                   overflow: 'auto',

@@ -276,7 +276,7 @@ function ArchivedItemsDrawer({ isOpen, onClose, boardId }) {
                     elevation={1}
                     sx={{
                       p: 1.5,
-                      borderRadius: 1.5,
+                      borderRadius: '5px',
                       bgcolor: (theme) => theme.palette.mode === 'dark' ? '#2f3542' : '#f4f5f7',
                       border: '1px solid',
                       borderColor: 'divider'
@@ -350,7 +350,7 @@ function ArchivedItemsDrawer({ isOpen, onClose, boardId }) {
                     elevation={1}
                     sx={{
                       p: 1.5,
-                      borderRadius: 1.5,
+                      borderRadius: '5px',
                       bgcolor: (theme) => theme.palette.mode === 'dark' ? '#2f3542' : '#f4f5f7',
                       border: '1px solid',
                       borderColor: 'divider'

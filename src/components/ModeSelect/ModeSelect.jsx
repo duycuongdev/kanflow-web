@@ -53,7 +53,7 @@ function ModeSelect({ variant = 'appbar' }) {
             color: onColoredBg ? 'white' : 'text.primary',
             width: 44,
             height: 44,
-            borderRadius: 1.5,
+            borderRadius: '5px',
             ...(onColoredBg && {
               bgcolor: 'rgba(255, 255, 255, 0.12)',
               '&:hover': { bgcolor: 'rgba(255, 255, 255, 0.22)' }

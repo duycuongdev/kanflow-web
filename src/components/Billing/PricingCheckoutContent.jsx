@@ -373,7 +373,7 @@ export default function PricingCheckoutContent({
               if (onSuccessComplete) onSuccessComplete()
               else navigate('/boards')
             }}
-            sx={{ borderRadius: 2.5, px: 3, py: 1.2, fontWeight: 700, bgcolor: '#0052cc' }}
+            sx={{ borderRadius: '5px', px: 3, py: 1.2, fontWeight: 700, bgcolor: '#0052cc' }}
           >
             {t('billing.startUsingPro')}
           </Button>
@@ -385,7 +385,7 @@ export default function PricingCheckoutContent({
               if (onSuccessComplete) onSuccessComplete()
               navigate('/settings/billing')
             }}
-            sx={{ borderRadius: 2.5, px: 3, py: 1.2, fontWeight: 600 }}
+            sx={{ borderRadius: '5px', px: 3, py: 1.2, fontWeight: 600 }}
           >
             {t('billing.viewBillingDetails')}
           </Button>
@@ -420,12 +420,12 @@ export default function PricingCheckoutContent({
         </Box>
 
         {isDemo && (
-          <Alert severity="info" sx={{ mb: 2.5, borderRadius: 2.5 }}>
+          <Alert severity="info" sx={{ mb: 2.5, borderRadius: '5px' }}>
             {t('billing.sandboxNotice')}
           </Alert>
         )}
 
-        <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, mb: 2.5 }}>
+        <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 }, borderRadius: '5px', mb: 2.5 }}>
           <Stack spacing={1.5}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <Typography variant="body2" color="text.secondary">{t('billing.orderNumber')}</Typography>
@@ -456,7 +456,7 @@ export default function PricingCheckoutContent({
             variant="outlined"
             sx={{
               p: { xs: 2, sm: 2.5 },
-              borderRadius: 3,
+              borderRadius: '5px',
               mb: 1,
               bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(15, 23, 42, 0.7)' : '#f8fafc'
             }}
@@ -466,7 +466,7 @@ export default function PricingCheckoutContent({
               <Box
                 sx={{
                   p: 1.5,
-                  borderRadius: 2.5,
+                  borderRadius: '5px',
                   bgcolor: '#ffffff',
                   border: '1px solid #e2e8f0',
                   boxShadow: '0 4px 16px rgba(15, 23, 42, 0.06)',
@@ -582,7 +582,7 @@ export default function PricingCheckoutContent({
                 disabled={embedOpen}
                 startIcon={<CreditCardRoundedIcon />}
                 onClick={() => openPolarEmbeddedCheckout(checkoutSession.checkoutUrl)}
-                sx={{ borderRadius: 2.5, px: 3.5, py: 1.3, fontWeight: 700, bgcolor: '#0052cc' }}
+                sx={{ borderRadius: '5px', px: 3.5, py: 1.3, fontWeight: 700, bgcolor: '#0052cc' }}
               >
                 {embedOpen ? t('billing.waitingPaymentSync') : t('billing.openLemonCheckout')}
               </Button>
@@ -612,7 +612,7 @@ export default function PricingCheckoutContent({
             variant="outlined"
             sx={{
               p: 2.5,
-              borderRadius: 3,
+              borderRadius: '5px',
               textAlign: 'center',
               bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(37, 99, 235, 0.08)' : '#f8fafc'
             }}
@@ -633,7 +633,7 @@ export default function PricingCheckoutContent({
                 disabled={confirmingDemo}
                 onClick={() => handleDemoConfirm('complete')}
                 startIcon={confirmingDemo ? <CircularProgress size={16} color="inherit" /> : <CheckCircleRoundedIcon />}
-                sx={{ borderRadius: 2.5, px: 3, py: 1.2, fontWeight: 700 }}
+                sx={{ borderRadius: '5px', px: 3, py: 1.2, fontWeight: 700 }}
               >
                 {t('billing.demoConfirmSuccess')}
               </Button>
@@ -642,7 +642,7 @@ export default function PricingCheckoutContent({
                 color="inherit"
                 disabled={confirmingDemo}
                 onClick={() => handleDemoConfirm('cancel')}
-                sx={{ borderRadius: 2.5, px: 3, py: 1.2, fontWeight: 600 }}
+                sx={{ borderRadius: '5px', px: 3, py: 1.2, fontWeight: 600 }}
               >
                 {t('common.cancel')}
               </Button>
@@ -660,7 +660,7 @@ export default function PricingCheckoutContent({
         <Alert
           severity="info"
           icon={<LockOpenRoundedIcon />}
-          sx={{ mb: 2.5, borderRadius: 2.5, fontWeight: 500 }}
+          sx={{ mb: 2.5, borderRadius: '5px', fontWeight: 500 }}
         >
           {t(`billing.triggerReasons.${triggerFeature}`, { defaultValue: t('billing.triggerReasons.DEFAULT') })}
         </Alert>
@@ -673,7 +673,7 @@ export default function PricingCheckoutContent({
           sx={{
             p: { xs: 1.8, sm: 2.2 },
             mb: 3,
-            borderRadius: 3,
+            borderRadius: '5px',
             background: (theme) => theme.palette.mode === 'dark'
               ? 'linear-gradient(135deg, rgba(234, 88, 12, 0.22) 0%, rgba(37, 99, 235, 0.22) 100%)'
               : 'linear-gradient(135deg, #fff7ed 0%, #eff6ff 100%)',
@@ -690,7 +690,7 @@ export default function PricingCheckoutContent({
             <Box sx={{
               width: 40,
               height: 40,
-              borderRadius: 2,
+              borderRadius: '5px',
               bgcolor: '#ea580c',
               color: 'white',
               display: 'flex',
@@ -749,7 +749,7 @@ export default function PricingCheckoutContent({
                 bgcolor: '#ea580c',
                 '&:hover': { bgcolor: '#c2410c' },
                 fontWeight: 700,
-                borderRadius: 2,
+                borderRadius: '5px',
                 px: 2,
                 minHeight: 36
               }}
@@ -793,11 +793,11 @@ export default function PricingCheckoutContent({
           }}
           sx={{
             bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.05)' : '#f1f5f9',
-            borderRadius: 2.5,
+            borderRadius: '5px',
             p: 0.4,
             '& .MuiToggleButton-root': {
               border: 0,
-              borderRadius: '8px !important',
+              borderRadius: '5px !important',
               px: 1.8,
               py: 0.7,
               textTransform: 'none',
@@ -843,7 +843,7 @@ export default function PricingCheckoutContent({
               sx={{
                 position: 'relative',
                 p: 2.5,
-                borderRadius: 3,
+                borderRadius: '5px',
                 cursor: 'pointer',
                 border: '2px solid',
                 borderColor: isSelected
@@ -917,7 +917,7 @@ export default function PricingCheckoutContent({
           variant="outlined"
           sx={{
             p: 2.5,
-            borderRadius: 3,
+            borderRadius: '5px',
             bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.02)' : '#f8fafc'
           }}
         >
@@ -940,7 +940,7 @@ export default function PricingCheckoutContent({
         </Paper>
 
         {/* Ô nhập Mã giảm giá + Tổng thanh toán */}
-        <Paper variant="outlined" sx={{ p: 2.5, borderRadius: 3 }}>
+        <Paper variant="outlined" sx={{ p: 2.5, borderRadius: '5px' }}>
           <Typography variant="subtitle2" fontWeight={800} sx={{ mb: 1.5 }}>
             {t('billing.checkoutSummary')}
           </Typography>
@@ -968,7 +968,7 @@ export default function PricingCheckoutContent({
               variant="outlined"
               disabled={validatingCoupon || !couponInput.trim()}
               onClick={() => handleApplyCoupon()}
-              sx={{ minWidth: 96, minHeight: 40, fontWeight: 700, borderRadius: 2 }}
+              sx={{ minWidth: 96, minHeight: 40, fontWeight: 700, borderRadius: '5px' }}
             >
               {validatingCoupon ? <CircularProgress size={16} /> : t('billing.applyBtn')}
             </Button>
@@ -983,7 +983,7 @@ export default function PricingCheckoutContent({
           {appliedCoupon?.valid && appliedCoupon?.coupon && (
             <Alert
               severity="success"
-              sx={{ mb: 1.5, py: 0.3, borderRadius: 2 }}
+              sx={{ mb: 1.5, py: 0.3, borderRadius: '5px' }}
               action={
                 <IconButton
                   size="small"
@@ -1041,7 +1041,7 @@ export default function PricingCheckoutContent({
             startIcon={creatingCheckout ? <CircularProgress size={18} color="inherit" /> : <WorkspacePremiumRoundedIcon />}
             sx={{
               minHeight: 46,
-              borderRadius: 2.5,
+              borderRadius: '5px',
               fontWeight: 800,
               fontSize: '0.95rem',
               bgcolor: '#2563EB',

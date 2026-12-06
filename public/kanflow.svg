@@ -1,5 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="5" fill="#0052CC" />
-  <rect x="7" y="7" width="4.5" height="18" rx="1.5" fill="#FFFFFF" />
-  <path d="M13.5 16L21.5 7H25.5L17.5 16L25.5 25H21.5L13.5 16Z" fill="#FFFFFF" />
+  <defs>
+    <mask id="kanflow-wave-cut">
+      <rect width="32" height="32" fill="#FFFFFF" />
+      <path d="M 3.6 14.9 C 9.0 10.0, 13.2 10.6, 16.5 13.0 C 19.8 15.4, 23.8 15.4, 28.4 10.0 L 28.4 16.3 C 23.8 21.7, 19.8 21.7, 16.5 19.3 C 13.2 16.9, 9.0 16.3, 3.6 21.1 Z" fill="#000000" />
+    </mask>
+  </defs>
+  <g mask="url(#kanflow-wave-cut)" fill="#0052CC">
+    <rect x="6.25" y="9.5" width="5.5" height="17" />
+    <rect x="13.25" y="5.5" width="5.5" height="21" />
+    <rect x="20.25" y="8.5" width="5.5" height="18" />
+  </g>
+  <path d="M 4.2 16.2 C 9.2 11.4, 13.0 12.0, 16.5 14.4 C 20.0 16.8, 23.8 16.8, 27.8 11.4 L 27.8 15.0 C 23.8 20.4, 20.0 20.4, 16.5 18.0 C 13.0 15.6, 9.2 15.0, 4.2 19.8 Z" fill="#147EFF" />
 </svg>

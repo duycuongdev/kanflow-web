@@ -78,7 +78,7 @@ const getMarkdownPreviewStyles = (mode) => ({
     '& pre': {
       bgcolor: '#0f172a !important',
       border: '1px solid #334155',
-      borderRadius: 2,
+      borderRadius: '5px',
       p: 1.8,
       my: 1.5,
       overflowX: 'auto',
@@ -94,7 +94,7 @@ const getMarkdownPreviewStyles = (mode) => ({
       borderLeft: '4px solid #0052cc',
       bgcolor: mode === 'dark' ? 'rgba(0, 82, 204, 0.12)' : 'rgba(0, 82, 204, 0.04)',
       p: '10px 16px',
-      borderRadius: '0 8px 8px 0',
+      borderRadius: '0 5px 5px 0',
       my: 1.5,
       color: mode === 'dark' ? '#cbd5e1' : '#475569',
       fontStyle: 'italic'
@@ -151,7 +151,7 @@ function MarkdownQuickTips({ t }) {
   return (
     <Box sx={{
       p: 1,
-      borderRadius: 1.5,
+      borderRadius: '5px',
       bgcolor: (theme) => theme.palette.mode === 'dark' ? '#1e293b' : '#f0f7ff',
       border: '1px solid',
       borderColor: (theme) => theme.palette.mode === 'dark' ? '#334155' : '#bfdbfe',
@@ -236,7 +236,7 @@ function CardDescriptionMdEditor({ cardDescriptionProp, handleUpdateCardDescript
                 sx={{
                   border: '1px solid',
                   borderColor: 'divider',
-                  borderRadius: 1.5
+                  borderRadius: '5px'
                 }}
               >
                 <FullscreenIcon fontSize="small" />
@@ -248,7 +248,7 @@ function CardDescriptionMdEditor({ cardDescriptionProp, handleUpdateCardDescript
           <Box
             data-color-mode={mode}
             sx={{
-              borderRadius: 2,
+              borderRadius: '5px',
               overflow: 'hidden',
               border: '1px solid',
               borderColor: (theme) => theme.palette.mode === 'dark' ? '#334155' : '#cbd5e1',
@@ -272,7 +272,7 @@ function CardDescriptionMdEditor({ cardDescriptionProp, handleUpdateCardDescript
               variant="outlined"
               size="small"
               startIcon={<CloseIcon />}
-              sx={{ textTransform: 'none', fontWeight: 600, borderRadius: 1.5 }}
+              sx={{ textTransform: 'none', fontWeight: 600, borderRadius: '5px' }}
             >
               {t('common.cancel')}
             </Button>
@@ -286,7 +286,7 @@ function CardDescriptionMdEditor({ cardDescriptionProp, handleUpdateCardDescript
               sx={{
                 textTransform: 'none',
                 fontWeight: 700,
-                borderRadius: 1.5,
+                borderRadius: '5px',
                 bgcolor: '#0052cc',
                 backgroundImage: 'linear-gradient(135deg, #0052cc 0%, #0284c7 100%)',
                 '&:hover': { bgcolor: '#0747a6' }
@@ -311,7 +311,7 @@ function CardDescriptionMdEditor({ cardDescriptionProp, handleUpdateCardDescript
                   sx={{
                     textTransform: 'none',
                     fontWeight: 600,
-                    borderRadius: 1.5,
+                    borderRadius: '5px',
                     borderColor: 'divider',
                     color: 'text.primary',
                     '&:hover': { borderColor: 'primary.main', bgcolor: 'action.hover' }
@@ -327,7 +327,7 @@ function CardDescriptionMdEditor({ cardDescriptionProp, handleUpdateCardDescript
                 onClick={handleStartEdit}
                 sx={{
                   p: 2,
-                  borderRadius: 2.5,
+                  borderRadius: '5px',
                   cursor: 'pointer',
                   border: '1px solid',
                   borderColor: (theme) => theme.palette.mode === 'dark' ? '#334155' : '#e2e8f0',
@@ -350,7 +350,7 @@ function CardDescriptionMdEditor({ cardDescriptionProp, handleUpdateCardDescript
               onClick={handleStartEdit}
               sx={{
                 p: 3,
-                borderRadius: 2.5,
+                borderRadius: '5px',
                 border: '2px dashed',
                 borderColor: (theme) => theme.palette.mode === 'dark' ? '#334155' : '#cbd5e1',
                 bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.5)' : '#f8fafc',
@@ -427,7 +427,7 @@ function CardDescriptionMdEditor({ cardDescriptionProp, handleUpdateCardDescript
               sx={{
                 textTransform: 'none',
                 fontWeight: 700,
-                borderRadius: 2,
+                borderRadius: '5px',
                 px: 2,
                 bgcolor: '#ffffff',
                 color: '#0052cc',
@@ -487,7 +487,7 @@ function CardDescriptionMdEditor({ cardDescriptionProp, handleUpdateCardDescript
                     flex: 1,
                     height: '100% !important',
                     minHeight: { xs: 'calc(100vh - 240px)', sm: 'calc(100vh - 220px)' },
-                    borderRadius: 2,
+                    borderRadius: '5px',
                     border: '1px solid',
                     borderColor: (theme) => theme.palette.mode === 'dark' ? '#334155' : '#cbd5e1'
                   }
@@ -507,7 +507,7 @@ function CardDescriptionMdEditor({ cardDescriptionProp, handleUpdateCardDescript
               data-color-mode={mode}
               sx={{
                 p: { xs: 2, sm: 3 },
-                borderRadius: 2.5,
+                borderRadius: '5px',
                 border: '1px solid',
                 borderColor: (theme) => theme.palette.mode === 'dark' ? '#334155' : '#e2e8f0',
                 bgcolor: (theme) => theme.palette.mode === 'dark' ? '#1e293b' : '#ffffff',

@@ -52,7 +52,7 @@ export default function BillingTab() {
       {sub.needsRenewalReminder && (
         <Alert
           severity="warning"
-          sx={{ borderRadius: 3, alignItems: 'center' }}
+          sx={{ borderRadius: '5px', alignItems: 'center' }}
           action={
             <Button
               size="small"
@@ -71,7 +71,7 @@ export default function BillingTab() {
         </Alert>
       )}
 
-      <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3 }}>
+      <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 }, borderRadius: '5px' }}>
         <Box sx={{
           display: 'flex',
           flexDirection: { xs: 'column', sm: 'row' },
@@ -112,7 +112,7 @@ export default function BillingTab() {
             variant="contained"
             startIcon={<WorkspacePremiumRoundedIcon />}
             onClick={() => dispatch(openUpgradeModal())}
-            sx={{ borderRadius: 2.5, px: 2.5, py: 1.1, fontWeight: 700, bgcolor: '#2563EB' }}
+            sx={{ borderRadius: '5px', px: 2.5, py: 1.1, fontWeight: 700, bgcolor: '#2563EB' }}
           >
             {sub.isPro ? t('billing.extendProBtn') : t('billing.upgradeNow')}
           </Button>
@@ -131,7 +131,7 @@ export default function BillingTab() {
               </Typography>
             </Box>
             {limits.maxActiveBoards && (
-              <LinearProgress variant="determinate" value={boardPercent} sx={{ height: 7, borderRadius: 4 }} />
+              <LinearProgress variant="determinate" value={boardPercent} sx={{ height: 7, borderRadius: '5px' }} />
             )}
           </Box>
 
@@ -145,13 +145,13 @@ export default function BillingTab() {
               </Typography>
             </Box>
             {limits.aiDailyLimit && (
-              <LinearProgress variant="determinate" value={aiPercent} color="secondary" sx={{ height: 7, borderRadius: 4 }} />
+              <LinearProgress variant="determinate" value={aiPercent} color="secondary" sx={{ height: 7, borderRadius: '5px' }} />
             )}
           </Box>
         </Box>
       </Paper>
 
-      <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3 }}>
+      <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 }, borderRadius: '5px' }}>
         <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
           <ReceiptLongRoundedIcon color="primary" />
           <Typography variant="h6" fontWeight={800}>{t('billing.orderHistory')}</Typography>

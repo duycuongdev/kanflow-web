@@ -612,7 +612,7 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
         <Box sx={{
           bgcolor: (theme) => theme.palette.mode === 'dark' ? '#0b1220' : '#f8fafc',
           border: '1px solid', borderColor: 'divider',
-          borderRadius: 1.5, p: 1.25, mb: 1.5
+          borderRadius: '5px', p: 1.25, mb: 1.5
         }}>
           {/* Hàng 1: các thẻ breadcrumb */}
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, flexWrap: 'wrap', mb: 1 }}>

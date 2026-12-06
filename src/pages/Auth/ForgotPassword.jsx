@@ -66,7 +66,7 @@ function ForgotPassword() {
         <MuiCard sx={{
           width: '100%',
           maxWidth: 420,
-          borderRadius: 3.5,
+          borderRadius: '5px',
           border: '1px solid',
           borderColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.6)',
           bgcolor: (theme) => theme.palette.mode === 'dark' ? '#1e293b' : '#ffffff',
@@ -74,18 +74,7 @@ function ForgotPassword() {
           p: 3
         }}>
           <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1, mb: 2.5 }}>
-            <Box sx={{
-              width: 44,
-              height: 44,
-              borderRadius: 2,
-              bgcolor: 'primary.main',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 4px 12px rgba(12, 102, 228, 0.3)'
-            }}>
-              <KanflowIcon fontSize="medium" sx={{ color: 'white' }} />
-            </Box>
+            <KanflowIcon variant="color" sx={{ fontSize: 40 }} />
             <Typography component="h1" variant="h5" fontWeight={800} sx={{ letterSpacing: '-0.5px' }}>
               {t('forgotPassword.title')}
             </Typography>
@@ -95,7 +84,7 @@ function ForgotPassword() {
           </Box>
 
           {submitted ? (
-            <Alert severity="success" sx={{ borderRadius: 2, mb: 2 }}>
+            <Alert severity="success" sx={{ borderRadius: '5px', mb: 2 }}>
               {t('forgotPassword.success')}
             </Alert>
           ) : (
@@ -123,7 +112,7 @@ function ForgotPassword() {
                   size="large"
                   fullWidth
                   disabled={isSubmitting}
-                  sx={{ py: 1.3, borderRadius: 2, fontWeight: 700, textTransform: 'none' }}
+                  sx={{ py: 1.3, borderRadius: '5px', fontWeight: 700, textTransform: 'none' }}
                 >
                   {t('forgotPassword.sendLink')}
                 </Button>

@@ -88,7 +88,7 @@ const SidebarItemRoot = styled(Box)(({ theme }) => ({
   color: theme.palette.mode === 'dark' ? '#90caf9' : '#172b4d',
   backgroundColor: theme.palette.mode === 'dark' ? '#2f3542' : '#091e420f',
   padding: '10px',
-  borderRadius: '4px',
+  borderRadius: '5px',
   '&:hover': {
     backgroundColor: theme.palette.mode === 'dark' ? '#33485D' : theme.palette.grey[300],
     '&.active': {
@@ -562,7 +562,7 @@ function ActiveCard() {
             <Box sx={{
               width: 42,
               height: 4,
-              borderRadius: 2,
+              borderRadius: '5px',
               bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.28)' : 'rgba(15,23,42,0.2)'
             }} />
           </Box>
@@ -606,7 +606,7 @@ function ActiveCard() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                borderRadius: '4px',
+                borderRadius: '5px',
                 mb: 2.5
               }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
@@ -628,12 +628,12 @@ function ActiveCard() {
           <Box sx={{ mb: 4 }}>
             {String(activeCard.cover).startsWith('http') ? (
               <img
-                style={{ width: '100%', height: 'auto', maxHeight: '320px', borderRadius: '6px', objectFit: 'cover' }}
+                style={{ width: '100%', height: 'auto', maxHeight: '320px', borderRadius: '5px', objectFit: 'cover' }}
                 src={activeCard?.cover}
                 alt={t('cardModal.cover')}
               />
             ) : (
-              <Box sx={{ height: 180, background: activeCard.cover, borderRadius: '6px' }} />
+              <Box sx={{ height: 180, background: activeCard.cover, borderRadius: '5px' }} />
             )}
           </Box>
             }
@@ -673,7 +673,7 @@ function ActiveCard() {
                               bgcolor: label.color,
                               color: '#fff',
                               fontWeight: '600',
-                              borderRadius: '4px',
+                              borderRadius: '5px',
                               height: '32px',
                               px: 0.5
                             }}
