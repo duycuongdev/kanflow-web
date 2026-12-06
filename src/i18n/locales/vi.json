@@ -135,7 +135,7 @@
     "logoutSuccess": "Đăng xuất thành công!"
   },
   "boards": {
-    "sidebarMenu": "Menu",
+    "sidebarMenu": "Danh mục",
     "actions": "Hành động",
     "loadingBoards": "Đang tải bảng...",
     "sidebarBoards": "Bảng",
@@ -695,7 +695,7 @@
     "fileTooLarge": "Tệp {{name}} vượt quá kích thước cho phép (tối đa 5MB)."
   },
   "focusTimer": {
-    "title": "Focus Timer",
+    "title": "Tập trung",
     "tabTimer": "Đếm ngược",
     "tabInsights": "Thống kê",
     "mode": {
