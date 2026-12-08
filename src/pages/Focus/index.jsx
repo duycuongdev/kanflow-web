@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from 'react'
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -36,8 +36,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import ExpandLessIcon from '@mui/icons-material/ExpandLess'
 import MusicNoteRoundedIcon from '@mui/icons-material/MusicNoteRounded'
 import VolumeUpRoundedIcon from '@mui/icons-material/VolumeUpRounded'
-import NotificationsActiveRoundedIcon from '@mui/icons-material/NotificationsActiveRounded'
-import { startAmbientSound, stopAmbientSound, setAmbientVolume, playFocusBell } from '~/utils/focusAudio'
+import FolderOpenRoundedIcon from '@mui/icons-material/FolderOpenRounded'
 
 import AppBar from '~/components/AppBar/AppBar'
 import { selectCurrentUser } from '~/redux/user/userSlice'
@@ -1158,7 +1157,8 @@ function FocusFullscreen({
   modeConfig,
   progress,
   cardChecklists = [],
-  onToggleChecklistItem
+  onToggleChecklistItem,
+  musicBar
 }) {
   const { t } = useTranslation()
   const dispatch = useDispatch()
@@ -1372,6 +1372,8 @@ function FocusFullscreen({
         <Typography variant='caption' sx={{ color: 'rgba(255,255,255,0.45)', mt: 1 }}>
           {t('focusPage.fullscreenHint')}
         </Typography>
+
+        {musicBar}
       </Box>
     </motion.div>
   )
@@ -1414,40 +1416,124 @@ export default function Focus() {
   }, [focusTask?.cardId, focusTask?.boardId, activeCardData?._id])
 
   const [soundPlaying, setSoundPlaying] = useState(false)
-  const [soundPreset, setSoundPreset] = useState('lofi')
-  const [soundVolume, setSoundVolume] = useState(0.5)
+  const audioRef = useRef(null)
+  const audioFileInputRef = useRef(null)
+  const [audioUrl, setAudioUrl] = useState('')
+  const [audioName, setAudioName] = useState('')
+  const [audioVolume, setAudioVolume] = useState(0.5)
 
   useEffect(() => {
     return () => {
-      stopAmbientSound()
+      if (audioUrl) URL.revokeObjectURL(audioUrl)
     }
-  }, [])
+  }, [audioUrl])
 
-  const handleToggleSound = () => {
-    if (soundPlaying) {
-      stopAmbientSound()
-      setSoundPlaying(false)
-    } else {
-      startAmbientSound(soundPreset, soundVolume)
-      setSoundPlaying(true)
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = audioVolume
     }
+  }, [audioVolume])
+
+  const handlePickAudioFile = (e) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    if (audioUrl) URL.revokeObjectURL(audioUrl)
+    const nextUrl = URL.createObjectURL(file)
+    setAudioUrl(nextUrl)
+    setAudioName(file.name)
+    setSoundPlaying(true)
+    setTimeout(() => {
+      if (audioRef.current) {
+        audioRef.current.play().catch(() => setSoundPlaying(false))
+      }
+    }, 50)
   }
 
-  const handleChangePreset = (_e, nextPreset) => {
-    if (!nextPreset) return
-    setSoundPreset(nextPreset)
+  const handleToggleSound = () => {
+    if (!audioRef.current || !audioUrl) return
     if (soundPlaying) {
-      startAmbientSound(nextPreset, soundVolume)
+      audioRef.current.pause()
+      setSoundPlaying(false)
+    } else {
+      audioRef.current.play().then(() => setSoundPlaying(true)).catch(() => {})
     }
   }
 
   const handleChangeVolume = (_e, newVal) => {
     const vol = Array.isArray(newVal) ? newVal[0] : newVal
-    setSoundVolume(vol)
-    if (soundPlaying) {
-      setAmbientVolume(vol)
-    }
+    setAudioVolume(vol)
   }
+
+  const musicBar = (
+    <Box
+      sx={{
+        mt: 2,
+        px: 2,
+        py: 1.25,
+        borderRadius: '5px',
+        border: '1px solid rgba(255,255,255,0.16)',
+        bgcolor: 'rgba(255,255,255,0.06)',
+        display: 'flex',
+        alignItems: 'center',
+        gap: 1.5,
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        maxWidth: 520,
+        width: '100%'
+      }}
+    >
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, minWidth: 0, maxWidth: 200 }}>
+        <MusicNoteRoundedIcon sx={{ fontSize: 18, color: soundPlaying ? '#60a5fa' : 'rgba(255,255,255,0.7)', flexShrink: 0 }} />
+        <Typography variant="caption" noWrap sx={{ color: 'rgba(255,255,255,0.9)', fontWeight: 600 }}>
+          {audioName || t('focusPage.noAudioSelected')}
+        </Typography>
+      </Box>
+
+      <Button
+        size="small"
+        variant="outlined"
+        startIcon={<FolderOpenRoundedIcon sx={{ fontSize: 16 }} />}
+        onClick={() => audioFileInputRef.current?.click()}
+        sx={{
+          borderRadius: '5px',
+          textTransform: 'none',
+          color: '#fff',
+          borderColor: 'rgba(255,255,255,0.35)',
+          fontSize: '0.75rem',
+          '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.08)' }
+        }}
+      >
+        {t('focusPage.pickAudioFile')}
+      </Button>
+
+      {audioUrl && (
+        <>
+          <IconButton
+            size="small"
+            onClick={handleToggleSound}
+            aria-label={soundPlaying ? t('focusTimer.pause') : t('focusPage.playSound')}
+            sx={{ color: '#fff', bgcolor: 'rgba(255,255,255,0.14)', '&:hover': { bgcolor: 'rgba(255,255,255,0.24)' } }}
+          >
+            {soundPlaying ? <PauseRoundedIcon fontSize="small" /> : <PlayArrowRoundedIcon fontSize="small" />}
+          </IconButton>
+
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, width: 96 }}>
+            <VolumeUpRoundedIcon sx={{ fontSize: 16, color: 'rgba(255,255,255,0.7)' }} />
+            <Slider
+              size="small"
+              min={0}
+              max={1}
+              step={0.05}
+              value={audioVolume}
+              onChange={handleChangeVolume}
+              aria-label={t('focusPage.soundVolume')}
+              sx={{ color: '#60a5fa' }}
+            />
+          </Box>
+        </>
+      )}
+    </Box>
+  )
 
   // Handler toggle checklist item: cập nhật optimistic, lưu DB qua API và đồng bộ Redux store
   const handleToggleChecklistItem = useCallback(async (checklistId, itemId, checked) => {
@@ -1806,80 +1892,6 @@ export default function Focus() {
 
             <Divider sx={{ my: 2.5, alignSelf: 'stretch' }} />
 
-            {/* Nhạc nền tập trung (Web Audio Lofi / Rain / Brown) & Chuông báo */}
-            <Box
-              sx={{
-                alignSelf: 'stretch',
-                width: '100%',
-                p: 1.5,
-                mb: 2.5,
-                borderRadius: '5px',
-                border: '1px solid',
-                borderColor: 'divider',
-                bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(255,255,255,0.02)' : '#f8fafc',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 1.25
-              }}
-            >
-              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, flexWrap: 'wrap' }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
-                  <MusicNoteRoundedIcon sx={{ fontSize: 18, color: soundPlaying ? 'primary.main' : 'text.secondary' }} />
-                  <Typography variant="body2" fontWeight={700}>
-                    {t('focusPage.ambientSound')}
-                  </Typography>
-                </Box>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
-                  <Tooltip title={t('focusPage.testBell')}>
-                    <IconButton size="small" onClick={playFocusBell} aria-label={t('focusPage.testBell')}>
-                      <NotificationsActiveRoundedIcon sx={{ fontSize: 17 }} />
-                    </IconButton>
-                  </Tooltip>
-                  <Button
-                    size="small"
-                    variant={soundPlaying ? 'contained' : 'outlined'}
-                    startIcon={soundPlaying ? <PauseRoundedIcon /> : <PlayArrowRoundedIcon />}
-                    onClick={handleToggleSound}
-                    sx={{ borderRadius: '5px', textTransform: 'none', fontWeight: 600 }}
-                  >
-                    {soundPlaying ? t('focusTimer.pause') : t('focusPage.playSound')}
-                  </Button>
-                </Box>
-              </Box>
-
-              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, flexWrap: 'wrap' }}>
-                <ToggleButtonGroup
-                  size="small"
-                  exclusive
-                  value={soundPreset}
-                  onChange={handleChangePreset}
-                >
-                  <ToggleButton value="lofi" sx={{ px: 1.25, py: 0.3, fontSize: '0.75rem', borderRadius: '5px' }}>
-                    {t('focusPage.soundLofi')}
-                  </ToggleButton>
-                  <ToggleButton value="rain" sx={{ px: 1.25, py: 0.3, fontSize: '0.75rem', borderRadius: '5px' }}>
-                    {t('focusPage.soundRain')}
-                  </ToggleButton>
-                  <ToggleButton value="brown" sx={{ px: 1.25, py: 0.3, fontSize: '0.75rem', borderRadius: '5px' }}>
-                    {t('focusPage.soundBrown')}
-                  </ToggleButton>
-                </ToggleButtonGroup>
-
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 120, flex: 1, maxWidth: 180 }}>
-                  <VolumeUpRoundedIcon sx={{ fontSize: 18, color: 'text.secondary' }} />
-                  <Slider
-                    size="small"
-                    min={0}
-                    max={1}
-                    step={0.05}
-                    value={soundVolume}
-                    onChange={handleChangeVolume}
-                    aria-label={t('focusPage.soundVolume')}
-                  />
-                </Box>
-              </Box>
-            </Box>
-
             {/* Cấu hình chuỗi lặp (Repeat plan) */}
             <Box sx={{ alignSelf: 'stretch', width: '100%' }}>
               <Typography sx={{ fontWeight: 700, mb: 1.5, display: 'flex', alignItems: 'center', gap: 1 }}>
@@ -2122,9 +2134,18 @@ export default function Focus() {
             progress={progress}
             cardChecklists={activeCardData?.checklists || []}
             onToggleChecklistItem={handleToggleChecklistItem}
+            musicBar={musicBar}
           />
         )}
       </AnimatePresence>
+      <audio ref={audioRef} src={audioUrl || undefined} loop />
+      <input
+        ref={audioFileInputRef}
+        type="file"
+        accept="audio/*"
+        hidden
+        onChange={handlePickAudioFile}
+      />
     </Box>
   )
 }
