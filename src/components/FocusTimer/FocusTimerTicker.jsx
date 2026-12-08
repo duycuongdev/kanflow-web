@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
+import { useTranslation } from 'react-i18next'
 import { selectCurrentUser } from '~/redux/user/userSlice'
-import { selectFocusTimerState, hydrateTimerState, completeFocusSession } from '~/redux/focusTimer/focusTimerSlice'
+import { selectFocusTimerState, hydrateTimerState, completeFocusSession, formatCountdown } from '~/redux/focusTimer/focusTimerSlice'
+import { playFocusBell } from '~/utils/focusAudio'
 
 /**
  * Bộ não toàn cục của Focus Timer (mount 1 lần ở App, không render gì ra DOM):
@@ -10,9 +12,11 @@ import { selectFocusTimerState, hydrateTimerState, completeFocusSession } from '
  *   (log phiên + orchestration chuỗi lặp trong slice)
  */
 export default function FocusTimerTicker() {
+  const { t } = useTranslation()
   const dispatch = useDispatch()
   const currentUser = useSelector(selectCurrentUser)
   const timerState = useSelector(selectFocusTimerState)
+  const defaultTitleRef = useRef(typeof document !== 'undefined' ? document.title : 'Kanflow')
 
   // Khóa localStorage cho trạng thái timer theo từng người dùng
   const timerStorageKey = currentUser?._id
@@ -54,9 +58,31 @@ export default function FocusTimerTicker() {
   // Phát hiện hết giờ -> hoàn thành phiên (dispatch là idempotent: applyCompleted set isRunning=false)
   useEffect(() => {
     if (timerState.isRunning && timerState.endAt && now >= timerState.endAt) {
+      playFocusBell()
       dispatch(completeFocusSession())
     }
   }, [now, timerState.isRunning, timerState.endAt, dispatch])
+
+  // Hiển thị thời gian đếm ngược trên tiêu đề tab trình duyệt khi đang chạy
+  useEffect(() => {
+    if (typeof document === 'undefined') return
+    if (timerState.isRunning && timerState.endAt) {
+      const remaining = Math.max(0, timerState.endAt - now)
+      const modeLabel = t(`focusTimer.mode.${timerState.mode || 'focus'}`)
+      document.title = `${formatCountdown(remaining)} • ${modeLabel} | Kanflow`
+    } else {
+      document.title = defaultTitleRef.current
+    }
+  }, [now, timerState.isRunning, timerState.endAt, timerState.mode, t])
+
+  useEffect(() => {
+    const savedTitle = defaultTitleRef.current
+    return () => {
+      if (typeof document !== 'undefined') {
+        document.title = savedTitle
+      }
+    }
+  }, [])
 
   return null
 }

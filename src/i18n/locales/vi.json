@@ -783,6 +783,13 @@
   },
   "focusPage": {
     "title": "Trang tập trung",
+    "ambientSound": "Âm thanh tập trung",
+    "playSound": "Phát nhạc",
+    "testBell": "Nghe thử chuông báo",
+    "soundLofi": "Lofi êm",
+    "soundRain": "Tiếng mưa",
+    "soundBrown": "Brown noise",
+    "soundVolume": "Âm lượng",
     "taskSection": "Nhiệm vụ tập trung",
     "cardChecklists": "Danh sách việc cần làm (Checklist)",
     "allCompleted": "Đã hoàn thành toàn bộ checklist!",

@@ -783,6 +783,13 @@
   },
   "focusPage": {
     "title": "Focus",
+    "ambientSound": "Focus sound",
+    "playSound": "Play",
+    "testBell": "Test completion bell",
+    "soundLofi": "Lofi pad",
+    "soundRain": "Rain",
+    "soundBrown": "Brown noise",
+    "soundVolume": "Volume",
     "taskSection": "Focus task",
     "cardChecklists": "Checklist & Tasks",
     "allCompleted": "All tasks completed!",

@@ -19,6 +19,7 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
 import LinearProgress from '@mui/material/LinearProgress'
 import Divider from '@mui/material/Divider'
 import Avatar from '@mui/material/Avatar'
+import Slider from '@mui/material/Slider'
 import { useTheme } from '@mui/material/styles'
 import dayjs from 'dayjs'
 import dayOfYearPlugin from 'dayjs/plugin/dayOfYear'
@@ -33,10 +34,13 @@ import TimerRoundedIcon from '@mui/icons-material/TimerRounded'
 import EmojiEventsRoundedIcon from '@mui/icons-material/EmojiEventsRounded'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import ExpandLessIcon from '@mui/icons-material/ExpandLess'
+import MusicNoteRoundedIcon from '@mui/icons-material/MusicNoteRounded'
+import VolumeUpRoundedIcon from '@mui/icons-material/VolumeUpRounded'
+import NotificationsActiveRoundedIcon from '@mui/icons-material/NotificationsActiveRounded'
+import { startAmbientSound, stopAmbientSound, setAmbientVolume, playFocusBell } from '~/utils/focusAudio'
 
 import AppBar from '~/components/AppBar/AppBar'
 import { selectCurrentUser } from '~/redux/user/userSlice'
-import { selectIsPro, selectPlanLimits, openUpgradeModal } from '~/redux/billing/billingSlice'
 import { updateCardInBoard } from '~/redux/activeBoard/activeBoardSlice'
 import { updateCurrentActiveCard } from '~/redux/activeCard/activeCardSlice'
 import {
@@ -1383,8 +1387,6 @@ export default function Focus() {
   const focusTask = useSelector(selectFocusTask)
   const taskQueue = useSelector(selectFocusQueue)
   const currentUser = useSelector(selectCurrentUser)
-  const isPro = useSelector(selectIsPro)
-  const planLimits = useSelector(selectPlanLimits)
 
   // Quản lý dữ liệu Thẻ đang được chọn (để hiển thị và tương tác Checklist cả trong và ngoài Fullscreen)
   const [activeCardData, setActiveCardData] = useState(null)
@@ -1410,6 +1412,42 @@ export default function Focus() {
 
     return () => { isMounted = false }
   }, [focusTask?.cardId, focusTask?.boardId, activeCardData?._id])
+
+  const [soundPlaying, setSoundPlaying] = useState(false)
+  const [soundPreset, setSoundPreset] = useState('lofi')
+  const [soundVolume, setSoundVolume] = useState(0.5)
+
+  useEffect(() => {
+    return () => {
+      stopAmbientSound()
+    }
+  }, [])
+
+  const handleToggleSound = () => {
+    if (soundPlaying) {
+      stopAmbientSound()
+      setSoundPlaying(false)
+    } else {
+      startAmbientSound(soundPreset, soundVolume)
+      setSoundPlaying(true)
+    }
+  }
+
+  const handleChangePreset = (_e, nextPreset) => {
+    if (!nextPreset) return
+    setSoundPreset(nextPreset)
+    if (soundPlaying) {
+      startAmbientSound(nextPreset, soundVolume)
+    }
+  }
+
+  const handleChangeVolume = (_e, newVal) => {
+    const vol = Array.isArray(newVal) ? newVal[0] : newVal
+    setSoundVolume(vol)
+    if (soundPlaying) {
+      setAmbientVolume(vol)
+    }
+  }
 
   // Handler toggle checklist item: cập nhật optimistic, lưu DB qua API và đồng bộ Redux store
   const handleToggleChecklistItem = useCallback(async (checklistId, itemId, checked) => {
@@ -1768,6 +1806,80 @@ export default function Focus() {
 
             <Divider sx={{ my: 2.5, alignSelf: 'stretch' }} />
 
+            {/* Nhạc nền tập trung (Web Audio Lofi / Rain / Brown) & Chuông báo */}
+            <Box
+              sx={{
+                alignSelf: 'stretch',
+                width: '100%',
+                p: 1.5,
+                mb: 2.5,
+                borderRadius: '5px',
+                border: '1px solid',
+                borderColor: 'divider',
+                bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(255,255,255,0.02)' : '#f8fafc',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 1.25
+              }}
+            >
+              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, flexWrap: 'wrap' }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+                  <MusicNoteRoundedIcon sx={{ fontSize: 18, color: soundPlaying ? 'primary.main' : 'text.secondary' }} />
+                  <Typography variant="body2" fontWeight={700}>
+                    {t('focusPage.ambientSound')}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+                  <Tooltip title={t('focusPage.testBell')}>
+                    <IconButton size="small" onClick={playFocusBell} aria-label={t('focusPage.testBell')}>
+                      <NotificationsActiveRoundedIcon sx={{ fontSize: 17 }} />
+                    </IconButton>
+                  </Tooltip>
+                  <Button
+                    size="small"
+                    variant={soundPlaying ? 'contained' : 'outlined'}
+                    startIcon={soundPlaying ? <PauseRoundedIcon /> : <PlayArrowRoundedIcon />}
+                    onClick={handleToggleSound}
+                    sx={{ borderRadius: '5px', textTransform: 'none', fontWeight: 600 }}
+                  >
+                    {soundPlaying ? t('focusTimer.pause') : t('focusPage.playSound')}
+                  </Button>
+                </Box>
+              </Box>
+
+              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, flexWrap: 'wrap' }}>
+                <ToggleButtonGroup
+                  size="small"
+                  exclusive
+                  value={soundPreset}
+                  onChange={handleChangePreset}
+                >
+                  <ToggleButton value="lofi" sx={{ px: 1.25, py: 0.3, fontSize: '0.75rem', borderRadius: '5px' }}>
+                    {t('focusPage.soundLofi')}
+                  </ToggleButton>
+                  <ToggleButton value="rain" sx={{ px: 1.25, py: 0.3, fontSize: '0.75rem', borderRadius: '5px' }}>
+                    {t('focusPage.soundRain')}
+                  </ToggleButton>
+                  <ToggleButton value="brown" sx={{ px: 1.25, py: 0.3, fontSize: '0.75rem', borderRadius: '5px' }}>
+                    {t('focusPage.soundBrown')}
+                  </ToggleButton>
+                </ToggleButtonGroup>
+
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 120, flex: 1, maxWidth: 180 }}>
+                  <VolumeUpRoundedIcon sx={{ fontSize: 18, color: 'text.secondary' }} />
+                  <Slider
+                    size="small"
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    value={soundVolume}
+                    onChange={handleChangeVolume}
+                    aria-label={t('focusPage.soundVolume')}
+                  />
+                </Box>
+              </Box>
+            </Box>
+
             {/* Cấu hình chuỗi lặp (Repeat plan) */}
             <Box sx={{ alignSelf: 'stretch', width: '100%' }}>
               <Typography sx={{ fontWeight: 700, mb: 1.5, display: 'flex', alignItems: 'center', gap: 1 }}>
@@ -1886,11 +1998,6 @@ export default function Focus() {
                 onRemoveCard={(cId) => dispatch(removeCardFromQueue(cId))}
                 onClearQueue={() => dispatch(clearTaskQueue())}
                 onAddCard={(cardInfo) => {
-                  const maxFreeCards = planLimits?.focusQueueMaxCards || 3
-                  if (!isPro && taskQueue.length >= maxFreeCards) {
-                    dispatch(openUpgradeModal('UNLIMITED_FOCUS_QUEUE'))
-                    return
-                  }
                   dispatch(addCardToQueue(cardInfo))
                 }}
               />
