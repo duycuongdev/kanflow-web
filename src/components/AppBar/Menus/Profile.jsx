@@ -17,12 +17,8 @@ import SettingsBrightnessIcon from '@mui/icons-material/SettingsBrightness'
 import TranslateIcon from '@mui/icons-material/Translate'
 import CheckIcon from '@mui/icons-material/Check'
 import ChevronRightIcon from '@mui/icons-material/ChevronRight'
-import WorkspacePremiumRoundedIcon from '@mui/icons-material/WorkspacePremiumRounded'
-import LocalOfferRoundedIcon from '@mui/icons-material/LocalOfferRounded'
 import { useSelector, useDispatch } from 'react-redux'
 import { selectCurrentUser, logoutUserAPI } from '~/redux/user/userSlice'
-import { selectIsPro, selectIsAdmin } from '~/redux/billing/billingSlice'
-import { BILLING_ENABLED } from '~/utils/constants'
 import { useConfirm } from 'material-ui-confirm'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -56,8 +52,6 @@ function Profile({ onOpenTour, onOpenShortcuts, openUpward = false, showPreferen
   const currentLang = i18n.language?.startsWith('vi') ? 'vi' : 'en'
   const dispatch = useDispatch()
   const currentUser = useSelector(selectCurrentUser)
-  const isPro = useSelector(selectIsPro)
-  const isAdmin = useSelector(selectIsAdmin)
 
   const ModeIcon = mode === 'light'
     ? LightModeIcon
@@ -122,26 +116,6 @@ function Profile({ onOpenTour, onOpenShortcuts, openUpward = false, showPreferen
             /> {t('profileMenu.profile')}
           </MenuItem>
         </Link>
-        {BILLING_ENABLED && (
-          <Link to='/settings/billing' style={{ color: 'inherit', textDecoration: 'none' }}>
-            <MenuItem>
-              <ListItemIcon>
-                <WorkspacePremiumRoundedIcon fontSize="small" sx={{ color: isPro ? '#f59e0b' : '#2563EB' }} />
-              </ListItemIcon>
-              {isPro ? t('profileMenu.managePlanPro') : t('profileMenu.upgradePro')}
-            </MenuItem>
-          </Link>
-        )}
-        {BILLING_ENABLED && isAdmin && (
-          <Link to='/admin/coupons' style={{ color: 'inherit', textDecoration: 'none' }}>
-            <MenuItem>
-              <ListItemIcon>
-                <LocalOfferRoundedIcon fontSize="small" sx={{ color: '#ea580c' }} />
-              </ListItemIcon>
-              {t('profileMenu.adminCoupons')}
-            </MenuItem>
-          </Link>
-        )}
         <Divider />
         <MenuItem onClick={() => {
           handleClose()

@@ -70,7 +70,6 @@ import {
   restoreCardAPI
 } from '~/apis'
 import { selectCurrentUser } from '~/redux/user/userSlice'
-import { selectIsPro, selectPlanLimits, openUpgradeModal } from '~/redux/billing/billingSlice'
 import ChangeBoardBackgroundPopover from '~/pages/Boards/BoardBar/ChangeBoardBackgroundPopover'
 import { CARD_MEMBER_ACTION } from '~/utils/constants'
 import { useTranslation } from 'react-i18next'
@@ -127,8 +126,6 @@ function ActiveCard() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const currentUser = useSelector(selectCurrentUser)
-  const isPro = useSelector(selectIsPro)
-  const planLimits = useSelector(selectPlanLimits)
   const activeCard = useSelector(selectCurrentActiveCard)
   const isShowModalActiveCard = useSelector(selectIsShowModalActiveCard)
   const activeBoard = useSelector(selectCurrentActiveBoard)
@@ -382,15 +379,11 @@ function ActiveCard() {
   }
 
 
-  // Upload tệp đính kèm vào Card (Free <= 5MB, Pro <= 25MB)
+  // Upload tệp đính kèm vào Card (tối đa 10MB)
   const validateAttachmentSize = (file) => {
-    const allowedBytes = planLimits?.maxAttachmentSizeBytes || (isPro ? 25 * 1024 * 1024 : 5 * 1024 * 1024)
+    const allowedBytes = 10 * 1024 * 1024
     if (file.size > allowedBytes) {
-      if (!isPro && file.size <= 25 * 1024 * 1024) {
-        dispatch(openUpgradeModal('LARGE_ATTACHMENTS'))
-      } else {
-        toast.error(t('card.fileTooLarge'))
-      }
+      toast.error(t('card.fileTooLarge'))
       return false
     }
     return true

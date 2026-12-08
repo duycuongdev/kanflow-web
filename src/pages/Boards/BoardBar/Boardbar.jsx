@@ -17,12 +17,10 @@ import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined'
 import FolderOffOutlinedIcon from '@mui/icons-material/FolderOffOutlined'
 import ExitToAppIcon from '@mui/icons-material/ExitToApp'
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz'
-import WorkspacePremiumRoundedIcon from '@mui/icons-material/WorkspacePremiumRounded'
 import Tooltip from '@mui/material/Tooltip'
 import { selectCardFilter, setCardFilter, updateCurrentActiveBoard } from '~/redux/activeBoard/activeBoardSlice'
 import { updateBoardDetailsAPI, closeBoardAPI, removeBoardMemberAPI } from '~/apis'
 import { selectCurrentUser } from '~/redux/user/userSlice'
-import { selectIsPro, openUpgradeModal } from '~/redux/billing/billingSlice'
 import { toast } from 'react-toastify'
 import { useConfirm } from 'material-ui-confirm'
 import { useNavigate } from 'react-router-dom'
@@ -55,7 +53,6 @@ function BoardBar({ board, onlineUsers = [] }) {
   const confirm = useConfirm()
   const navigate = useNavigate()
   const currentUser = useSelector(selectCurrentUser)
-  const isPro = useSelector(selectIsPro)
   const isOwner = (board?.ownerIds || []).some(id => id.toString() === currentUser?._id?.toString())
   const isInvitedMember = Boolean(currentUser?._id) && !isOwner
 
@@ -128,10 +125,6 @@ function BoardBar({ board, onlineUsers = [] }) {
   }
 
   const handleExportBoard = () => {
-    if (!isPro) {
-      dispatch(openUpgradeModal('EXPORT_BOARD'))
-      return
-    }
     try {
       if (!board) return
       const exportData = {
@@ -448,10 +441,10 @@ function BoardBar({ board, onlineUsers = [] }) {
             onClick={() => setIsArchivedOpen(true)}
           />
 
-          {/* Nút Xuất dữ liệu Bảng (Export Board JSON - Pro) */}
+          {/* Nút Xuất dữ liệu Bảng (Export Board JSON) */}
           <Chip
             sx={{ ...MENU_STYLES, display: 'inline-flex' }}
-            icon={!isPro ? <WorkspacePremiumRoundedIcon sx={{ color: '#fbbf24 !important' }} /> : <FileDownloadOutlinedIcon />}
+            icon={<FileDownloadOutlinedIcon />}
             label={t('boardBar.exportBoard')}
             clickable
             onClick={handleExportBoard}
