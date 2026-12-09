@@ -98,6 +98,7 @@ function Home() {
                   variant="contained"
                   endIcon={<ArrowForwardIcon sx={{ fontSize: { xs: '16px', sm: '20px' } }} />}
                   sx={{
+                    display: { xs: 'none', sm: 'inline-flex' },
                     textTransform: 'none',
                     fontWeight: 700,
                     px: { xs: 1.8, sm: 2.5 },
@@ -123,6 +124,7 @@ function Home() {
                   to="/login"
                   variant="text"
                   sx={{
+                    display: { xs: 'none', sm: 'inline-flex' },
                     textTransform: 'none',
                     fontWeight: 600,
                     color: 'white',
@@ -139,6 +141,7 @@ function Home() {
                   to="/register"
                   variant="contained"
                   sx={{
+                    display: { xs: 'none', sm: 'inline-flex' },
                     textTransform: 'none',
                     fontWeight: 700,
                     px: { xs: 1.8, sm: 2.5 },
