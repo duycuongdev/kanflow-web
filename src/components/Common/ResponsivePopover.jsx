@@ -41,7 +41,8 @@ function ResponsivePopover({
             display: 'flex',
             flexDirection: 'column',
             bgcolor: (t) => (t.palette.mode === 'dark' ? '#1e293b' : '#ffffff'),
-            paddingBottom: 'env(safe-area-inset-bottom, 0px)'
+            px: 2,
+            pb: 'calc(16px + env(safe-area-inset-bottom, 0px))'
           }
         }}
       >
