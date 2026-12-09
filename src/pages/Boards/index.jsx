@@ -239,7 +239,7 @@ function Boards() {
 
   return (
     <Box sx={{
-      minHeight: '100vh',
+      minHeight: '100dvh',
       bgcolor: 'background.default',
       color: 'text.primary',
       transition: 'background-color 0.3s ease, color 0.3s ease'
