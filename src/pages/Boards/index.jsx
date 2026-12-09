@@ -245,7 +245,7 @@ function Boards() {
       transition: 'background-color 0.3s ease, color 0.3s ease'
     }}>
       <AppBar />
-      <Container maxWidth="xl" sx={{ py: { xs: 2, sm: 4 }, pb: { xs: 'calc(140px + env(safe-area-inset-bottom, 0px))', sm: 4 }, px: { xs: 1.5, sm: 3, md: 4 } }}>
+      <Container maxWidth="xl" sx={{ py: { xs: 2, sm: 4 }, pb: { xs: 'calc(76px + env(safe-area-inset-bottom, 0px))', sm: 4 }, px: { xs: 1.5, sm: 3, md: 4 } }}>
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 3 }}>
           {/* Sidebar - ẩn trên mobile: bottom nav đã có tab Danh sách bảng,
               "Bảng đã đóng" nằm ở icon trên AppBar (mobile) */}
