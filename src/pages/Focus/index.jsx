@@ -1330,23 +1330,6 @@ function FocusFullscreen({
               </Box>
             </motion.div>
 
-            {/* Nhiệm vụ đang focus kèm thứ tự trong hàng đợi */}
-            <AnimatePresence>
-              {focusTask?.title && (
-                <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-                  <Chip
-                    label={`🎯 ${taskQueue.length > 1 ? `[${(taskQueue.findIndex(t => t.cardId === focusTask.cardId) + 1) || 1}/${taskQueue.length}] ` : ''}${t('focusTimer.focusingOn')}: ${focusTask.title}`}
-                    sx={{
-                      maxWidth: '90vw', color: '#fff',
-                      bgcolor: 'rgba(255,255,255,0.12)',
-                      border: '1px solid rgba(255,255,255,0.2)',
-                      fontWeight: 600
-                    }}
-                  />
-                </motion.div>
-              )}
-            </AnimatePresence>
-
             {/* Danh sách việc cần làm (Checklists) của thẻ ngay trong chế độ toàn màn hình */}
             {hasChecklists && (
               <Box sx={{
