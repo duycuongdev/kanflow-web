@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import AppBar from '~/components/AppBar/AppBar'
 import PageLoadingSpinner from '~/components/Loading/PageLoadingSpinner'
-import AutoCompleteSearchBoard from '~/components/AppBar/SearchBoards/AutoCompleteSearchBoard'
+import TextField from '@mui/material/TextField'
+import InputAdornment from '@mui/material/InputAdornment'
+import SearchIcon from '@mui/icons-material/Search'
 import Container from '@mui/material/Container'
 import Box from '@mui/material/Box'
 import Paper from '@mui/material/Paper'
@@ -156,6 +158,7 @@ function Boards() {
   // Ô "+ Create new board" trong lưới board mở modal tạo board
   const [openCreateBoardModal, setOpenCreateBoardModal] = useState(false)
   const [openImportBoardModal, setOpenImportBoardModal] = useState(false)
+  const [mobileSearch, setMobileSearch] = useState('')
 
   const handleRequestCreateBoard = () => {
     setOpenCreateBoardModal(true)
@@ -419,22 +422,26 @@ function Boards() {
 
             {/* Thanh tìm kiếm bảng trên mobile: đặt ngay dưới tiêu đề "Bảng của bạn" */}
             {!isClosedView && (
-              <Box sx={{
-                display: { xs: 'block', md: 'none' },
-                mb: 2.5,
-                '& .MuiAutocomplete-root': { width: '100% !important' },
-                '& .MuiOutlinedInput-root': {
-                  bgcolor: 'background.paper',
-                  color: 'text.primary',
-                  borderRadius: '5px',
-                  '& fieldset': { borderColor: 'divider' },
-                  '&:hover fieldset': { borderColor: 'primary.main' },
-                  '&.Mui-focused fieldset': { borderColor: 'primary.main' }
-                },
-                '& input': { color: 'text.primary' },
-                '& .MuiSvgIcon-root': { color: 'text.secondary' }
-              }}>
-                <AutoCompleteSearchBoard />
+              <Box sx={{ display: { xs: 'block', md: 'none' }, mb: 2.5 }}>
+                <TextField
+                  fullWidth
+                  size="small"
+                  value={mobileSearch}
+                  onChange={(e) => setMobileSearch(e.target.value)}
+                  placeholder={t('appBar.searchBoards', 'Tìm kiếm bảng...')}
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <SearchIcon fontSize="small" color="action" />
+                      </InputAdornment>
+                    )
+                  }}
+                  sx={{
+                    bgcolor: 'background.paper',
+                    borderRadius: '5px',
+                    '& .MuiOutlinedInput-root': { borderRadius: '5px' }
+                  }}
+                />
               </Box>
             )}
 
@@ -465,7 +472,7 @@ function Boards() {
                 },
                 gap: { xs: 1.5, sm: 2.5 }
               }}>
-                {boards.map((b, index) => (
+                {boards.filter((b) => !mobileSearch.trim() || b.title?.toLowerCase().includes(mobileSearch.trim().toLowerCase())).map((b, index) => (
                   <motion.div
                     key={b._id}
                     initial={{ opacity: 0, y: 16 }}

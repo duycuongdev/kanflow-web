@@ -201,8 +201,8 @@ function Column({ column }) {
         data-tour="board-column"
         {...listeners}
         sx={{
-          minWidth: { xs: '84vw', sm: '300px' },
-          maxWidth: { xs: '84vw', sm: '300px' },
+          minWidth: { xs: '268px', sm: '300px' },
+          maxWidth: { xs: '268px', sm: '300px' },
           bgcolor: (theme) => (theme.palette.mode === 'dark' ? '#1E293B' : '#ebecf0'),
           ml: { xs: 0, sm: 2 },
           mr: { xs: 1.5, sm: 0 },
