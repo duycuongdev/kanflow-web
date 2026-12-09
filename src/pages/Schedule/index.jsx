@@ -259,7 +259,7 @@ export default function Schedule() {
 
   return (
     <Box sx={{
-      minHeight: '100vh',
+      minHeight: '100dvh',
       bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#0f172a' : '#f4f5f7',
       pb: { xs: 'calc(76px + env(safe-area-inset-bottom, 0px))', sm: 0 }
     }}>

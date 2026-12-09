@@ -58,7 +58,7 @@ function MobileProfilePage() {
   }
 
   return (
-    <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', pb: 10 }}>
+    <Box sx={{ minHeight: '100dvh', bgcolor: 'background.default', pb: 10 }}>
       <AppBar />
 
       <Box sx={{ maxWidth: 600, mx: 'auto', px: 2, pt: 2 }}>

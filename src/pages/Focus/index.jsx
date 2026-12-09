@@ -1740,7 +1740,7 @@ export default function Focus() {
 
   return (
     <Box sx={{
-      minHeight: '100vh',
+      minHeight: '100dvh',
       background: (themeBg) => themeBg.palette.mode === 'dark'
         ? 'linear-gradient(180deg, #0f172a 0%, #101828 100%)'
         : 'linear-gradient(180deg, #f4f5f7 0%, #eaf1fb 100%)',
