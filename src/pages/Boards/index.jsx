@@ -1,14 +1,13 @@
 import { useState, useEffect } from 'react'
 import AppBar from '~/components/AppBar/AppBar'
 import PageLoadingSpinner from '~/components/Loading/PageLoadingSpinner'
+import AutoCompleteSearchBoard from '~/components/AppBar/SearchBoards/AutoCompleteSearchBoard'
 import Container from '@mui/material/Container'
 import Box from '@mui/material/Box'
 import Paper from '@mui/material/Paper'
 import Divider from '@mui/material/Divider'
 import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
-import IconButton from '@mui/material/IconButton'
-import Tooltip from '@mui/material/Tooltip'
 import Stack from '@mui/material/Stack'
 import SpaceDashboardIcon from '@mui/icons-material/SpaceDashboard'
 import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded'
@@ -391,68 +390,53 @@ function Boards() {
 
           {/* Main Content */}
           <Box sx={{ flex: 1, minWidth: 0 }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, mb: 2.5 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, mb: { xs: 1.5, md: 2.5 } }}>
               <Typography variant="h5" sx={{ fontWeight: 700, fontSize: { xs: '1.2rem', sm: '1.5rem' } }}>
                 {isClosedView ? t('boards.closedBoards') : t('boards.yourBoards')}
               </Typography>
 
               {!isClosedView && (
-                <Stack direction="row" spacing={0.75} alignItems="center" sx={{ display: { xs: 'flex', md: 'none' } }}>
-                  <Tooltip title={t('boards.sidebarClosedBoards')}>
-                    <IconButton
-                      component={Link}
-                      to="/boards?closed=true"
-                      size="small"
-                      aria-label={t('boards.sidebarClosedBoards')}
-                      sx={{
-                        width: 34,
-                        height: 34,
-                        border: '1px solid',
-                        borderColor: 'divider',
-                        borderRadius: '5px',
-                        color: 'text.secondary'
-                      }}
-                    >
-                      <FolderOffOutlinedIcon fontSize="small" />
-                    </IconButton>
-                  </Tooltip>
-                  <Tooltip title={t('boards.importBoardBtn')}>
-                    <IconButton
-                      size="small"
-                      aria-label={t('boards.importBoardBtn')}
-                      onClick={() => setOpenImportBoardModal(true)}
-                      sx={{
-                        width: 34,
-                        height: 34,
-                        border: '1px solid',
-                        borderColor: 'divider',
-                        borderRadius: '5px',
-                        color: 'text.secondary'
-                      }}
-                    >
-                      <FileUploadOutlinedIcon fontSize="small" />
-                    </IconButton>
-                  </Tooltip>
-                  <Button
-                    startIcon={<AddIcon />}
-                    size="small"
-                    variant="contained"
-                    onClick={() => setOpenCreateBoardModal(true)}
-                    sx={{
-                      height: 34,
-                      px: 1.25,
-                      textTransform: 'none',
-                      fontWeight: 600,
-                      borderRadius: '5px',
-                      boxShadow: 'none',
-                      whiteSpace: 'nowrap'
-                    }}
-                  >
-                    {t('boards.createBoard')}
-                  </Button>
-                </Stack>
+                <Button
+                  startIcon={<AddIcon />}
+                  size="small"
+                  variant="contained"
+                  onClick={() => setOpenCreateBoardModal(true)}
+                  sx={{
+                    display: { xs: 'inline-flex', md: 'none' },
+                    height: 34,
+                    px: 1.5,
+                    textTransform: 'none',
+                    fontWeight: 600,
+                    borderRadius: '5px',
+                    boxShadow: 'none',
+                    whiteSpace: 'nowrap'
+                  }}
+                >
+                  {t('boards.createBoard')}
+                </Button>
               )}
             </Box>
+
+            {/* Thanh tìm kiếm bảng trên mobile: đặt ngay dưới tiêu đề "Bảng của bạn" */}
+            {!isClosedView && (
+              <Box sx={{
+                display: { xs: 'block', md: 'none' },
+                mb: 2.5,
+                '& .MuiAutocomplete-root': { width: '100% !important' },
+                '& .MuiOutlinedInput-root': {
+                  bgcolor: 'background.paper',
+                  color: 'text.primary',
+                  borderRadius: '5px',
+                  '& fieldset': { borderColor: 'divider' },
+                  '&:hover fieldset': { borderColor: 'primary.main' },
+                  '&.Mui-focused fieldset': { borderColor: 'primary.main' }
+                },
+                '& input': { color: 'text.primary' },
+                '& .MuiSvgIcon-root': { color: 'text.secondary' }
+              }}>
+                <AutoCompleteSearchBoard />
+              </Box>
+            )}
 
             {/* Trường hợp gọi API nhưng không tồn tại cái board nào trong Database trả về */}
             {boards?.length === 0 && (

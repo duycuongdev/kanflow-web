@@ -137,8 +137,8 @@ function AppBar() {
         </Box>
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 2 } }}>
-          {/* search board */}
-          <Box data-tour="appbar-search">
+          {/* search board: chỉ hiện trên desktop/tablet, trên mobile đặt trong trang Danh sách bảng */}
+          <Box data-tour="appbar-search" sx={{ display: { xs: 'none', sm: 'block' } }}>
             <AutoCompleteSearchBoard />
           </Box>
 

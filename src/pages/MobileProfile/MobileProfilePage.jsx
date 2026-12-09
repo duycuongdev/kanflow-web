@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
@@ -22,8 +23,11 @@ import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined'
 import TranslateRoundedIcon from '@mui/icons-material/TranslateRounded'
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded'
 import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded'
+import FolderOffOutlinedIcon from '@mui/icons-material/FolderOffOutlined'
+import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined'
 import { selectCurrentUser, logoutUserAPI } from '~/redux/user/userSlice'
 import AppBar from '~/components/AppBar/AppBar'
+import ImportBoardModal from '~/pages/Boards/ImportBoardModal'
 
 function MobileProfilePage() {
   const { t, i18n } = useTranslation()
@@ -32,6 +36,7 @@ function MobileProfilePage() {
   const confirmLogout = useConfirm()
   const currentUser = useSelector(selectCurrentUser)
   const { mode, setMode } = useColorScheme()
+  const [openImportBoardModal, setOpenImportBoardModal] = useState(false)
 
   const isDark = mode === 'dark'
   const currentLang = i18n.language?.startsWith('vi') ? 'vi' : 'en'
@@ -67,6 +72,11 @@ function MobileProfilePage() {
           <Typography variant='h6' sx={{ fontWeight: 700 }}>
             {t('profileMenu.profile')}
           </Typography>
+          <ImportBoardModal
+            open={openImportBoardModal}
+            onClose={() => setOpenImportBoardModal(false)}
+            onImportSuccess={() => navigate('/boards')}
+          />
         </Box>
 
         {/* Thẻ thông tin người dùng */}
@@ -97,6 +107,11 @@ function MobileProfilePage() {
             <Typography variant='body2' color='text.secondary' noWrap>
               {currentUser?.email}
             </Typography>
+            <ImportBoardModal
+              open={openImportBoardModal}
+              onClose={() => setOpenImportBoardModal(false)}
+              onImportSuccess={() => navigate('/boards')}
+            />
           </Box>
         </Paper>
 
@@ -178,6 +193,44 @@ function MobileProfilePage() {
           </List>
         </Paper>
 
+        {/* Nhóm Quản lý bảng */}
+        <Paper
+          elevation={0}
+          sx={{
+            mb: 2,
+            borderRadius: '5px',
+            border: '1px solid',
+            borderColor: 'divider',
+            overflow: 'hidden'
+          }}
+        >
+          <List disablePadding>
+            <ListItemButton component={Link} to='/boards?closed=true' sx={{ py: 1.5 }}>
+              <ListItemIcon sx={{ minWidth: 40, color: 'text.secondary' }}>
+                <FolderOffOutlinedIcon />
+              </ListItemIcon>
+              <ListItemText
+                primary={t('boards.sidebarClosedBoards')}
+                primaryTypographyProps={{ fontWeight: 500, fontSize: '0.95rem' }}
+              />
+              <ChevronRightRoundedIcon color='action' />
+            </ListItemButton>
+
+            <Divider />
+
+            <ListItemButton onClick={() => setOpenImportBoardModal(true)} sx={{ py: 1.5 }}>
+              <ListItemIcon sx={{ minWidth: 40, color: 'text.secondary' }}>
+                <FileUploadOutlinedIcon />
+              </ListItemIcon>
+              <ListItemText
+                primary={t('boards.importBoardBtn')}
+                primaryTypographyProps={{ fontWeight: 500, fontSize: '0.95rem' }}
+              />
+              <ChevronRightRoundedIcon color='action' />
+            </ListItemButton>
+          </List>
+        </Paper>
+
         {/* Nút Đăng xuất */}
         <Button
           fullWidth
@@ -194,7 +247,17 @@ function MobileProfilePage() {
         >
           {t('profileMenu.logout')}
         </Button>
+        <ImportBoardModal
+          open={openImportBoardModal}
+          onClose={() => setOpenImportBoardModal(false)}
+          onImportSuccess={() => navigate('/boards')}
+        />
       </Box>
+      <ImportBoardModal
+        open={openImportBoardModal}
+        onClose={() => setOpenImportBoardModal(false)}
+        onImportSuccess={() => navigate('/boards')}
+      />
     </Box>
   )
 }
