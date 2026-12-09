@@ -17,9 +17,20 @@ function getAudioContext() {
   return audioCtx
 }
 
-export function playFocusBell() {
+export function unlockFocusAudio() {
+  getAudioContext()
+}
+
+export async function playFocusBell() {
   const ctx = getAudioContext()
   if (!ctx) return
+  if (ctx.state === 'suspended') {
+    try {
+      await ctx.resume()
+    } catch {
+      return
+    }
+  }
 
   const now = ctx.currentTime
   const notes = [523.25, 659.25, 783.99]

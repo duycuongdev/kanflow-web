@@ -54,6 +54,7 @@ const FOCUS_TRACKS = [
 ]
 
 import AppBar from '~/components/AppBar/AppBar'
+import { unlockFocusAudio } from '~/utils/focusAudio'
 import { selectCurrentUser } from '~/redux/user/userSlice'
 import { updateCardInBoard } from '~/redux/activeBoard/activeBoardSlice'
 import { updateCurrentActiveCard } from '~/redux/activeCard/activeCardSlice'
@@ -1713,6 +1714,7 @@ export default function Focus() {
   }, [focusMinutes, repeats, breakMode])
 
   const handleStartPlan = () => {
+    unlockFocusAudio()
     dispatch(startFocusPlan({ focusMinutes: Math.max(1, Number(focusMinutes) || 1), repeats: Math.max(1, Number(repeats) || 1), breakMode }))
   }
   const handleStartWithPlan = handleStartPlan
