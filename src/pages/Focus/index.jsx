@@ -1438,6 +1438,13 @@ export default function Focus() {
     }
   }, [audioVolume])
 
+  useEffect(() => {
+    if (!plan.active && audioRef.current) {
+      audioRef.current.pause()
+      setSoundPlaying(false)
+    }
+  }, [plan.active])
+
   const playTrackAt = (nextIndex) => {
     setTrackIndex(nextIndex)
     setSoundPlaying(true)
