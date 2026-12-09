@@ -391,13 +391,14 @@ export default function AiCopilotWidget() {
                 aria-label={t('copilot.title')}
                 onClick={() => setIsOpen(true)}
                 sx={{
-                  background: 'linear-gradient(135deg, #0284c7 0%, #4f46e5 50%, #7c3aed 100%)',
+                  bgcolor: '#0052cc',
                   color: 'white',
-                  boxShadow: '0 8px 24px rgba(79, 70, 229, 0.45)',
+                  boxShadow: '0 8px 24px rgba(0, 82, 204, 0.35)',
                   transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
                   '&:hover': {
+                    bgcolor: '#0747a6',
                     transform: 'scale(1.08)',
-                    boxShadow: '0 12px 32px rgba(79, 70, 229, 0.65)'
+                    boxShadow: '0 12px 32px rgba(0, 82, 204, 0.45)'
                   }
                 }}
               >

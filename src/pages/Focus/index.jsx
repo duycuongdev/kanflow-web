@@ -528,8 +528,8 @@ function TaskCascade({ onChainChange, initialTask, onClearTask, onActiveCardChan
           displayEmpty
           value={boardId}
           onChange={(e) => setBoardId(e.target.value)}
-          sx={{ mb: 1 }}
-          MenuProps={{ PaperProps: { sx: { maxHeight: 260 } } }}
+          sx={{ mb: 1, borderRadius: '5px' }}
+          MenuProps={{ PaperProps: { sx: { maxHeight: 260, mt: 0.5, borderRadius: '5px', boxShadow: '0 4px 16px rgba(15, 23, 42, 0.1)' } } }}
           renderValue={(value) => {
             if (!value) return <Typography sx={{ color: 'text.secondary', fontSize: '0.9rem' }}>{t('schedule.selectBoard')}</Typography>
             const board = boards.find((b) => b._id === value)
@@ -554,8 +554,8 @@ function TaskCascade({ onChainChange, initialTask, onClearTask, onActiveCardChan
           displayEmpty
           value={cardId}
           onChange={(e) => handleCard(e.target.value)}
-          sx={{ mb: 1 }}
-          MenuProps={{ PaperProps: { sx: { maxHeight: 260 } } }}
+          sx={{ mb: 1, borderRadius: '5px' }}
+          MenuProps={{ PaperProps: { sx: { maxHeight: 260, mt: 0.5, borderRadius: '5px', boxShadow: '0 4px 16px rgba(15, 23, 42, 0.1)' } } }}
           renderValue={(value) => {
             if (!value) return <Typography sx={{ color: 'text.secondary', fontSize: '0.9rem' }}>{t('schedule.selectCard')}</Typography>
             const card = cardOptions.find((c) => c._id === value)
@@ -596,8 +596,8 @@ function TaskCascade({ onChainChange, initialTask, onClearTask, onActiveCardChan
           displayEmpty
           value={checklistId}
           onChange={(e) => handleChecklist(e.target.value)}
-          sx={{ mb: 1 }}
-          MenuProps={{ PaperProps: { sx: { maxHeight: 260 } } }}
+          sx={{ mb: 1, borderRadius: '5px' }}
+          MenuProps={{ PaperProps: { sx: { maxHeight: 260, mt: 0.5, borderRadius: '5px', boxShadow: '0 4px 16px rgba(15, 23, 42, 0.1)' } } }}
           renderValue={(value) => {
             if (!value) return <Typography sx={{ color: 'text.secondary', fontSize: '0.9rem' }}>{t('schedule.selectChecklist')}</Typography>
             const checklist = selectedCard.checklists.find((cl) => (cl._id || cl.title) === value)
@@ -1936,18 +1936,19 @@ export default function Focus() {
                   InputProps={{ inputProps: { min: 1, max: 12 } }}
                   sx={{ width: 120, '& input': { textAlign: 'center' } }}
                 />
-                <Box>
+                <Box sx={{ width: '100%' }}>
                   <Typography variant='caption' sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
                     {t('focusPage.breakMode')}
                   </Typography>
                   <ToggleButtonGroup
+                    fullWidth
                     value={breakMode}
                     exclusive
                     onChange={(e, v) => v && setBreakMode(v)}
                     size='small'
                     disabled={plan.active}
                     sx={{
-                      gap: 0.75,
+                      gap: 1.5,
                       '& .MuiToggleButtonGroup-grouped': {
                         borderRadius: '5px !important',
                         border: '1px solid',
