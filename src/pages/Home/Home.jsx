@@ -68,8 +68,7 @@ function Home() {
           {/* Logo */}
           <Link to="/" aria-label="Kanflow" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
             <KanflowIcon sx={{ fontSize: 26, color: 'white' }} />
-            {/* Mobile hẹp: ẩn chữ để đủ chỗ cho Mode + Language + Log in + Sign up, chỉ giữ icon */}
-            <Typography component="span" variant="h5" sx={{ display: { xs: 'none', sm: 'inline' }, fontWeight: 800, color: 'white', letterSpacing: '-0.5px' }}>
+            <Typography component="span" variant="h5" sx={{ fontSize: { xs: '1.1rem', sm: '1.5rem' }, fontWeight: 800, color: 'white', letterSpacing: '-0.5px' }}>
               Kanflow
             </Typography>
           </Link>
