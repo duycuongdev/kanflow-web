@@ -1,14 +1,11 @@
 import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import Box from '@mui/material/Box'
 import Paper from '@mui/material/Paper'
 import Typography from '@mui/material/Typography'
-import IconButton from '@mui/material/IconButton'
 import Button from '@mui/material/Button'
 import Chip from '@mui/material/Chip'
-import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded'
 import GroupAddIcon from '@mui/icons-material/GroupAdd'
 import DoneIcon from '@mui/icons-material/Done'
 import NotInterestedIcon from '@mui/icons-material/NotInterested'
@@ -28,7 +25,6 @@ const BOARD_INVITATION_STATUS = {
 
 function MobileNotificationsPage() {
   const { t } = useTranslation()
-  const navigate = useNavigate()
   const dispatch = useDispatch()
   const rawNotifications = useSelector(selectCurrentNotifications)
   const notifications = Array.isArray(rawNotifications) ? rawNotifications : []
@@ -47,9 +43,6 @@ function MobileNotificationsPage() {
 
       <Box sx={{ maxWidth: 600, mx: 'auto', px: 2, pt: 2 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
-          <IconButton onClick={() => navigate(-1)} size='small' sx={{ borderRadius: '5px' }}>
-            <ArrowBackRoundedIcon />
-          </IconButton>
           <Typography variant='h6' sx={{ fontWeight: 700 }}>
             {t('appBar.notifications')}
           </Typography>

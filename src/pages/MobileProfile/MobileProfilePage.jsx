@@ -8,7 +8,6 @@ import Box from '@mui/material/Box'
 import Paper from '@mui/material/Paper'
 import Typography from '@mui/material/Typography'
 import Avatar from '@mui/material/Avatar'
-import IconButton from '@mui/material/IconButton'
 import List from '@mui/material/List'
 import ListItemButton from '@mui/material/ListItemButton'
 import ListItemIcon from '@mui/material/ListItemIcon'
@@ -16,7 +15,6 @@ import ListItemText from '@mui/material/ListItemText'
 import Divider from '@mui/material/Divider'
 import Button from '@mui/material/Button'
 import Switch from '@mui/material/Switch'
-import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded'
 import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded'
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined'
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined'
@@ -66,9 +64,6 @@ function MobileProfilePage() {
       <Box sx={{ maxWidth: 600, mx: 'auto', px: 2, pt: 2 }}>
         {/* Header với nút quay lại */}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
-          <IconButton onClick={() => navigate(-1)} size='small' sx={{ borderRadius: '5px' }}>
-            <ArrowBackRoundedIcon />
-          </IconButton>
           <Typography variant='h6' sx={{ fontWeight: 700 }}>
             {t('profileMenu.profile')}
           </Typography>

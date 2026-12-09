@@ -363,7 +363,7 @@ function BoardContent({
       onDragEnd={handleDragEnd}
     >
       <Box sx={{
-        bgcolor: board?.background ? 'transparent' : ((theme) => (theme.palette.mode === 'dark' ? '#0f172a' : '#0747a6')),
+        bgcolor: board?.background ? 'transparent' : ((theme) => (theme.palette.mode === 'dark' ? '#0f172a' : '#0079bf')),
         width: '100%',
         height: (theme) => theme.trello.boardContentHeight,
         p: '10px 0'
