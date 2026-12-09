@@ -226,6 +226,8 @@ function Boards() {
     return (
       <Box sx={{
         minHeight: '100%',
+        height: { xs: boards?.length <= 4 ? '100%' : 'auto', sm: 'auto' },
+        overflow: { xs: boards?.length <= 4 ? 'hidden' : 'visible', sm: 'visible' },
         bgcolor: 'background.default',
         color: 'text.primary'
       }}>
@@ -240,6 +242,8 @@ function Boards() {
   return (
     <Box sx={{
       minHeight: '100%',
+      height: { xs: boards?.length <= 4 ? '100%' : 'auto', sm: 'auto' },
+      overflow: { xs: boards?.length <= 4 ? 'hidden' : 'visible', sm: 'visible' },
       bgcolor: 'background.default',
       color: 'text.primary',
       transition: 'background-color 0.3s ease, color 0.3s ease'
