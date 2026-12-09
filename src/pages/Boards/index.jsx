@@ -24,7 +24,6 @@ import Pagination from '@mui/material/Pagination'
 import PaginationItem from '@mui/material/PaginationItem'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import randomColor from 'randomcolor'
 import { CreateBoardModal } from './create'
 import ImportBoardModal from './ImportBoardModal'
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined'
@@ -509,7 +508,7 @@ function Boards() {
                         // Dùng shorthand `background` để hỗ trợ cả ảnh, gradient và màu đặc
                         background: b.background?.startsWith('http')
                           ? `url("${b.background}") center/cover no-repeat`
-                          : (b.background || randomColor({ seed: b._id })),
+                          : (b.background || '#0079bf'),
                         flexShrink: 0
                       }} />
 
