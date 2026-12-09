@@ -150,8 +150,8 @@ function ListColumns({ columns = [] }) {
         {/* add new column */}
         {!openNewColumnForm
           ? <Box data-tour="add-column-btn" onClick={toggleOpenNewColumnForm} sx={{
-            minWidth: { xs: '84vw', sm: '250px' },
-            maxWidth: { xs: '84vw', sm: '250px' },
+            minWidth: { xs: '268px', sm: '250px' },
+            maxWidth: { xs: '268px', sm: '250px' },
             mx: { xs: 0, sm: 2 },
             mr: { xs: 1.5, sm: 2 },
             scrollSnapAlign: { xs: 'center', sm: 'none' },
@@ -176,8 +176,8 @@ function ListColumns({ columns = [] }) {
             </Button>
           </Box>
           : <Box sx={{
-            minWidth: { xs: '84vw', sm: '250px' },
-            maxWidth: { xs: '84vw', sm: '250px' },
+            minWidth: { xs: '268px', sm: '250px' },
+            maxWidth: { xs: '268px', sm: '250px' },
             mx: { xs: 0, sm: 2 },
             mr: { xs: 1.5, sm: 2 },
             scrollSnapAlign: { xs: 'center', sm: 'none' },

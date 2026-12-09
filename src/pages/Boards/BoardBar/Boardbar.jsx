@@ -3,7 +3,6 @@ import dayjs from 'dayjs'
 import { useSelector, useDispatch } from 'react-redux'
 import Box from '@mui/material/Box'
 import Chip from '@mui/material/Chip'
-import Badge from '@mui/material/Badge'
 import IconButton from '@mui/material/IconButton'
 import Dialog from '@mui/material/Dialog'
 import Paper from '@mui/material/Paper'
@@ -514,6 +513,13 @@ function BoardBar({ board, onlineUsers = [] }) {
 
             <Paper elevation={0} sx={{ borderRadius: '5px', border: '1px solid', borderColor: 'divider', overflow: 'hidden' }}>
               <List disablePadding>
+                <ListItemButton onClick={(e) => { setMoreAnchorEl(null); handleOpenFilter(e) }} sx={{ py: 1.5, borderBottom: '1px solid', borderColor: 'divider' }}>
+                  <ListItemIcon sx={{ color: '#0052cc', minWidth: 40 }}>
+                    <FilterIcon fontSize="small" />
+                  </ListItemIcon>
+                  <ListItemText primary={t('boardBar.filters')} primaryTypographyProps={{ fontWeight: 500 }} />
+                  <ChevronRightRoundedIcon color="action" />
+                </ListItemButton>
                 <ListItemButton onClick={handleOpenBgFromMore} sx={{ py: 1.5 }}>
                   <ListItemIcon sx={{ color: '#8b5cf6', minWidth: 40 }}>
                     <WallpaperOutlinedIcon fontSize="small" />
@@ -588,21 +594,7 @@ function BoardBar({ board, onlineUsers = [] }) {
           </Tooltip>
         )}
 
-        {/* Mobile (xs): cụm icon Lọc → Mời → ⋯ ở CỘT PHẢI của thanh board (trước avatar) */}
-        <Badge
-          color="warning"
-          variant="dot"
-          invisible={!hasActiveFilter}
-          sx={{ display: { xs: 'inline-flex', sm: 'none' } }}
-        >
-          <IconButton
-            onClick={handleOpenFilter}
-            aria-label={t('boardBar.filters')}
-            sx={{ color: 'white', bgcolor: 'rgba(255, 255, 255, 0.15)', '&:hover': { bgcolor: 'rgba(255, 255, 255, 0.3)' } }}
-          >
-            <FilterIcon />
-          </IconButton>
-        </Badge>
+        {/* Mobile (xs): chỉ giữ Mời + ⋯ (Lọc thẻ đã chuyển vào menu ⋯) */}
 
         <Box sx={{ display: { xs: 'inline-flex', sm: 'none' } }}>
           <InviteBoardUser boardId={board?._id} board={board} iconOnly />
