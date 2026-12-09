@@ -1774,7 +1774,7 @@ export default function Focus() {
             }}
           >
             <ToggleButton value='focus'>{t('focusPage.titleMobile', 'Tập trung')}</ToggleButton>
-            <ToggleButton value='stats'>{t('focusTimer.myStats', 'Thống kê')} & {t('focusTimer.leaderboard', 'Xếp hạng')}</ToggleButton>
+            <ToggleButton value='stats'>{t('focusPage.statsTab', 'Thống kê & Xếp hạng')}</ToggleButton>
           </ToggleButtonGroup>
         </Box>
 
