@@ -92,6 +92,9 @@ function AppBar() {
     <>
       <Box sx={{
         width: '100%',
+        position: 'sticky',
+        top: 0,
+        zIndex: 1100,
         // PWA standalone (iPhone): chừa chỗ cho thanh trạng thái/notch
         height: (theme) => `calc(${theme.trello.appBarHeight} + env(safe-area-inset-top, 0px))`,
         paddingTop: 'env(safe-area-inset-top, 0px)',
