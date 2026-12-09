@@ -58,7 +58,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
               buttonOrder: ['confirm', 'cancel']
             }}>
               <GlobalStyles styles={{
-                'html, body': { overscrollBehaviorY: 'none' },
+                html: { backgroundColor: '#0052cc', overscrollBehaviorY: 'none' },
+                body: { overscrollBehaviorY: 'none' },
                 a: { textDecoration: 'none' },
                 // iOS Safari/PWA tự zoom cả trang khi focus vào input có font-size < 16px
                 // và trong PWA standalone nó không tự reset -> ép 16px trên mobile
