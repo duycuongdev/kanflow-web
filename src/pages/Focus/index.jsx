@@ -1275,9 +1275,9 @@ function FocusFullscreen({
           flexDirection: { xs: 'column', md: 'row' },
           alignItems: 'center',
           justifyContent: 'center',
-          gap: { xs: 2.5, md: 4 },
+          gap: { xs: 2.5, md: 8, lg: 10 },
           width: '100%',
-          maxWidth: 1280,
+          maxWidth: 1360,
           zIndex: 2
         }}>
           {/* Cột trái: Nhạc Lofi */}
