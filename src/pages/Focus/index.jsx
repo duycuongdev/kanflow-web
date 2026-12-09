@@ -856,7 +856,7 @@ function FocusQueueSection({
               value={selectedBoardId}
               onChange={(e) => setSelectedBoardId(e.target.value)}
               MenuProps={{ PaperProps: { sx: { maxHeight: 260 } } }}
-              sx={{ minWidth: { xs: '100%', sm: 220 } }}
+              sx={{ flex: 1, minWidth: { xs: '100%', sm: 0 } }}
               renderValue={(value) => {
                 if (!value) return <Typography sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>{t('schedule.selectBoard')}</Typography>
                 const b = boards.find((item) => item._id === value)
@@ -880,7 +880,7 @@ function FocusQueueSection({
                 value={selectedCardId}
                 onChange={(e) => setSelectedCardId(e.target.value)}
                 MenuProps={{ PaperProps: { sx: { maxHeight: 260 } } }}
-                sx={{ flex: 1, minWidth: { xs: '100%', sm: 220 } }}
+                sx={{ flex: 1, minWidth: { xs: '100%', sm: 0 } }}
                 renderValue={(value) => {
                   if (!value) return <Typography sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>{t('schedule.selectCard')}</Typography>
                   const c = cardOptions.find((item) => item._id === value)
