@@ -1236,155 +1236,172 @@ function FocusFullscreen({
           </Box>
         )}
 
-        {/* Nhịp thở + vòng đếm khổng lồ */}
-        <motion.div
-          animate={{ scale: [1, 1.025, 1] }}
-          transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <Box sx={{
-            position: 'relative',
-            width: hasChecklists ? 'min(36vmin, 220px)' : 'min(72vmin, 440px)',
-            aspectRatio: '1/1'
-          }}>
-            <svg viewBox='0 0 200 200' style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)' }}>
-              <circle
-                cx='100' cy='100' r={ringRadius}
-                fill='none' stroke='rgba(255,255,255,0.10)' strokeWidth={ringStroke}
-              />
-              <circle
-                cx='100' cy='100' r={ringRadius}
-                fill='none' stroke={modeConfig.color}
-                strokeWidth={ringStroke}
-                strokeLinecap='round'
-                strokeDasharray={ringCircumference}
-                strokeDashoffset={ringCircumference * (1 - progress)}
-                style={{ transition: 'stroke-dashoffset 0.5s linear', filter: 'drop-shadow(0 0 14px rgba(0,82,204,0.55))' }}
-              />
-            </svg>
-            <Box sx={{
-              position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column',
-              alignItems: 'center', justifyContent: 'center', gap: 0.5
-            }}>
-              <Typography sx={{
-                fontSize: hasChecklists ? 'clamp(36px, 7.5vmin, 62px)' : 'clamp(56px, 11vmin, 120px)',
-                fontWeight: 800, letterSpacing: 2,
-                color: '#fff', textShadow: '0 4px 30px rgba(0,0,0,0.35)', lineHeight: 1
+        {/* Bố cục 3 cột cân đối trên desktop (đồng hồ ở giữa, 2 bên cân nhau), xếp dọc trên mobile */}
+        <Box sx={{
+          display: 'flex',
+          flexDirection: { xs: 'column', md: 'row' },
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: { xs: 2, md: 4 },
+          width: '100%',
+          maxWidth: 1200
+        }}>
+          <Box sx={{ flex: 1, display: { xs: 'none', md: 'block' } }} />
+
+          <Box sx={{ flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            {/* Nhịp thở + vòng đếm khổng lồ */}
+            <motion.div
+              animate={{ scale: [1, 1.025, 1] }}
+              transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <Box sx={{
+                position: 'relative',
+                width: hasChecklists ? 'min(36vmin, 220px)' : 'min(72vmin, 440px)',
+                aspectRatio: '1/1'
               }}>
-                {formatCountdown(remainingMs)}
-              </Typography>
-              <Typography sx={{ color: 'rgba(255,255,255,0.85)', fontWeight: 700, fontSize: { xs: '0.95rem', sm: '1.1rem' } }}>
-                {phaseLabel}
-              </Typography>
-            </Box>
-          </Box>
-        </motion.div>
-
-        {/* Nhiệm vụ đang focus kèm thứ tự trong hàng đợi */}
-        <AnimatePresence>
-          {focusTask?.title && (
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <Chip
-                label={`🎯 ${taskQueue.length > 1 ? `[${(taskQueue.findIndex(t => t.cardId === focusTask.cardId) + 1) || 1}/${taskQueue.length}] ` : ''}${t('focusTimer.focusingOn')}: ${focusTask.title}`}
-                sx={{
-                  maxWidth: '90vw', color: '#fff',
-                  bgcolor: 'rgba(255,255,255,0.12)',
-                  border: '1px solid rgba(255,255,255,0.2)',
-                  fontWeight: 600
-                }}
-              />
+                <svg viewBox='0 0 200 200' style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)' }}>
+                  <circle
+                    cx='100' cy='100' r={ringRadius}
+                    fill='none' stroke='rgba(255,255,255,0.10)' strokeWidth={ringStroke}
+                  />
+                  <circle
+                    cx='100' cy='100' r={ringRadius}
+                    fill='none' stroke={modeConfig.color}
+                    strokeWidth={ringStroke}
+                    strokeLinecap='round'
+                    strokeDasharray={ringCircumference}
+                    strokeDashoffset={ringCircumference * (1 - progress)}
+                    style={{ transition: 'stroke-dashoffset 0.5s linear', filter: 'drop-shadow(0 0 14px rgba(0,82,204,0.55))' }}
+                  />
+                </svg>
+                <Box sx={{
+                  position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column',
+                  alignItems: 'center', justifyContent: 'center', gap: 0.5
+                }}>
+                  <Typography sx={{
+                    fontSize: hasChecklists ? 'clamp(36px, 7.5vmin, 62px)' : 'clamp(56px, 11vmin, 120px)',
+                    fontWeight: 800, letterSpacing: 2,
+                    color: '#fff', textShadow: '0 4px 30px rgba(0,0,0,0.35)', lineHeight: 1
+                  }}>
+                    {formatCountdown(remainingMs)}
+                  </Typography>
+                  <Typography sx={{ color: 'rgba(255,255,255,0.85)', fontWeight: 700, fontSize: { xs: '0.95rem', sm: '1.1rem' } }}>
+                    {phaseLabel}
+                  </Typography>
+                </Box>
+              </Box>
             </motion.div>
-          )}
-        </AnimatePresence>
 
-        {/* Danh sách việc cần làm (Checklists) của thẻ ngay trong chế độ toàn màn hình */}
-        {hasChecklists && (
-          <Box sx={{
-            width: 'min(92vw, 440px)',
-            zIndex: 2
-          }}>
-            <CardChecklistPanel
-              checklists={cardChecklists}
-              onToggleItemDone={onToggleChecklistItem}
-              isGlassmorphic
-              collapsible
-              defaultExpanded
-              maxHeight={140}
-              renderFooter={focusTask?.cardId && onCompleteActiveCard ? (
+            {/* Nhiệm vụ đang focus kèm thứ tự trong hàng đợi */}
+            <AnimatePresence>
+              {focusTask?.title && (
+                <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+                  <Chip
+                    label={`🎯 ${taskQueue.length > 1 ? `[${(taskQueue.findIndex(t => t.cardId === focusTask.cardId) + 1) || 1}/${taskQueue.length}] ` : ''}${t('focusTimer.focusingOn')}: ${focusTask.title}`}
+                    sx={{
+                      maxWidth: '90vw', color: '#fff',
+                      bgcolor: 'rgba(255,255,255,0.12)',
+                      border: '1px solid rgba(255,255,255,0.2)',
+                      fontWeight: 600
+                    }}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Danh sách việc cần làm (Checklists) của thẻ ngay trong chế độ toàn màn hình */}
+            {hasChecklists && (
+              <Box sx={{
+                width: 'min(92vw, 440px)',
+                zIndex: 2
+              }}>
+                <CardChecklistPanel
+                  checklists={cardChecklists}
+                  onToggleItemDone={onToggleChecklistItem}
+                  isGlassmorphic
+                  collapsible
+                  defaultExpanded
+                  maxHeight={140}
+                  renderFooter={focusTask?.cardId && onCompleteActiveCard ? (
+                    <Button
+                      variant='contained'
+                      size='small'
+                      startIcon={<CheckCircleRoundedIcon sx={{ fontSize: 18 }} />}
+                      onClick={onCompleteActiveCard}
+                      sx={{
+                        bgcolor: '#00875a',
+                        color: '#fff',
+                        fontWeight: 700,
+                        fontSize: '0.82rem',
+                        textTransform: 'none',
+                        borderRadius: '5px',
+                        px: 2.5,
+                        py: 0.5,
+                        boxShadow: '0 4px 14px rgba(0,135,90,0.4)',
+                        '&:hover': { bgcolor: '#006644' }
+                      }}
+                    >
+                      {taskQueue.length > 1 && taskQueue.filter(t => !t.isCompleted).length > 1
+                        ? t('focusPage.markDoneAndNext')
+                        : t('focusPage.completeCard')}
+                    </Button>
+                  ) : null}
+                />
+              </Box>
+            )}
+
+            {/* Điều khiển: chỉ Pause/Resume + Stop - thoát toàn màn hình bằng Dừng */}
+            <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', mt: 1.5, zIndex: 3 }}>
+              {timerState.isRunning ? (
                 <Button
-                  variant='contained'
-                  size='small'
-                  startIcon={<CheckCircleRoundedIcon sx={{ fontSize: 18 }} />}
-                  onClick={onCompleteActiveCard}
+                  variant='outlined'
+                  size='large'
+                  startIcon={<PauseRoundedIcon />}
+                  onClick={() => dispatch(pauseFocusTimer({ now: Date.now() }))}
                   sx={{
-                    bgcolor: '#00875a',
-                    color: '#fff',
-                    fontWeight: 700,
-                    fontSize: '0.82rem',
-                    textTransform: 'none',
-                    borderRadius: '5px',
-                    px: 2.5,
-                    py: 0.5,
-                    boxShadow: '0 4px 14px rgba(0,135,90,0.4)',
-                    '&:hover': { bgcolor: '#006644' }
+                    textTransform: 'none', fontWeight: 700, px: 4, py: 1.2,
+                    color: '#fff', borderColor: 'rgba(255,255,255,0.4)',
+                    '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.08)' }
                   }}
                 >
-                  {taskQueue.length > 1 && taskQueue.filter(t => !t.isCompleted).length > 1
-                    ? t('focusPage.markDoneAndNext')
-                    : t('focusPage.completeCard')}
+                  {t('focusTimer.pause')}
                 </Button>
-              ) : null}
-            />
+              ) : (
+                <Button
+                  variant='contained'
+                  size='large'
+                  startIcon={<PlayArrowRoundedIcon />}
+                  onClick={() => dispatch(startFocusTimer({ now: Date.now() }))}
+                  sx={{ textTransform: 'none', fontWeight: 700, px: 4, py: 1.2, bgcolor: modeConfig.color }}
+                >
+                  {t('focusTimer.resume')}
+                </Button>
+              )}
+              <Tooltip title={t('focusTimer.stopHint')}>
+                <IconButton
+                  onClick={() => dispatch(stopFocusSession())}
+                  aria-label={t('focusTimer.stopHint')}
+                  size='large'
+                  sx={{
+                    color: '#fff', bgcolor: 'rgba(255,86,48,0.85)',
+                    '&:hover': { bgcolor: '#ff5630' },
+                    width: 52, height: 52
+                  }}
+                >
+                  <StopRoundedIcon />
+                </IconButton>
+              </Tooltip>
+            </Box>
+
+            <Typography variant='caption' sx={{ color: 'rgba(255,255,255,0.45)', mt: 1 }}>
+              {t('focusPage.fullscreenHint')}
+            </Typography>
           </Box>
-        )}
 
-        {/* Điều khiển: chỉ Pause/Resume + Stop - thoát toàn màn hình bằng Dừng */}
-        <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', mt: 1.5, zIndex: 3 }}>
-          {timerState.isRunning ? (
-            <Button
-              variant='outlined'
-              size='large'
-              startIcon={<PauseRoundedIcon />}
-              onClick={() => dispatch(pauseFocusTimer({ now: Date.now() }))}
-              sx={{
-                textTransform: 'none', fontWeight: 700, px: 4, py: 1.2,
-                color: '#fff', borderColor: 'rgba(255,255,255,0.4)',
-                '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.08)' }
-              }}
-            >
-              {t('focusTimer.pause')}
-            </Button>
-          ) : (
-            <Button
-              variant='contained'
-              size='large'
-              startIcon={<PlayArrowRoundedIcon />}
-              onClick={() => dispatch(startFocusTimer({ now: Date.now() }))}
-              sx={{ textTransform: 'none', fontWeight: 700, px: 4, py: 1.2, bgcolor: modeConfig.color }}
-            >
-              {t('focusTimer.resume')}
-            </Button>
-          )}
-          <Tooltip title={t('focusTimer.stopHint')}>
-            <IconButton
-              onClick={() => dispatch(stopFocusSession())}
-              aria-label={t('focusTimer.stopHint')}
-              size='large'
-              sx={{
-                color: '#fff', bgcolor: 'rgba(255,86,48,0.85)',
-                '&:hover': { bgcolor: '#ff5630' },
-                width: 52, height: 52
-              }}
-            >
-              <StopRoundedIcon />
-            </IconButton>
-          </Tooltip>
+          <Box sx={{ flex: 1, width: '100%', display: 'flex', justifyContent: { xs: 'center', md: 'flex-start' } }}>
+            {musicBar}
+          </Box>
         </Box>
-
-        <Typography variant='caption' sx={{ color: 'rgba(255,255,255,0.45)', mt: 1 }}>
-          {t('focusPage.fullscreenHint')}
-        </Typography>
-
-        {musicBar}
       </Box>
     </motion.div>
   )
