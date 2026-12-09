@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -1275,11 +1275,6 @@ function FocusFullscreen({
               <Typography sx={{ color: 'rgba(255,255,255,0.85)', fontWeight: 700, fontSize: { xs: '0.95rem', sm: '1.1rem' } }}>
                 {phaseLabel}
               </Typography>
-              {timerState.mode === 'focus' && timerState.pomodoroCount > 0 && (
-                <Typography sx={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.85rem' }}>
-                  🍅 {timerState.pomodoroCount}
-                </Typography>
-              )}
             </Box>
           </Box>
         </motion.div>
@@ -1705,15 +1700,6 @@ export default function Focus() {
   const ringRadius = (200 - ringStroke) / 2
   const ringCircumference = 2 * Math.PI * ringRadius
 
-  // Tổng thời gian chuỗi: focus × repeats + break × (repeats - 1)
-  const planSummary = useMemo(() => {
-    const focusMs = Math.max(1, Number(focusMinutes) || 1) * 60000
-    const breakMs = (breakMode === 'long' ? 15 : 5) * 60000
-    const reps = Math.max(1, Number(repeats) || 1)
-    const total = focusMs * reps + breakMs * (reps - 1)
-    return { total, reps }
-  }, [focusMinutes, repeats, breakMode])
-
   const handleStartPlan = () => {
     unlockFocusAudio()
     dispatch(startFocusPlan({ focusMinutes: Math.max(1, Number(focusMinutes) || 1), repeats: Math.max(1, Number(repeats) || 1), breakMode }))
@@ -1841,11 +1827,6 @@ export default function Focus() {
                 <Typography sx={{ color: 'text.secondary', fontWeight: 600, fontSize: '0.9rem' }}>
                   {phaseLabel}
                 </Typography>
-                {timerState.mode === 'focus' && timerState.pomodoroCount > 0 && (
-                  <Typography sx={{ color: 'text.secondary', fontSize: '0.8rem' }}>
-                    🍅 {timerState.pomodoroCount}
-                  </Typography>
-                )}
               </Box>
             </Box>
 
@@ -2001,21 +1982,6 @@ export default function Focus() {
                   </ToggleButtonGroup>
                 </Box>
               </Box>
-
-              <Typography variant='body2' sx={{ color: 'text.secondary' }}>
-                {planSummary.reps > 1
-                  ? t('focusPage.summary', {
-                    focus: Math.max(1, Number(focusMinutes) || 1),
-                    repeats: planSummary.reps,
-                    breakMode: breakMode === 'long' ? t('focusPage.breakModeLongText') : t('focusPage.breakModeShortText'),
-                    breakMinutes: breakMode === 'long' ? 15 : 5,
-                    total: formatDurationShort(planSummary.total)
-                  })
-                  : t('focusPage.summarySingle', {
-                    focus: Math.max(1, Number(focusMinutes) || 1),
-                    total: formatDurationShort(planSummary.total)
-                  })}
-              </Typography>
             </Box>
 
             <Divider sx={{ my: 2.5, alignSelf: 'stretch', display: { xs: 'none', md: 'block' } }} />
