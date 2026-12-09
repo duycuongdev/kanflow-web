@@ -1174,7 +1174,8 @@ function FocusFullscreen({
   progress,
   cardChecklists = [],
   onToggleChecklistItem,
-  musicBar
+  musicBar,
+  soundPlaying = false
 }) {
   const { t } = useTranslation()
   const dispatch = useDispatch()
@@ -1211,6 +1212,38 @@ function FocusFullscreen({
         p: 2,
         py: { xs: 2.5, sm: 3.5 }
       }}>
+        {/* Hiệu ứng nốt nhạc rơi nhẹ nhàng khi đang phát nhạc Lofi */}
+        {soundPlaying && (
+          <Box sx={{ position: 'fixed', inset: 0, pointerEvents: 'none', overflow: 'hidden', zIndex: 1 }}>
+            {['♪', '♫', '♬', '♩', '♪', '♫'].map((note, idx) => (
+              <motion.span
+                key={idx}
+                initial={{ y: -40, x: `${10 + idx * 15}vw`, opacity: 0 }}
+                animate={{
+                  y: '105vh',
+                  x: [`${10 + idx * 15}vw`, `${14 + idx * 15}vw`, `${8 + idx * 15}vw`],
+                  opacity: [0, 0.45, 0.35, 0],
+                  rotate: [0, 15, -15, 0]
+                }}
+                transition={{
+                  duration: 7 + (idx % 3) * 2,
+                  repeat: Infinity,
+                  delay: idx * 1.1,
+                  ease: 'linear'
+                }}
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  fontSize: idx % 2 === 0 ? '20px' : '26px',
+                  color: 'rgba(147, 197, 253, 0.55)',
+                  userSelect: 'none'
+                }}
+              >
+                {note}
+              </motion.span>
+            ))}
+          </Box>
+        )}
         {/* Chip vòng lặp */}
         {plan.active && (
           <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', justifyContent: 'center', px: 2 }}>
@@ -1236,19 +1269,24 @@ function FocusFullscreen({
           </Box>
         )}
 
-        {/* Bố cục 3 cột cân đối trên desktop (đồng hồ ở giữa, 2 bên cân nhau), xếp dọc trên mobile */}
+        {/* Bố cục 3 cột cân đối trên desktop (nhạc trái, đồng hồ giữa, task phải), xếp dọc trên mobile */}
         <Box sx={{
           display: 'flex',
           flexDirection: { xs: 'column', md: 'row' },
           alignItems: 'center',
           justifyContent: 'center',
-          gap: { xs: 2, md: 4 },
+          gap: { xs: 2.5, md: 4 },
           width: '100%',
-          maxWidth: 1200
+          maxWidth: 1280,
+          zIndex: 2
         }}>
-          <Box sx={{ flex: 1, display: { xs: 'none', md: 'block' } }} />
+          {/* Cột trái: Nhạc Lofi */}
+          <Box sx={{ flex: 1, width: '100%', display: 'flex', justifyContent: { xs: 'center', md: 'flex-end' }, order: { xs: 3, md: 1 } }}>
+            {musicBar}
+          </Box>
 
-          <Box sx={{ flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          {/* Cột giữa: Đồng hồ + Nút điều khiển */}
+          <Box sx={{ flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', order: { xs: 1, md: 2 } }}>
             {/* Nhịp thở + vòng đếm khổng lồ */}
             <motion.div
               animate={{ scale: [1, 1.025, 1] }}
@@ -1398,8 +1436,19 @@ function FocusFullscreen({
             </Typography>
           </Box>
 
-          <Box sx={{ flex: 1, width: '100%', display: 'flex', justifyContent: { xs: 'center', md: 'flex-start' } }}>
-            {musicBar}
+          {/* Cột phải: Task đang tập trung & Checklist */}
+          <Box sx={{ flex: 1, width: '100%', display: 'flex', flexDirection: 'column', alignItems: { xs: 'center', md: 'flex-start' }, gap: 1.5, order: { xs: 2, md: 3 } }}>
+            {focusTask?.title && (
+              <Chip
+                label={`🎯 ${taskQueue.length > 1 ? `[${(taskQueue.findIndex(t => t.cardId === focusTask.cardId) + 1) || 1}/${taskQueue.length}] ` : ''}${t('focusTimer.focusingOn')}: ${focusTask.title}`}
+                sx={{
+                  maxWidth: '90vw', color: '#fff',
+                  bgcolor: 'rgba(255,255,255,0.12)',
+                  border: '1px solid rgba(255,255,255,0.2)',
+                  fontWeight: 600
+                }}
+              />
+            )}
           </Box>
         </Box>
       </Box>
@@ -2192,6 +2241,7 @@ export default function Focus() {
             cardChecklists={activeCardData?.checklists || []}
             onToggleChecklistItem={handleToggleChecklistItem}
             musicBar={musicBar}
+            soundPlaying={soundPlaying}
           />
         )}
       </AnimatePresence>
