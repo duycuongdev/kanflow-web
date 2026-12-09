@@ -62,7 +62,27 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 // iOS Safari/PWA tự zoom cả trang khi focus vào input có font-size < 16px
                 // và trong PWA standalone nó không tự reset -> ép 16px trên mobile
                 '@media (max-width: 896px)': {
-                  'input, textarea, select': { fontSize: '16px !important' }
+                  'input, textarea, select': { fontSize: '16px !important' },
+                  html: {
+                    height: '100%',
+                    overflow: 'hidden',
+                    overscrollBehavior: 'none'
+                  },
+                  body: {
+                    height: '100%',
+                    width: '100%',
+                    overflow: 'hidden',
+                    position: 'fixed',
+                    overscrollBehavior: 'none'
+                  },
+                  '#root': {
+                    height: '100%',
+                    width: '100%',
+                    overflowY: 'auto',
+                    overflowX: 'hidden',
+                    overscrollBehaviorY: 'none',
+                    WebkitOverflowScrolling: 'touch'
+                  }
                 },
                 // Modern Floating Glass Toast (phong cách iOS / Linear / Sonner):
                 // Nền tối mờ tương phản cao, chỉ tô màu icon, ẩn progress bar, chuẩn safe-area mobile
