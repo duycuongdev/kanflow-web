@@ -138,8 +138,10 @@ function Auth() {
 
       {/* 1. Top Navigation */}
       <Box sx={{
-        position: 'relative',
-        zIndex: 2,
+        position: 'sticky',
+        top: 0,
+        zIndex: 1100,
+        bgcolor: (theme) => theme.palette.mode === 'dark' ? '#030712' : '#0052cc',
         // PWA standalone (iPhone): chừa chỗ cho thanh trạng thái/notch
         pt: 'calc(20px + env(safe-area-inset-top, 0px))',
         pb: 2.5,
@@ -181,8 +183,10 @@ function Auth() {
 
       {/* 3. Footer */}
       <Box sx={{
-        position: 'relative',
-        zIndex: 2,
+        position: 'sticky',
+        top: 0,
+        zIndex: 1100,
+        bgcolor: (theme) => theme.palette.mode === 'dark' ? '#030712' : '#0052cc',
         py: 2.5,
         textAlign: 'center',
         color: 'rgba(255, 255, 255, 0.85)',
