@@ -5,8 +5,13 @@ import Box from '@mui/material/Box'
 import Chip from '@mui/material/Chip'
 import Badge from '@mui/material/Badge'
 import IconButton from '@mui/material/IconButton'
-import Menu from '@mui/material/Menu'
-import MenuItem from '@mui/material/MenuItem'
+import Dialog from '@mui/material/Dialog'
+import Paper from '@mui/material/Paper'
+import List from '@mui/material/List'
+import ListItemButton from '@mui/material/ListItemButton'
+import ListItemText from '@mui/material/ListItemText'
+import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded'
+import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded'
 import ListItemIcon from '@mui/material/ListItemIcon'
 import Typography from '@mui/material/Typography'
 import DashboardIcon from '@mui/icons-material/Dashboard'
@@ -491,49 +496,65 @@ function BoardBar({ board, onlineUsers = [] }) {
           />
         )}
 
-        {/* Menu "⋯" của mobile - anchor trỏ tới nút trong cụm icon ở đầu thanh */}
-        <Menu
-          anchorEl={moreAnchorEl}
+        {/* Trang Tùy chọn bảng toàn màn hình trên mobile (thay cho dropdown "⋯") */}
+        <Dialog
+          fullScreen
           open={isMoreOpen}
           onClose={() => setMoreAnchorEl(null)}
-          anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-          transformOrigin={{ vertical: 'top', horizontal: 'right' }}
         >
-          <MenuItem onClick={handleOpenBgFromMore}>
-            <ListItemIcon sx={{ color: '#8b5cf6' }}>
-              <WallpaperOutlinedIcon fontSize="small" />
-            </ListItemIcon>
-            <Typography variant="inherit">{t('boardBar.background')}</Typography>
-          </MenuItem>
-          <MenuItem onClick={handleOpenArchivedFromMore}>
-            <ListItemIcon sx={{ color: '#f59e0b' }}>
-              <ArchiveOutlinedIcon fontSize="small" />
-            </ListItemIcon>
-            <Typography variant="inherit">{t('boardBar.archived')}</Typography>
-          </MenuItem>
-          <MenuItem onClick={() => { setMoreAnchorEl(null); handleExportBoard() }}>
-            <ListItemIcon sx={{ color: '#0ea5e9' }}>
-              <FileDownloadOutlinedIcon fontSize="small" />
-            </ListItemIcon>
-            <Typography variant="inherit">{t('boardBar.exportBoard')}</Typography>
-          </MenuItem>
-          {isOwner && (
-            <MenuItem onClick={() => { setMoreAnchorEl(null); handleCloseBoard() }}>
-              <ListItemIcon sx={{ color: '#ef4444' }}>
-                <FolderOffOutlinedIcon fontSize="small" />
-              </ListItemIcon>
-              <Typography variant="inherit">{t('boardBar.closeBoard')}</Typography>
-            </MenuItem>
-          )}
-          {isInvitedMember && (
-            <MenuItem onClick={() => { setMoreAnchorEl(null); handleLeaveBoard() }}>
-              <ListItemIcon sx={{ color: '#ef4444' }}>
-                <ExitToAppIcon fontSize="small" />
-              </ListItemIcon>
-              <Typography variant="inherit">{t('boardBar.leaveBoard')}</Typography>
-            </MenuItem>
-          )}
-        </Menu>
+          <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', p: 2 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
+              <IconButton onClick={() => setMoreAnchorEl(null)} size="small" sx={{ borderRadius: '5px' }}>
+                <ArrowBackRoundedIcon />
+              </IconButton>
+              <Typography variant="h6" sx={{ fontWeight: 700 }}>
+                {board?.title || t('boardBar.options', 'Tùy chọn bảng')}
+              </Typography>
+            </Box>
+
+            <Paper elevation={0} sx={{ borderRadius: '5px', border: '1px solid', borderColor: 'divider', overflow: 'hidden' }}>
+              <List disablePadding>
+                <ListItemButton onClick={handleOpenBgFromMore} sx={{ py: 1.5 }}>
+                  <ListItemIcon sx={{ color: '#8b5cf6', minWidth: 40 }}>
+                    <WallpaperOutlinedIcon fontSize="small" />
+                  </ListItemIcon>
+                  <ListItemText primary={t('boardBar.background')} primaryTypographyProps={{ fontWeight: 500 }} />
+                  <ChevronRightRoundedIcon color="action" />
+                </ListItemButton>
+                <ListItemButton onClick={handleOpenArchivedFromMore} divider sx={{ py: 1.5, borderTop: '1px solid', borderColor: 'divider' }}>
+                  <ListItemIcon sx={{ color: '#f59e0b', minWidth: 40 }}>
+                    <ArchiveOutlinedIcon fontSize="small" />
+                  </ListItemIcon>
+                  <ListItemText primary={t('boardBar.archived')} primaryTypographyProps={{ fontWeight: 500 }} />
+                  <ChevronRightRoundedIcon color="action" />
+                </ListItemButton>
+                <ListItemButton onClick={() => { setMoreAnchorEl(null); handleExportBoard() }} sx={{ py: 1.5 }}>
+                  <ListItemIcon sx={{ color: '#0ea5e9', minWidth: 40 }}>
+                    <FileDownloadOutlinedIcon fontSize="small" />
+                  </ListItemIcon>
+                  <ListItemText primary={t('boardBar.exportBoard')} primaryTypographyProps={{ fontWeight: 500 }} />
+                  <ChevronRightRoundedIcon color="action" />
+                </ListItemButton>
+                {isOwner && (
+                  <ListItemButton onClick={() => { setMoreAnchorEl(null); handleCloseBoard() }} sx={{ py: 1.5, borderTop: '1px solid', borderColor: 'divider', color: 'error.main' }}>
+                    <ListItemIcon sx={{ color: '#ef4444', minWidth: 40 }}>
+                      <FolderOffOutlinedIcon fontSize="small" />
+                    </ListItemIcon>
+                    <ListItemText primary={t('boardBar.closeBoard')} primaryTypographyProps={{ fontWeight: 600 }} />
+                  </ListItemButton>
+                )}
+                {isInvitedMember && (
+                  <ListItemButton onClick={() => { setMoreAnchorEl(null); handleLeaveBoard() }} sx={{ py: 1.5, borderTop: '1px solid', borderColor: 'divider', color: 'error.main' }}>
+                    <ListItemIcon sx={{ color: '#ef4444', minWidth: 40 }}>
+                      <ExitToAppIcon fontSize="small" />
+                    </ListItemIcon>
+                    <ListItemText primary={t('boardBar.leaveBoard')} primaryTypographyProps={{ fontWeight: 600 }} />
+                  </ListItemButton>
+                )}
+              </List>
+            </Paper>
+          </Box>
+        </Dialog>
       </Box>
 
       <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.75, sm: 1 }, flexShrink: 0 }}>
