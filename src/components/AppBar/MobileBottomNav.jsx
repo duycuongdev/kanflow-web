@@ -99,8 +99,8 @@ function TabLink({ to, icon, label, active = false }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        bgcolor: active ? 'rgba(255, 255, 255, 0.2)' : 'transparent',
-        transition: 'background-color 0.2s ease'
+        opacity: active ? 1 : 0.72,
+        transition: 'opacity 0.2s ease'
       }}>
         {icon}
       </Box>

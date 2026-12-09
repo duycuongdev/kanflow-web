@@ -8,7 +8,9 @@ import TabList from '@mui/lab/TabList'
 import TabPanel from '@mui/lab/TabPanel'
 import SecurityIcon from '@mui/icons-material/Security'
 import PersonIcon from '@mui/icons-material/Person'
-import { Link, useLocation } from 'react-router-dom'
+import IconButton from '@mui/material/IconButton'
+import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import AccountTab from './AccountTab'
 import SecurityTab from './SecurityTab'
 import { useTranslation } from 'react-i18next'
@@ -22,6 +24,7 @@ const TABS = {
 function Settings() {
   const { t } = useTranslation()
   const location = useLocation()
+  const navigate = useNavigate()
   // Function đơn giản có nhiệm vụ lấy ra cái tab mặc định dựa theo url.
   const getDefaultTab = () => {
     if (location.pathname.includes(TABS.SECURITY)) return TABS.SECURITY
@@ -42,7 +45,15 @@ function Settings() {
     <Container disableGutters maxWidth={false}>
       <AppBar />
       <TabContext value={activeTab}>
-        <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+        <Box sx={{ borderBottom: 1, borderColor: 'divider', display: 'flex', alignItems: 'center', px: { xs: 1, sm: 0 } }}>
+          <IconButton
+            onClick={() => navigate('/profile')}
+            size='small'
+            aria-label={t('common.back', 'Quay lại')}
+            sx={{ display: { xs: 'inline-flex', sm: 'none' }, mr: 0.5, borderRadius: '5px' }}
+          >
+            <ArrowBackRoundedIcon />
+          </IconButton>
           <TabList onChange={handleChangeTab}>
             <Tab
               label={t('settings.account')}
