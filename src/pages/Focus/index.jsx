@@ -36,7 +36,22 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import ExpandLessIcon from '@mui/icons-material/ExpandLess'
 import MusicNoteRoundedIcon from '@mui/icons-material/MusicNoteRounded'
 import VolumeUpRoundedIcon from '@mui/icons-material/VolumeUpRounded'
-import FolderOpenRoundedIcon from '@mui/icons-material/FolderOpenRounded'
+import SkipPreviousRoundedIcon from '@mui/icons-material/SkipPreviousRounded'
+import SkipNextRoundedIcon from '@mui/icons-material/SkipNextRounded'
+
+const FOCUS_TRACKS = [
+  { title: 'Lofi Coffee Shop', src: '/audio/alex-morgan-lofi-coffee-shop-568150.mp3' },
+  { title: 'Lofi Study Rainy Night', src: '/audio/alex-morgan-lofi-study-rainy-night-568166.mp3' },
+  { title: 'Lofi Study Session', src: '/audio/alex-morgan-lofi-study-session-568160.mp3' },
+  { title: 'Study Lofi Music', src: '/audio/alex-morgan-study-lofi-music-548638.mp3' },
+  { title: 'Ambient Lofi Study', src: '/audio/echoes_of_lumen-ambient-lofi-homework-study-586982.mp3' },
+  { title: 'Good Night Cozy Chill', src: '/audio/fassounds-good-night-lofi-cozy-chill-music-160166.mp3' },
+  { title: 'Lofi Open Window', src: '/audio/ornave-lofi-open-window-553420.mp3' },
+  { title: 'Lofi Study Chill', src: '/audio/sub_clair-lofi-study-628178.mp3' },
+  { title: 'Beautiful Lofi', src: '/audio/zephiramusic-beautiful-lofi-603162.mp3' },
+  { title: 'Lofi Study Beats', src: '/audio/zephiramusic-lofi-study-581724.mp3' },
+  { title: 'Tokyo Lofi', src: '/audio/zephiramusic-tokyo-lofi-604786.mp3' }
+]
 
 import AppBar from '~/components/AppBar/AppBar'
 import { selectCurrentUser } from '~/redux/user/userSlice'
@@ -1417,16 +1432,9 @@ export default function Focus() {
 
   const [soundPlaying, setSoundPlaying] = useState(false)
   const audioRef = useRef(null)
-  const audioFileInputRef = useRef(null)
-  const [audioUrl, setAudioUrl] = useState('')
-  const [audioName, setAudioName] = useState('')
+  const [trackIndex, setTrackIndex] = useState(0)
   const [audioVolume, setAudioVolume] = useState(0.5)
-
-  useEffect(() => {
-    return () => {
-      if (audioUrl) URL.revokeObjectURL(audioUrl)
-    }
-  }, [audioUrl])
+  const currentTrack = FOCUS_TRACKS[trackIndex]
 
   useEffect(() => {
     if (audioRef.current) {
@@ -1434,23 +1442,27 @@ export default function Focus() {
     }
   }, [audioVolume])
 
-  const handlePickAudioFile = (e) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-    if (audioUrl) URL.revokeObjectURL(audioUrl)
-    const nextUrl = URL.createObjectURL(file)
-    setAudioUrl(nextUrl)
-    setAudioName(file.name)
+  const playTrackAt = (nextIndex) => {
+    setTrackIndex(nextIndex)
     setSoundPlaying(true)
     setTimeout(() => {
       if (audioRef.current) {
+        audioRef.current.load()
         audioRef.current.play().catch(() => setSoundPlaying(false))
       }
     }, 50)
   }
 
+  const handlePrevTrack = () => {
+    playTrackAt((trackIndex - 1 + FOCUS_TRACKS.length) % FOCUS_TRACKS.length)
+  }
+
+  const handleNextTrack = () => {
+    playTrackAt((trackIndex + 1) % FOCUS_TRACKS.length)
+  }
+
   const handleToggleSound = () => {
-    if (!audioRef.current || !audioUrl) return
+    if (!audioRef.current) return
     if (soundPlaying) {
       audioRef.current.pause()
       setSoundPlaying(false)
@@ -1475,63 +1487,62 @@ export default function Focus() {
         bgcolor: 'rgba(255,255,255,0.06)',
         display: 'flex',
         alignItems: 'center',
-        gap: 1.5,
+        gap: 1.25,
         flexWrap: 'wrap',
         justifyContent: 'center',
         maxWidth: 520,
         width: '100%'
       }}
     >
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, minWidth: 0, maxWidth: 200 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, minWidth: 0, maxWidth: 210 }}>
         <MusicNoteRoundedIcon sx={{ fontSize: 18, color: soundPlaying ? '#60a5fa' : 'rgba(255,255,255,0.7)', flexShrink: 0 }} />
         <Typography variant="caption" noWrap sx={{ color: 'rgba(255,255,255,0.9)', fontWeight: 600 }}>
-          {audioName || t('focusPage.noAudioSelected')}
+          {currentTrack.title}
         </Typography>
       </Box>
 
-      <Button
-        size="small"
-        variant="outlined"
-        startIcon={<FolderOpenRoundedIcon sx={{ fontSize: 16 }} />}
-        onClick={() => audioFileInputRef.current?.click()}
-        sx={{
-          borderRadius: '5px',
-          textTransform: 'none',
-          color: '#fff',
-          borderColor: 'rgba(255,255,255,0.35)',
-          fontSize: '0.75rem',
-          '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.08)' }
-        }}
-      >
-        {t('focusPage.pickAudioFile')}
-      </Button>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+        <IconButton
+          size="small"
+          onClick={handlePrevTrack}
+          aria-label="Previous track"
+          sx={{ color: 'rgba(255,255,255,0.85)', '&:hover': { bgcolor: 'rgba(255,255,255,0.12)' } }}
+        >
+          <SkipPreviousRoundedIcon fontSize="small" />
+        </IconButton>
 
-      {audioUrl && (
-        <>
-          <IconButton
-            size="small"
-            onClick={handleToggleSound}
-            aria-label={soundPlaying ? t('focusTimer.pause') : t('focusPage.playSound')}
-            sx={{ color: '#fff', bgcolor: 'rgba(255,255,255,0.14)', '&:hover': { bgcolor: 'rgba(255,255,255,0.24)' } }}
-          >
-            {soundPlaying ? <PauseRoundedIcon fontSize="small" /> : <PlayArrowRoundedIcon fontSize="small" />}
-          </IconButton>
+        <IconButton
+          size="small"
+          onClick={handleToggleSound}
+          aria-label={soundPlaying ? t('focusTimer.pause') : t('focusPage.playSound')}
+          sx={{ color: '#fff', bgcolor: 'rgba(255,255,255,0.16)', '&:hover': { bgcolor: 'rgba(255,255,255,0.26)' } }}
+        >
+          {soundPlaying ? <PauseRoundedIcon fontSize="small" /> : <PlayArrowRoundedIcon fontSize="small" />}
+        </IconButton>
 
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, width: 96 }}>
-            <VolumeUpRoundedIcon sx={{ fontSize: 16, color: 'rgba(255,255,255,0.7)' }} />
-            <Slider
-              size="small"
-              min={0}
-              max={1}
-              step={0.05}
-              value={audioVolume}
-              onChange={handleChangeVolume}
-              aria-label={t('focusPage.soundVolume')}
-              sx={{ color: '#60a5fa' }}
-            />
-          </Box>
-        </>
-      )}
+        <IconButton
+          size="small"
+          onClick={handleNextTrack}
+          aria-label="Next track"
+          sx={{ color: 'rgba(255,255,255,0.85)', '&:hover': { bgcolor: 'rgba(255,255,255,0.12)' } }}
+        >
+          <SkipNextRoundedIcon fontSize="small" />
+        </IconButton>
+      </Box>
+
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, width: 96 }}>
+        <VolumeUpRoundedIcon sx={{ fontSize: 16, color: 'rgba(255,255,255,0.7)' }} />
+        <Slider
+          size="small"
+          min={0}
+          max={1}
+          step={0.05}
+          value={audioVolume}
+          onChange={handleChangeVolume}
+          aria-label={t('focusPage.soundVolume')}
+          sx={{ color: '#60a5fa' }}
+        />
+      </Box>
     </Box>
   )
 
@@ -2138,14 +2149,7 @@ export default function Focus() {
           />
         )}
       </AnimatePresence>
-      <audio ref={audioRef} src={audioUrl || undefined} loop />
-      <input
-        ref={audioFileInputRef}
-        type="file"
-        accept="audio/*"
-        hidden
-        onChange={handlePickAudioFile}
-      />
+      <audio ref={audioRef} src={currentTrack.src} onEnded={handleNextTrack} />
     </Box>
   )
 }
