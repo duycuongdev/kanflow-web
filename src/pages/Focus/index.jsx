@@ -1662,6 +1662,7 @@ export default function Focus() {
   const [leaderboardPeriod, setLeaderboardPeriod] = useState('week')
   const [leaderboardPage, setLeaderboardPage] = useState(1)
   const [leaderboard, setLeaderboard] = useState(null)
+  const [mobileTab, setMobileTab] = useState('focus')
 
   const loadInsights = useCallback(async () => {
     if (!currentUser) return
@@ -1748,11 +1749,40 @@ export default function Focus() {
       <AppBar />
 
       <Container maxWidth='xl' sx={{ pt: 2 }}>
+        {/* Mobile tab switcher: Tập trung | Thống kê & Xếp hạng */}
+        <Box sx={{ display: { xs: 'block', md: 'none' }, mb: 2 }}>
+          <ToggleButtonGroup
+            fullWidth
+            exclusive
+            size='small'
+            value={mobileTab}
+            onChange={(e, v) => v && setMobileTab(v)}
+            sx={{
+              bgcolor: 'background.paper',
+              borderRadius: '5px',
+              '& .MuiToggleButtonGroup-grouped': {
+                borderRadius: '5px !important',
+                textTransform: 'none',
+                fontWeight: 600,
+                py: 0.75,
+                '&.Mui-selected': {
+                  bgcolor: 'rgba(0, 82, 204, 0.12)',
+                  color: '#0052cc',
+                  '&:hover': { bgcolor: 'rgba(0, 82, 204, 0.18)' }
+                }
+              }
+            }}
+          >
+            <ToggleButton value='focus'>{t('focusPage.titleMobile', 'Tập trung')}</ToggleButton>
+            <ToggleButton value='stats'>{t('focusTimer.myStats', 'Thống kê')} & {t('focusTimer.leaderboard', 'Xếp hạng')}</ToggleButton>
+          </ToggleButtonGroup>
+        </Box>
+
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 2.5, alignItems: 'flex-start' }}>
           {/* CỘT TRÁI (380px - 400px): Đồng hồ Pomodoro, Nút Start, Cấu hình chuỗi lặp & Thống kê cá nhân */}
           <Paper elevation={0} sx={{
             flexShrink: 0, width: { xs: '100%', md: 400 },
-            display: 'flex', flexDirection: 'column', alignItems: 'center',
+            display: { xs: mobileTab === 'focus' ? 'flex' : 'none', md: 'flex' }, flexDirection: 'column', alignItems: 'center',
             p: { xs: 2.5, md: 3 }, borderRadius: '5px',
             border: '1px solid', borderColor: 'divider',
             bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#101828' : '#fff',
@@ -1988,10 +2018,10 @@ export default function Focus() {
               </Typography>
             </Box>
 
-            <Divider sx={{ my: 2.5, alignSelf: 'stretch' }} />
+            <Divider sx={{ my: 2.5, alignSelf: 'stretch', display: { xs: 'none', md: 'block' } }} />
 
-            {/* Thống kê cá nhân (Your stats) trong cột trái */}
-            <Box sx={{ alignSelf: 'stretch', width: '100%' }}>
+            {/* Thống kê cá nhân (Your stats) trong cột trái (desktop) */}
+            <Box sx={{ alignSelf: 'stretch', width: '100%', display: { xs: 'none', md: 'block' } }}>
               <Typography sx={{ fontWeight: 700, mb: 1 }}>
                 {t('focusTimer.myStats')}
               </Typography>
@@ -2007,8 +2037,30 @@ export default function Focus() {
 
           {/* CỘT PHẢI (flex: 1): Không gian làm việc Focus Queue + Bảng xếp hạng */}
           <Box sx={{ flex: 1, width: '100%', display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+            {/* Thống kê cá nhân riêng cho mobile khi chọn tab Thống kê */}
+            {mobileTab === 'stats' && (
+              <Paper elevation={0} sx={{
+                display: { xs: 'block', md: 'none' },
+                p: 2.5, borderRadius: '5px',
+                border: '1px solid', borderColor: 'divider',
+                bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#101828' : '#fff'
+              }}>
+                <Typography sx={{ fontWeight: 700, mb: 1 }}>
+                  {t('focusTimer.myStats')}
+                </Typography>
+                <Box sx={{ px: 0.5 }}>
+                  {renderStatRow(t('focusTimer.period.today'), stats?.day)}
+                  <Divider />
+                  {renderStatRow(t('focusTimer.period.thisWeek'), stats?.week)}
+                  <Divider />
+                  {renderStatRow(t('focusTimer.period.thisMonth'), stats?.month)}
+                </Box>
+              </Paper>
+            )}
+
             {/* CARD 1: HÀNG ĐỢI TẬP TRUNG (FOCUS QUEUE) & ACTIVE CARD WORKSPACE */}
             <Paper elevation={0} sx={{
+              display: { xs: mobileTab === 'focus' ? 'block' : 'none', md: 'block' },
               p: { xs: 2.5, md: 3 }, borderRadius: '5px',
               border: '1px solid', borderColor: 'divider',
               bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#101828' : '#fff',
@@ -2031,6 +2083,7 @@ export default function Focus() {
 
             {/* CARD 2: BẢNG XẾP HẠNG (LEADERBOARD) */}
             <Paper elevation={0} sx={{
+              display: { xs: mobileTab === 'stats' ? 'block' : 'none', md: 'block' },
               p: { xs: 2, md: 2.5 }, borderRadius: '5px',
               border: '1px solid', borderColor: 'divider',
               bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#101828' : '#fff',

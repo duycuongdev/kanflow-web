@@ -266,9 +266,9 @@ export default function Schedule() {
       <AppBar />
 
       <Container maxWidth='xl' sx={{ pt: 2 }}>
-        {/* Header: điều hướng + đổi view */}
+        {/* Header: điều hướng + đổi view (ẩn trên mobile vì CalendarView đã có điều hướng ngày và nút Thêm lịch) */}
         <Box sx={{
-          display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap',
+          display: { xs: 'none', sm: 'flex' }, alignItems: 'center', gap: 1, flexWrap: 'wrap',
           mb: 2, bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#101828' : '#fff',
           borderRadius: '5px', px: 2, py: 1.5, boxShadow: '0 1px 4px rgba(0,0,0,0.06)'
         }}>
