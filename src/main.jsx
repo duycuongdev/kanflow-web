@@ -69,8 +69,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                     overscrollBehavior: 'none'
                   },
                   body: {
-                    height: '100%',
-                    width: '100%',
+                    inset: 0,
                     overflow: 'hidden',
                     position: 'fixed',
                     overscrollBehavior: 'none'
