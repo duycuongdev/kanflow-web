@@ -9,16 +9,13 @@ import SelfImprovementRoundedIcon from '@mui/icons-material/SelfImprovementRound
 import useMediaQuery from '@mui/material/useMediaQuery'
 import { useTheme } from '@mui/material/styles'
 import { selectCurrentActiveBoard } from '~/redux/activeBoard/activeBoardSlice'
-import Notifications from './Notifications/Notifications'
-import Profile from './Menus/Profile'
 
 /**
  * Thanh điều hướng dưới cùng cho MOBILE (ẩn từ sm trở lên) - chuẩn UX mobile app:
- * các tab chính nằm trong vùng ngón tay thay vì trên đầu.
- * Gồm: Boards | Notifications | Account (tái sử dụng nguyên Notifications & Profile).
- * Chừa safe-area-inset-bottom để không bị home indicator của iPhone che.
+ * chỉ giữ 3 tab cốt lõi (Danh sách bảng | Bảng lịch | Tập trung) trong vùng ngón tay.
+ * Thông báo và Hồ sơ được đưa lên góc phải AppBar trên cùng.
  */
-function MobileBottomNav({ onOpenTour, onOpenShortcuts }) {
+function MobileBottomNav() {
   const { t } = useTranslation()
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
@@ -72,18 +69,6 @@ function MobileBottomNav({ onOpenTour, onOpenShortcuts }) {
         label={t('focusPage.titleMobile')}
         active={isFocusActive}
       />
-      <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', minWidth: 68, transition: 'transform 0.12s ease', '&:active': { transform: 'scale(0.93)' } }}>
-        <Notifications openUpward />
-        <Typography sx={{ fontSize: '0.68rem', fontWeight: 500, lineHeight: 1, color: '#ffffff' }}>
-          {t('appBar.notifications')}
-        </Typography>
-      </Box>
-      <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', minWidth: 68, transition: 'transform 0.12s ease', '&:active': { transform: 'scale(0.93)' } }}>
-        <Profile onOpenTour={onOpenTour} onOpenShortcuts={onOpenShortcuts} openUpward />
-        <Typography sx={{ fontSize: '0.68rem', fontWeight: 500, lineHeight: 1, color: '#ffffff' }}>
-          {t('profileMenu.profile')}
-        </Typography>
-      </Box>
     </Box>
   )
 }

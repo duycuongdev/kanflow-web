@@ -19,6 +19,8 @@ const AccountVerification = lazy(() => import('~/pages/Auth/AccountVerification'
 const ForgotPassword = lazy(() => import('~/pages/Auth/ForgotPassword'))
 const ResetPassword = lazy(() => import('~/pages/Auth/ResetPassword'))
 const Settings = lazy(() => import('~/pages/Settings/Settings'))
+const MobileProfilePage = lazy(() => import('~/pages/MobileProfile/MobileProfilePage'))
+const MobileNotificationsPage = lazy(() => import('~/pages/MobileNotifications/MobileNotificationsPage'))
 const Schedule = lazy(() => import('~/pages/Schedule/index.jsx'))
 const Focus = lazy(() => import('~/pages/Focus/index.jsx'))
 const NotFound = lazy(() => import('~/pages/404/NotFound'))
@@ -144,9 +146,11 @@ function App() {
           {/* Focus (trang tập trung với chuỗi lặp) */}
           <Route path='focus' element={<PageFade><Focus /></PageFade>} />
 
-          {/* User Settings */}
+          {/* User Settings & Mobile Profile/Notifications */}
           <Route path='settings/account' element={<PageFade><Settings /></PageFade>} />
           <Route path='settings/security' element={<PageFade><Settings /></PageFade>} />
+          <Route path='profile' element={<PageFade><MobileProfilePage /></PageFade>} />
+          <Route path='notifications' element={<PageFade><MobileNotificationsPage /></PageFade>} />
         </Route>
 
         {/* Authentication */}

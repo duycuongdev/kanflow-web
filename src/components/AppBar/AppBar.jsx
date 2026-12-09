@@ -9,9 +9,13 @@ import KanflowIcon from '~/components/Icons/KanflowIcon'
 import Typography from '@mui/material/Typography'
 import Tooltip from '@mui/material/Tooltip'
 import useMediaQuery from '@mui/material/useMediaQuery'
+import Badge from '@mui/material/Badge'
+import Avatar from '@mui/material/Avatar'
+import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone'
 import { useTheme } from '@mui/material/styles'
+import { selectCurrentNotifications } from '~/redux/notifications/notificationsSlice'
 import Profile from './Menus/Profile'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Notifications from './Notifications/Notifications'
 import MobileBottomNav from './MobileBottomNav'
 import AutoCompleteSearchBoard from './SearchBoards/AutoCompleteSearchBoard'
@@ -26,8 +30,13 @@ function AppBar() {
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const location = useLocation()
+  const navigate = useNavigate()
   const activeBoard = useSelector(selectCurrentActiveBoard)
   const currentUser = useSelector(selectCurrentUser)
+  const rawNotifications = useSelector(selectCurrentNotifications)
+  const unreadCount = Array.isArray(rawNotifications)
+    ? rawNotifications.filter((n) => n?.boardInvitation?.status === 'PENDING').length
+    : 0
   const [openTour, setOpenTour] = useState(false)
   const [openShortcuts, setOpenShortcuts] = useState(false)
 
@@ -139,8 +148,8 @@ function AppBar() {
             <LanguageSelect />
           </Box>
 
-          {/* notifications + account: chỉ trên desktop/tablet - trên mobile chúng nằm ở BottomNav */}
-          {!isMobile && (
+          {/* notifications + account: desktop dùng popover/menu, mobile điều hướng sang trang riêng */}
+          {!isMobile ? (
             <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 2 } }}>
               <Notifications />
 
@@ -151,17 +160,40 @@ function AppBar() {
                 showPreferences={false}
               />
             </Box>
+          ) : (
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+              <IconButton
+                size='small'
+                aria-label={t('appBar.notifications')}
+                onClick={() => navigate('/notifications')}
+                sx={{ color: '#ffffff' }}
+              >
+                <Badge badgeContent={unreadCount} color='error' max={99}>
+                  <NotificationsNoneIcon />
+                </Badge>
+              </IconButton>
+
+              <IconButton
+                size='small'
+                aria-label={t('profileMenu.profile')}
+                onClick={() => navigate('/profile')}
+                sx={{ p: 0.25 }}
+              >
+                <Avatar
+                  src={currentUser?.avatar}
+                  alt={currentUser?.displayName}
+                  sx={{ width: 32, height: 32, bgcolor: 'rgba(255,255,255,0.22)', fontSize: '0.85rem', fontWeight: 700 }}
+                >
+                  {currentUser?.displayName?.charAt(0)?.toUpperCase() || 'U'}
+                </Avatar>
+              </IconButton>
+            </Box>
           )}
         </Box>
       </Box>
 
-      {/* Thanh điều hướng dưới cùng cho mobile (Boards / Notifications / Account).
-          PHẢI nằm NGOÀI Box header ở trên: backdrop-filter của header tạo containing block
-          cho position:fixed và khiến bottom nav bị neo nhầm lên đỉnh AppBar. */}
-      <MobileBottomNav
-        onOpenTour={() => setOpenTour(true)}
-        onOpenShortcuts={() => setOpenShortcuts(true)}
-      />
+      {/* Thanh điều hướng dưới cùng cho mobile: chỉ giữ 3 tab chính (Boards / Schedule / Focus). */}
+      <MobileBottomNav />
 
       {/* Hướng dẫn tính năng theo phong cách Spotlight tương tác trực tiếp trên giao diện */}
       <GuidedTour open={openTour} onClose={handleCloseTour} />
