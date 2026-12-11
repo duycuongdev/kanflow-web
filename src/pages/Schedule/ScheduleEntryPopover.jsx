@@ -43,6 +43,8 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
   // ==================== Form state ====================
   const [title, setTitle] = useState('')
   const [dateStr, setDateStr] = useState('')
+  const [endDateStr, setEndDateStr] = useState('')
+  const todayStr = dayjs().format('YYYY-MM-DD')
   const [startTime, setStartTime] = useState('09:00')
   const [endTime, setEndTime] = useState('10:00')
   const [colorKey, setColorKey] = useState('blue')
@@ -71,6 +73,7 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
       const entry = state.entry
       setTitle(entry.title || '')
       setDateStr(dayjs(entry.startAt).format('YYYY-MM-DD'))
+      setEndDateStr(dayjs(entry.endAt).format('YYYY-MM-DD'))
       setStartTime(dayjs(entry.startAt).format('HH:mm'))
       setEndTime(dayjs(entry.endAt).format('HH:mm'))
       setColorKey(entry.colorKey || 'blue')
@@ -100,6 +103,7 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
     } else if (state.mode === 'create' && state.draft) {
       setTitle(state.draft.title || '')
       setDateStr(dayjs(state.draft.startAt).format('YYYY-MM-DD'))
+      setEndDateStr(dayjs(state.draft.endAt).format('YYYY-MM-DD'))
       setStartTime(dayjs(state.draft.startAt).format('HH:mm'))
       setEndTime(dayjs(state.draft.endAt).format('HH:mm'))
       setColorKey(state.draft.colorKey || 'blue')
@@ -268,10 +272,10 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
 
   const buildPayload = () => {
     const startAt = dayjs(`${dateStr}T${startTime}`).valueOf()
-    let endAt = dayjs(`${dateStr}T${endTime}`).valueOf()
-    // Nếu giờ kết thúc nhỏ hơn hoặc bằng giờ bắt đầu, tự động tính là sang ngày tiếp theo (qua đêm)
-    if (endAt <= startAt) {
-      endAt = dayjs(`${dateStr}T${endTime}`).add(1, 'day').valueOf()
+    let endAt = dayjs(`${endDateStr || dateStr}T${endTime}`).valueOf()
+    // Nếu cùng ngày mà giờ kết thúc nhỏ hơn hoặc bằng giờ bắt đầu, tự động tính là sang ngày tiếp theo (qua đêm)
+    if (endAt <= startAt && (!endDateStr || endDateStr === dateStr)) {
+      endAt = dayjs(`${endDateStr || dateStr}T${endTime}`).add(1, 'day').valueOf()
     }
 
     if (!title.trim()) {
@@ -384,15 +388,31 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
         sx={{ mb: 1.5 }}
       />
 
-      {/* Ngày + giờ */}
-      <Box sx={{ display: 'flex', gap: 1, mb: 1.5 }}>
+      {/* Ngày bắt đầu + Ngày kết thúc */}
+      <Box sx={{ display: 'flex', gap: 1, mb: 1.5, alignItems: 'center' }}>
         <TextField
           fullWidth
           size='small'
           type='date'
-          label={t('schedule.dateLabel')}
+          label={t('schedule.startDateLabel', 'Ngày bắt đầu')}
           value={dateStr}
-          onChange={(e) => setDateStr(e.target.value)}
+          onChange={(e) => {
+            const nextStart = e.target.value
+            setDateStr(nextStart)
+            if (!endDateStr || endDateStr < nextStart) setEndDateStr(nextStart)
+          }}
+          inputProps={{ min: todayStr }}
+          InputLabelProps={{ shrink: true }}
+        />
+        <Typography sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>→</Typography>
+        <TextField
+          fullWidth
+          size='small'
+          type='date'
+          label={t('schedule.endDateLabel', 'Ngày kết thúc')}
+          value={endDateStr}
+          onChange={(e) => setEndDateStr(e.target.value)}
+          inputProps={{ min: dateStr || todayStr }}
           InputLabelProps={{ shrink: true }}
         />
       </Box>
