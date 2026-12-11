@@ -32,7 +32,7 @@ function Auth() {
 
   return (
     <Box sx={{
-      minHeight: '100%',
+      minHeight: { xs: '100%', md: '100vh' },
       pb: 'env(safe-area-inset-bottom, 0px)',
       display: 'flex',
       flexDirection: 'column',
