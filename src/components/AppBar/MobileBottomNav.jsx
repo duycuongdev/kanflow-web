@@ -32,7 +32,7 @@ function MobileBottomNav() {
   const isFocusActive = location.pathname.startsWith('/focus')
 
   return (
-    <Box sx={{
+    <Box data-tour="mobile-bottom-nav" sx={{
       display: { xs: 'flex', sm: 'none' },
       position: 'fixed',
       bottom: 0,

@@ -403,6 +403,7 @@ function Boards() {
 
               {!isClosedView && (
                 <Button
+                  data-tour="mobile-create-board-btn"
                   startIcon={<AddIcon />}
                   size="small"
                   variant="contained"
@@ -425,7 +426,7 @@ function Boards() {
 
             {/* Thanh tìm kiếm bảng trên mobile: đặt ngay dưới tiêu đề "Bảng của bạn" */}
             {!isClosedView && (
-              <Box sx={{ display: { xs: 'block', md: 'none' }, mb: 2.5 }}>
+              <Box data-tour="mobile-boards-search" sx={{ display: { xs: 'block', md: 'none' }, mb: 2.5 }}>
                 <TextField
                   fullWidth
                   size="small"
