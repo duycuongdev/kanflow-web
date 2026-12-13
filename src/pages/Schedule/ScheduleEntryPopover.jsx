@@ -373,16 +373,13 @@ export default function ScheduleEntryPopover({ state, entries = [], onClose, onS
       confirmationText: t('common.confirm'),
       cancellationText: t('common.cancel')
     }).then(async () => {
-      setIsDeleting(true)
+      onClose()
       try {
         for (const item of matchingSeries) {
           await onDelete(item._id)
         }
-        onClose()
       } catch {
         // lỗi đã toast ở interceptor
-      } finally {
-        setIsDeleting(false)
       }
     }).catch(() => { /* hủy confirm */ })
   }
@@ -412,7 +409,7 @@ export default function ScheduleEntryPopover({ state, entries = [], onClose, onS
             disabled={isDeleting}
             sx={{ mr: 0.75, px: 1, py: 0.25, fontSize: '0.75rem', fontWeight: 600, textTransform: 'none', borderRadius: '5px', minWidth: 'auto' }}
           >
-            {t('schedule.deleteSeriesShort', `Xóa cả ${matchingSeries.length}`)}
+            {t('schedule.deleteWeek', 'Xóa cả tuần')}
           </Button>
         )}
         {isEditMode && (
