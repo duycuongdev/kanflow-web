@@ -315,6 +315,34 @@ const timerSlice = createSlice({
         }
       }
     },
+    toggleQueueCardCompleted: (state, action) => {
+      const cardId = action.payload
+      if (!cardId || !Array.isArray(state.taskQueue)) return
+      const item = state.taskQueue.find((c) => c.cardId === cardId)
+      if (!item) return
+      item.isCompleted = !item.isCompleted
+      item.completedAt = item.isCompleted ? Date.now() : null
+      if (!item.isCompleted && !state.task) {
+        state.task = {
+          cardId: item.cardId,
+          boardId: item.boardId,
+          title: item.cardTitle,
+          cardTitle: item.cardTitle,
+          boardTitle: item.boardTitle
+        }
+      } else if (item.isCompleted && state.task?.cardId === cardId) {
+        const next = state.taskQueue.find((c) => !c.isCompleted)
+        state.task = next
+          ? {
+            cardId: next.cardId,
+            boardId: next.boardId,
+            title: next.cardTitle,
+            cardTitle: next.cardTitle,
+            boardTitle: next.boardTitle
+          }
+          : null
+      }
+    },
 
     // Chọn một thẻ bất kỳ trong hàng đợi làm thẻ active
     selectCardFromQueue: (state, action) => {
@@ -487,6 +515,7 @@ export const {
   switchTimerMode,
   setCustomMinutes,
   applyCompleted,
+  toggleQueueCardCompleted,
   incrementPomodoro,
   setFocusTask,
   setFocusPlan,
