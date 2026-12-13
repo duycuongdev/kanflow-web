@@ -23,6 +23,7 @@ import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded'
 import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded'
 import FolderOffOutlinedIcon from '@mui/icons-material/FolderOffOutlined'
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined'
+import HelpOutlineRoundedIcon from '@mui/icons-material/HelpOutlineRounded'
 import { selectCurrentUser, logoutUserAPI } from '~/redux/user/userSlice'
 import AppBar from '~/components/AppBar/AppBar'
 import ImportBoardModal from '~/pages/Boards/ImportBoardModal'
@@ -219,6 +220,25 @@ function MobileProfilePage() {
               </ListItemIcon>
               <ListItemText
                 primary={t('boards.importBoardBtn')}
+                primaryTypographyProps={{ fontWeight: 500, fontSize: '0.95rem' }}
+              />
+              <ChevronRightRoundedIcon color='action' />
+            </ListItemButton>
+
+            <Divider />
+
+            <ListItemButton
+              onClick={() => {
+                navigate('/boards')
+                setTimeout(() => window.dispatchEvent(new Event('OPEN_GUIDED_TOUR')), 150)
+              }}
+              sx={{ py: 1.5 }}
+            >
+              <ListItemIcon sx={{ minWidth: 40, color: 'text.secondary' }}>
+                <HelpOutlineRoundedIcon />
+              </ListItemIcon>
+              <ListItemText
+                primary={t('profileMenu.guidedTour', 'Hướng dẫn sử dụng')}
                 primaryTypographyProps={{ fontWeight: 500, fontSize: '0.95rem' }}
               />
               <ChevronRightRoundedIcon color='action' />

@@ -345,6 +345,7 @@ function Boards() {
               </Typography>
 
               <Button
+                data-tour="create-board-tile"
                 variant="contained"
                 startIcon={<AddIcon />}
                 onClick={handleRequestCreateBoard}
