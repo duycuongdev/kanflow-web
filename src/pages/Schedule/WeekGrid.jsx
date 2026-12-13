@@ -480,8 +480,8 @@ export default function WeekGrid({ weekStart, entries, isLoading, onSlotClick, o
                       height: previewHeight,
                       left: '2%', width: '96%',
                       zIndex: 10, pointerEvents: 'none',
-                      bgcolor: (theme) => theme.palette.mode === 'dark' ? `${color}3d` : `${color}28`,
-                      borderLeft: `4px solid ${color}`,
+                      bgcolor: color,
+                      borderLeft: '4px solid rgba(0,0,0,0.22)',
                       borderRadius: 1,
                       px: 0.75, py: 0.25,
                       overflow: 'hidden',
@@ -491,7 +491,7 @@ export default function WeekGrid({ weekStart, entries, isLoading, onSlotClick, o
                       opacity: 0.95
                     }}>
                       <Typography sx={{
-                        fontSize: '0.72rem', fontWeight: 700, color,
+                        fontSize: '0.72rem', fontWeight: 700, color: '#ffffff',
                         whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', lineHeight: 1.3
                       }}>
                         <Typography component='span' sx={{ fontWeight: 800, mr: 0.5, fontSize: '0.72rem' }}>
@@ -595,7 +595,7 @@ export default function WeekGrid({ weekStart, entries, isLoading, onSlotClick, o
                       }}
                     >
                       <Typography sx={{
-                        fontSize: '0.72rem', fontWeight: 700, color,
+                        fontSize: '0.72rem', fontWeight: 700, color: '#ffffff',
                         whiteSpace: 'nowrap',
                         overflow: 'hidden', textOverflow: 'ellipsis', lineHeight: 1.3
                       }}>

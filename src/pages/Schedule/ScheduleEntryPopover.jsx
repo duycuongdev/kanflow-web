@@ -274,7 +274,7 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
 
   const buildPayload = () => {
     const startAt = dayjs(`${dateStr}T${startTime}`).valueOf()
-    const endAt = dayjs(`${endDateStr || dateStr}T${endTime}`).valueOf()
+    const endAt = dayjs(`${dateStr}T${endTime}`).valueOf()
 
     if (!title.trim()) {
       toast.error(t('schedule.titleRequired'))
@@ -315,7 +315,21 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
 
     setIsSaving(true)
     try {
-      await onSave(isEditMode ? state.entry._id : null, payload)
+      if (!isEditMode && endDateStr && endDateStr > dateStr) {
+        let cur = dayjs(dateStr)
+        const last = dayjs(endDateStr)
+        while (!cur.isAfter(last, 'day')) {
+          const dStr = cur.format('YYYY-MM-DD')
+          await onSave(null, {
+            ...payload,
+            startAt: dayjs(`${dStr}T${startTime}`).valueOf(),
+            endAt: dayjs(`${dStr}T${endTime}`).valueOf()
+          })
+          cur = cur.add(1, 'day')
+        }
+      } else {
+        await onSave(isEditMode ? state.entry._id : null, payload)
+      }
       onClose()
     } catch {
       // lỗi đã toast ở interceptor
