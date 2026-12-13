@@ -34,8 +34,7 @@ import { SCHEDULE_COLOR_PALETTE } from './constants'
 const COLOR_KEYS = Object.keys(SCHEDULE_COLOR_PALETTE)
 
 export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete }) {
-  const { t, i18n } = useTranslation()
-  const isVi = i18n.language?.startsWith('vi')
+  const { t } = useTranslation()
   const confirm = useConfirm()
   const navigate = useNavigate()
   const dispatch = useDispatch()
@@ -415,21 +414,6 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
           InputLabelProps={{ shrink: true }}
         />
       </Box>
-      <FormControlLabel
-        control={
-          <Checkbox
-            size='small'
-            checked={Boolean(dateStr && endDateStr === dayjs(dateStr).add(6, 'day').format('YYYY-MM-DD'))}
-            onChange={(e) => {
-              const base = dateStr || todayStr
-              setDateStr(base)
-              setEndDateStr(e.target.checked ? dayjs(base).add(6, 'day').format('YYYY-MM-DD') : base)
-            }}
-          />
-        }
-        label={t('schedule.wholeWeek', 'Lên lịch cả tuần')}
-        sx={{ mb: 1, '& .MuiFormControlLabel-label': { fontSize: '0.85rem', color: 'text.secondary' } }}
-      />
       <Box sx={{ display: 'flex', gap: 1, mb: 1.5, alignItems: 'center' }}>
         <Select
           size='small'
@@ -452,7 +436,7 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
             const h = String(Math.floor(idx / 4)).padStart(2, '0')
             const m = String((idx % 4) * 15).padStart(2, '0')
             const val = `${h}:${m}`
-            const label = isVi ? val : dayjs(`2000-01-01T${val}`).format('hh:mm A')
+            const label = val
             return <MenuItem key={val} value={val} sx={{ fontSize: '0.88rem', py: 0.6 }}>{label}</MenuItem>
           })}
         </Select>
@@ -469,11 +453,26 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
             const m = String((idx % 4) * 15).padStart(2, '0')
             const val = `${h}:${m}`
             const disabled = (!endDateStr || endDateStr === dateStr) && val <= startTime
-            const label = isVi ? val : dayjs(`2000-01-01T${val}`).format('hh:mm A')
+            const label = val
             return <MenuItem key={val} value={val} disabled={disabled} sx={{ fontSize: '0.88rem', py: 0.6 }}>{label}</MenuItem>
           })}
         </Select>
       </Box>
+      <FormControlLabel
+        control={
+          <Checkbox
+            size='small'
+            checked={Boolean(dateStr && endDateStr === dayjs(dateStr).add(6, 'day').format('YYYY-MM-DD'))}
+            onChange={(e) => {
+              const base = dateStr || todayStr
+              setDateStr(base)
+              setEndDateStr(e.target.checked ? dayjs(base).add(6, 'day').format('YYYY-MM-DD') : base)
+            }}
+          />
+        }
+        label={t('schedule.wholeWeek', 'Lên lịch cả tuần')}
+        sx={{ mb: 1, '& .MuiFormControlLabel-label': { fontSize: '0.85rem', color: 'text.secondary' } }}
+      />
 
       {/* Chọn màu */}
       <Typography variant='caption' sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>

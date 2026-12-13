@@ -14,7 +14,6 @@ import WatchLaterOutlinedIcon from '@mui/icons-material/WatchLaterOutlined'
 import dayjs from 'dayjs'
 import { useTranslation } from 'react-i18next'
 
-const HOURS_12 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 const HOURS_24 = Array.from({ length: 24 }, (_, i) => i)
 const DEFAULT_MINUTES = ['00', '05', '10', '15', '20', '25', '30', '35', '40', '45', '50', '55']
 
@@ -57,8 +56,7 @@ function CardDueDatePopover({
   reminderMinutes = 1440,
   onUpdateDueDate
 }) {
-  const { t, i18n } = useTranslation()
-  const isVi = i18n.language?.startsWith('vi')
+  const { t } = useTranslation()
   const REMINDER_OPTIONS = getReminderOptions(t)
   const [dateStr, setDateStr] = useState(() => parseDueDateTo12h(dueDate).date)
   const [hour12, setHour12] = useState(() => parseDueDateTo12h(dueDate).hour)
@@ -167,25 +165,21 @@ function CardDueDatePopover({
           {t('cardModal.dueTime')}
         </Typography>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          {/* Giờ (24h cho Tiếng Việt, 12h cho Tiếng Anh) */}
+          {/* Giờ 24h (00 - 23) */}
           <Select
             size="small"
-            value={isVi ? (ampm === 'PM' && hour12 < 12 ? hour12 + 12 : (ampm === 'AM' && hour12 === 12 ? 0 : hour12)) : hour12}
+            value={ampm === 'PM' && hour12 < 12 ? hour12 + 12 : (ampm === 'AM' && hour12 === 12 ? 0 : hour12)}
             onChange={(e) => {
               const val = Number(e.target.value)
-              if (isVi) {
-                setAmpm(val >= 12 ? 'PM' : 'AM')
-                setHour12(val % 12 === 0 ? 12 : val % 12)
-              } else {
-                setHour12(val)
-              }
+              setAmpm(val >= 12 ? 'PM' : 'AM')
+              setHour12(val % 12 === 0 ? 12 : val % 12)
             }}
             sx={{ flex: 1 }}
             MenuProps={{ PaperProps: { sx: { maxHeight: 200 } } }}
           >
-            {(isVi ? HOURS_24 : HOURS_12).map((h) => (
+            {HOURS_24.map((h) => (
               <MenuItem key={h} value={h}>
-                {isVi ? String(h).padStart(2, '0') : h}
+                {String(h).padStart(2, '0')}
               </MenuItem>
             ))}
           </Select>
@@ -207,18 +201,7 @@ function CardDueDatePopover({
             ))}
           </Select>
 
-          {/* Buổi AM / PM (chỉ hiện ở Tiếng Anh) */}
-          {!isVi && (
-            <Select
-              size="small"
-              value={ampm}
-              onChange={(e) => setAmpm(e.target.value)}
-              sx={{ width: 85 }}
-            >
-              <MenuItem value="AM">AM</MenuItem>
-              <MenuItem value="PM">PM</MenuItem>
-            </Select>
-          )}
+
         </Box>
       </Box>
 
