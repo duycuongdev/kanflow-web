@@ -28,7 +28,6 @@ import KeyboardRoundedIcon from '@mui/icons-material/KeyboardRounded'
 import { selectCurrentUser, logoutUserAPI } from '~/redux/user/userSlice'
 import AppBar from '~/components/AppBar/AppBar'
 import ImportBoardModal from '~/pages/Boards/ImportBoardModal'
-import KeyboardShortcutsModal from '~/components/Modal/KeyboardShortcutsModal/KeyboardShortcutsModal'
 
 function MobileProfilePage() {
   const { t, i18n } = useTranslation()
@@ -38,7 +37,6 @@ function MobileProfilePage() {
   const currentUser = useSelector(selectCurrentUser)
   const { mode, setMode } = useColorScheme()
   const [openImportBoardModal, setOpenImportBoardModal] = useState(false)
-  const [openShortcutsModal, setOpenShortcutsModal] = useState(false)
 
   const isDark = mode === 'dark'
   const currentLang = i18n.language?.startsWith('vi') ? 'vi' : 'en'
@@ -246,7 +244,7 @@ function MobileProfilePage() {
 
             <Divider />
 
-            <ListItemButton onClick={() => setOpenShortcutsModal(true)} sx={{ py: 1.5 }}>
+            <ListItemButton onClick={() => navigate('/shortcuts')} sx={{ py: 1.5 }}>
               <ListItemIcon sx={{ minWidth: 40, color: 'text.secondary' }}>
                 <KeyboardRoundedIcon />
               </ListItemIcon>
@@ -285,10 +283,6 @@ function MobileProfilePage() {
         open={openImportBoardModal}
         onClose={() => setOpenImportBoardModal(false)}
         onImportSuccess={() => navigate('/boards')}
-      />
-      <KeyboardShortcutsModal
-        open={openShortcutsModal}
-        onClose={() => setOpenShortcutsModal(false)}
       />
     </Box>
   )

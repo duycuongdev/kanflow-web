@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -41,6 +42,7 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024 // 5MB
 
 export default function AiCopilotWidget() {
   const { t, i18n } = useTranslation()
+  const location = useLocation()
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const dispatch = useDispatch()
@@ -224,6 +226,12 @@ export default function AiCopilotWidget() {
   }
 
   if (!currentUser) return null
+  if (
+    ['/', '/login', '/register', '/profile', '/notifications', '/shortcuts'].includes(location.pathname) ||
+    location.pathname.startsWith('/settings')
+  ) {
+    return null
+  }
 
   const handleSendMessage = async (textToSend, { attachmentsOverride = null, failedMsgId = null } = {}) => {
     let query = (textToSend || inputValue || '').trim()

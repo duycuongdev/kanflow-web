@@ -21,6 +21,7 @@ const ResetPassword = lazy(() => import('~/pages/Auth/ResetPassword'))
 const Settings = lazy(() => import('~/pages/Settings/Settings'))
 const MobileProfilePage = lazy(() => import('~/pages/MobileProfile/MobileProfilePage'))
 const MobileNotificationsPage = lazy(() => import('~/pages/MobileNotifications/MobileNotificationsPage'))
+const MobileShortcutsPage = lazy(() => import('~/pages/MobileShortcuts/MobileShortcutsPage'))
 const Schedule = lazy(() => import('~/pages/Schedule/index.jsx'))
 const Focus = lazy(() => import('~/pages/Focus/index.jsx'))
 const NotFound = lazy(() => import('~/pages/404/NotFound'))
@@ -151,6 +152,7 @@ function App() {
           <Route path='settings/security' element={<PageFade><Settings /></PageFade>} />
           <Route path='profile' element={<PageFade><MobileProfilePage /></PageFade>} />
           <Route path='notifications' element={<PageFade><MobileNotificationsPage /></PageFade>} />
+          <Route path='shortcuts' element={<PageFade><MobileShortcutsPage /></PageFade>} />
         </Route>
 
         {/* Authentication */}

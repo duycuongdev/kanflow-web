@@ -7,7 +7,8 @@ import KeyboardOutlinedIcon from '@mui/icons-material/KeyboardOutlined'
 import Divider from '@mui/material/Divider'
 import { useTranslation } from 'react-i18next'
 
-const getShortcuts = (t) => [
+// eslint-disable-next-line react-refresh/only-export-components
+export const getShortcuts = (t) => [
   {
     category: t('shortcuts.catGlobal'),
     items: [
