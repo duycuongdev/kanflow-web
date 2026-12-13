@@ -57,12 +57,15 @@ function AppBar() {
     }
   }, [currentUser?._id])
 
-  // Lắng nghe sự kiện tùy chỉnh để mở Tour từ bất kỳ đâu (như nút Hướng dẫn ở BoardBar)
+  // Lắng nghe sự kiện tùy chỉnh hoặc ?tour=1 trên URL để mở Tour
   useEffect(() => {
     const handleOpenTourEvent = () => setOpenTour(true)
     window.addEventListener('OPEN_GUIDED_TOUR', handleOpenTourEvent)
+    if (location.search.includes('tour=1')) {
+      setOpenTour(true)
+    }
     return () => window.removeEventListener('OPEN_GUIDED_TOUR', handleOpenTourEvent)
-  }, [])
+  }, [location.search])
 
   // Lắng nghe phím tắt '?' (Shift + /) để mở hướng dẫn phím tắt
   useEffect(() => {
