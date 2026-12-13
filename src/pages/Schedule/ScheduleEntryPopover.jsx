@@ -288,7 +288,7 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
       toast.error(t('schedule.invalidTimeRange'))
       return null
     }
-    if (endAt - startAt > 24 * 60 * 60 * 1000) {
+    if (endAt - startAt > 31 * 24 * 60 * 60 * 1000) {
       toast.error(t('schedule.spanTooLong'))
       return null
     }
