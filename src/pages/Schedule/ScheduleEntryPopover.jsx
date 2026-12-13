@@ -515,11 +515,12 @@ export default function ScheduleEntryPopover({ state, entries = [], onClose, onS
         control={
           <Checkbox
             size='small'
-            checked={Boolean(dateStr && endDateStr === dayjs(dateStr).add(6, 'day').format('YYYY-MM-DD'))}
+            checked={Boolean(dateStr && endDateStr === (dayjs(dateStr).day() === 0 ? dayjs(dateStr) : dayjs(dateStr).day(7)).format('YYYY-MM-DD'))}
             onChange={(e) => {
               const base = dateStr || todayStr
+              const weekEnd = (dayjs(base).day() === 0 ? dayjs(base) : dayjs(base).day(7)).format('YYYY-MM-DD')
               setDateStr(base)
-              setEndDateStr(e.target.checked ? dayjs(base).add(6, 'day').format('YYYY-MM-DD') : base)
+              setEndDateStr(e.target.checked ? weekEnd : base)
             }}
           />
         }
