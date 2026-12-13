@@ -76,6 +76,7 @@ import {
   addCardToQueue,
   removeCardFromQueue,
   completeCurrentCardAndNext,
+  toggleQueueCardCompleted,
   selectCardFromQueue,
   clearTaskQueue
 } from '~/redux/focusTimer/focusTimerSlice'
@@ -720,6 +721,7 @@ function FocusQueueSection({
   onAddCard
 }) {
   const { t } = useTranslation()
+  const dispatch = useDispatch()
   const [boards, setBoards] = useState(() => cachedBoards || [])
   const [selectedBoardId, setSelectedBoardId] = useState('')
   const [selectedCardId, setSelectedCardId] = useState('')
@@ -1081,13 +1083,22 @@ function FocusQueueSection({
                   }}
                 >
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, minWidth: 0, flex: 1 }}>
-                    {item.isCompleted ? (
-                      <CheckCircleRoundedIcon sx={{ fontSize: 20, color: '#00875a' }} />
-                    ) : isActive ? (
-                      <RadioButtonCheckedRoundedIcon sx={{ fontSize: 20, color: '#0052cc' }} />
-                    ) : (
-                      <RadioButtonUncheckedRoundedIcon sx={{ fontSize: 20, color: 'text.disabled' }} />
-                    )}
+                    <IconButton
+                      size='small'
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        dispatch(toggleQueueCardCompleted(item.cardId))
+                      }}
+                      sx={{ p: 0.25 }}
+                    >
+                      {item.isCompleted ? (
+                        <CheckCircleRoundedIcon sx={{ fontSize: 20, color: '#00875a' }} />
+                      ) : isActive ? (
+                        <RadioButtonCheckedRoundedIcon sx={{ fontSize: 20, color: '#0052cc' }} />
+                      ) : (
+                        <RadioButtonUncheckedRoundedIcon sx={{ fontSize: 20, color: 'text.disabled' }} />
+                      )}
+                    </IconButton>
 
                     <Box sx={{ minWidth: 0, flex: 1 }}>
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
