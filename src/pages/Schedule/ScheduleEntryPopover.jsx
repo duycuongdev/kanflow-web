@@ -32,7 +32,8 @@ import { SCHEDULE_COLOR_PALETTE } from './constants'
 const COLOR_KEYS = Object.keys(SCHEDULE_COLOR_PALETTE)
 
 export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const isVi = i18n.language?.startsWith('vi')
   const confirm = useConfirm()
   const navigate = useNavigate()
   const dispatch = useDispatch()
@@ -272,11 +273,7 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
 
   const buildPayload = () => {
     const startAt = dayjs(`${dateStr}T${startTime}`).valueOf()
-    let endAt = dayjs(`${endDateStr || dateStr}T${endTime}`).valueOf()
-    // Nếu cùng ngày mà giờ kết thúc nhỏ hơn hoặc bằng giờ bắt đầu, tự động tính là sang ngày tiếp theo (qua đêm)
-    if (endAt <= startAt && (!endDateStr || endDateStr === dateStr)) {
-      endAt = dayjs(`${endDateStr || dateStr}T${endTime}`).add(1, 'day').valueOf()
-    }
+    const endAt = dayjs(`${endDateStr || dateStr}T${endTime}`).valueOf()
 
     if (!title.trim()) {
       toast.error(t('schedule.titleRequired'))
@@ -417,29 +414,48 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
         />
       </Box>
       <Box sx={{ display: 'flex', gap: 1, mb: 1.5, alignItems: 'center' }}>
-        <TextField
-          fullWidth
+        <Select
           size='small'
-          type='time'
-          label={t('schedule.startTimeLabel')}
           value={startTime}
-          onChange={(e) => setStartTime(e.target.value)}
-          InputLabelProps={{ shrink: true }}
-          inputProps={{ step: 900 }}
-          sx={{ flex: 1 }}
-        />
+          onChange={(e) => {
+            const nextStart = e.target.value
+            setStartTime(nextStart)
+            if ((!endDateStr || endDateStr === dateStr) && endTime <= nextStart) {
+              const [h, m] = nextStart.split(':').map(Number)
+              const nextMins = Math.min(23 * 60 + 45, h * 60 + m + 60)
+              const nh = String(Math.floor(nextMins / 60)).padStart(2, '0')
+              const nm = String(nextMins % 60).padStart(2, '0')
+              setEndTime(`${nh}:${nm}`)
+            }
+          }}
+          MenuProps={{ PaperProps: { sx: { maxHeight: 220, borderRadius: '5px' } } }}
+          sx={{ flex: 1, borderRadius: '5px', fontSize: '0.9rem' }}
+        >
+          {Array.from({ length: 96 }, (_, idx) => {
+            const h = String(Math.floor(idx / 4)).padStart(2, '0')
+            const m = String((idx % 4) * 15).padStart(2, '0')
+            const val = `${h}:${m}`
+            const label = isVi ? val : dayjs(`2000-01-01T${val}`).format('hh:mm A')
+            return <MenuItem key={val} value={val} sx={{ fontSize: '0.88rem', py: 0.6 }}>{label}</MenuItem>
+          })}
+        </Select>
         <Typography sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>→</Typography>
-        <TextField
-          fullWidth
+        <Select
           size='small'
-          type='time'
-          label={t('schedule.endTimeLabel')}
           value={endTime}
           onChange={(e) => setEndTime(e.target.value)}
-          InputLabelProps={{ shrink: true }}
-          inputProps={{ step: 900 }}
-          sx={{ flex: 1 }}
-        />
+          MenuProps={{ PaperProps: { sx: { maxHeight: 220, borderRadius: '5px' } } }}
+          sx={{ flex: 1, borderRadius: '5px', fontSize: '0.9rem' }}
+        >
+          {Array.from({ length: 96 }, (_, idx) => {
+            const h = String(Math.floor(idx / 4)).padStart(2, '0')
+            const m = String((idx % 4) * 15).padStart(2, '0')
+            const val = `${h}:${m}`
+            const disabled = (!endDateStr || endDateStr === dateStr) && val <= startTime
+            const label = isVi ? val : dayjs(`2000-01-01T${val}`).format('hh:mm A')
+            return <MenuItem key={val} value={val} disabled={disabled} sx={{ fontSize: '0.88rem', py: 0.6 }}>{label}</MenuItem>
+          })}
+        </Select>
       </Box>
 
       {/* Chọn màu */}
