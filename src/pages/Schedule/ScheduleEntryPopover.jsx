@@ -426,34 +426,20 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
           onChange={(e) => setStartTime(e.target.value)}
           InputLabelProps={{ shrink: true }}
           inputProps={{ step: 900 }}
+          sx={{ flex: 1 }}
         />
-        <Typography sx={{ color: 'text.secondary' }}>→</Typography>
-        <Box sx={{ position: 'relative', flex: 1, display: 'flex', alignItems: 'center' }}>
-          <TextField
-            fullWidth
-            size='small'
-            type='time'
-            label={t('schedule.endTimeLabel')}
-            value={endTime}
-            onChange={(e) => setEndTime(e.target.value)}
-            InputLabelProps={{ shrink: true }}
-            inputProps={{ step: 900 }}
-          />
-          {endTime <= startTime && (
-            <Tooltip title={t('schedule.nextDayHint')}>
-              <Chip
-                size='small'
-                label='+1d'
-                color='primary'
-                variant='outlined'
-                sx={{
-                  position: 'absolute', right: 8, top: '50%', transform: 'translateY(-50%)',
-                  height: 20, fontSize: '0.62rem', fontWeight: 700, pointerEvents: 'none'
-                }}
-              />
-            </Tooltip>
-          )}
-        </Box>
+        <Typography sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>→</Typography>
+        <TextField
+          fullWidth
+          size='small'
+          type='time'
+          label={t('schedule.endTimeLabel')}
+          value={endTime}
+          onChange={(e) => setEndTime(e.target.value)}
+          InputLabelProps={{ shrink: true }}
+          inputProps={{ step: 900 }}
+          sx={{ flex: 1 }}
+        />
       </Box>
 
       {/* Chọn màu */}
