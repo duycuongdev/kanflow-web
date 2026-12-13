@@ -46,6 +46,7 @@ export default function ScheduleEntryPopover({ state, entries = [], onClose, onS
   const [title, setTitle] = useState('')
   const [dateStr, setDateStr] = useState('')
   const [endDateStr, setEndDateStr] = useState('')
+  const [repeatWeek, setRepeatWeek] = useState(false)
   const todayStr = dayjs().format('YYYY-MM-DD')
   const [startTime, setStartTime] = useState('09:00')
   const [endTime, setEndTime] = useState('10:00')
@@ -76,6 +77,7 @@ export default function ScheduleEntryPopover({ state, entries = [], onClose, onS
       setTitle(entry.title || '')
       setDateStr(dayjs(entry.startAt).format('YYYY-MM-DD'))
       setEndDateStr(dayjs(entry.endAt).format('YYYY-MM-DD'))
+      setRepeatWeek(false)
       setStartTime(dayjs(entry.startAt).format('HH:mm'))
       setEndTime(dayjs(entry.endAt).format('HH:mm'))
       setColorKey(entry.colorKey || 'blue')
@@ -106,6 +108,7 @@ export default function ScheduleEntryPopover({ state, entries = [], onClose, onS
       setTitle(state.draft.title || '')
       setDateStr(dayjs(state.draft.startAt).format('YYYY-MM-DD'))
       setEndDateStr(dayjs(state.draft.endAt).format('YYYY-MM-DD'))
+      setRepeatWeek(false)
       setStartTime(dayjs(state.draft.startAt).format('HH:mm'))
       setEndTime(dayjs(state.draft.endAt).format('HH:mm'))
       setColorKey(state.draft.colorKey || 'blue')
@@ -515,12 +518,14 @@ export default function ScheduleEntryPopover({ state, entries = [], onClose, onS
         control={
           <Checkbox
             size='small'
-            checked={Boolean(dateStr && endDateStr === (dayjs(dateStr).day() === 0 ? dayjs(dateStr) : dayjs(dateStr).day(7)).format('YYYY-MM-DD'))}
+            checked={repeatWeek}
             onChange={(e) => {
+              const checked = e.target.checked
+              setRepeatWeek(checked)
               const base = dateStr || todayStr
               const weekEnd = (dayjs(base).day() === 0 ? dayjs(base) : dayjs(base).day(7)).format('YYYY-MM-DD')
               setDateStr(base)
-              setEndDateStr(e.target.checked ? weekEnd : base)
+              setEndDateStr(checked ? weekEnd : base)
             }}
           />
         }
