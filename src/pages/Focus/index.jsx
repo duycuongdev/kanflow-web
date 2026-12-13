@@ -1002,21 +1002,23 @@ function FocusQueueSection({
               )}
             </Box>
             <Button
-              size='medium'
-              variant='contained'
+              size='small'
+              variant='outlined'
               color='success'
-              startIcon={<CheckCircleRoundedIcon sx={{ fontSize: 18 }} />}
+              startIcon={<CheckCircleRoundedIcon sx={{ fontSize: 16 }} />}
               onClick={onCompleteActiveCard}
               sx={{
                 textTransform: 'none',
-                fontWeight: 700,
-                fontSize: '0.85rem',
+                fontWeight: 600,
+                fontSize: '0.82rem',
                 borderRadius: '5px',
-                px: 2,
-                py: 0.6,
-                bgcolor: '#00875a',
-                boxShadow: '0 4px 12px rgba(0,135,90,0.3)',
-                '&:hover': { bgcolor: '#006644' }
+                px: 1.5,
+                py: 0.5,
+                color: '#00875a',
+                borderColor: 'rgba(0, 135, 90, 0.38)',
+                bgcolor: 'rgba(0, 135, 90, 0.08)',
+                boxShadow: 'none',
+                '&:hover': { bgcolor: 'rgba(0, 135, 90, 0.16)', borderColor: '#00875a' }
               }}
             >
               {taskQueue.length > 1 && taskQueue.filter(t => !t.isCompleted).length > 1
@@ -1212,38 +1214,6 @@ function FocusFullscreen({
         p: 2,
         py: { xs: 2.5, sm: 3.5 }
       }}>
-        {/* Hiệu ứng nốt nhạc rơi nhẹ nhàng khi đang phát nhạc Lofi */}
-        {soundPlaying && (
-          <Box sx={{ position: 'fixed', inset: 0, pointerEvents: 'none', overflow: 'hidden', zIndex: 1 }}>
-            {['♪', '♫', '♬', '♩', '♪', '♫'].map((note, idx) => (
-              <motion.span
-                key={idx}
-                initial={{ y: -40, x: `${10 + idx * 15}vw`, opacity: 0 }}
-                animate={{
-                  y: '105vh',
-                  x: [`${10 + idx * 15}vw`, `${14 + idx * 15}vw`, `${8 + idx * 15}vw`],
-                  opacity: [0, 0.45, 0.35, 0],
-                  rotate: [0, 15, -15, 0]
-                }}
-                transition={{
-                  duration: 7 + (idx % 3) * 2,
-                  repeat: Infinity,
-                  delay: idx * 1.1,
-                  ease: 'linear'
-                }}
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  fontSize: idx % 2 === 0 ? '20px' : '26px',
-                  color: 'rgba(147, 197, 253, 0.55)',
-                  userSelect: 'none'
-                }}
-              >
-                {note}
-              </motion.span>
-            ))}
-          </Box>
-        )}
         {/* Chip vòng lặp */}
         {plan.active && (
           <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', justifyContent: 'center', px: 2 }}>
@@ -1273,16 +1243,47 @@ function FocusFullscreen({
         <Box sx={{
           display: 'flex',
           flexDirection: { xs: 'column', md: 'row' },
-          alignItems: 'center',
+          alignItems: { xs: 'center', md: 'flex-start' },
           justifyContent: 'center',
           gap: { xs: 2.5, md: 8, lg: 10 },
           width: '100%',
           maxWidth: 1360,
           zIndex: 2
         }}>
-          {/* Cột trái: Nhạc Lofi */}
-          <Box sx={{ flex: 1, width: '100%', display: 'flex', justifyContent: { xs: 'center', md: 'flex-end' }, order: { xs: 3, md: 1 } }}>
+          {/* Cột trái: Nhạc Lofi + nốt nhạc rơi bên dưới */}
+          <Box sx={{ flex: 1, width: '100%', pt: { md: 4 }, display: 'flex', flexDirection: 'column', alignItems: { xs: 'center', md: 'flex-end' }, order: { xs: 3, md: 1 } }}>
             {musicBar}
+            {soundPlaying && (
+              <Box sx={{ position: 'relative', width: 'min(100%, 340px)', height: 150, overflow: 'hidden', pointerEvents: 'none' }}>
+                {['♪', '♫', '♬', '♩', '♪'].map((note, idx) => (
+                  <motion.span
+                    key={idx}
+                    initial={{ y: 0, x: 24 + idx * 62, opacity: 0 }}
+                    animate={{
+                      y: 140,
+                      x: [24 + idx * 62, 34 + idx * 62, 18 + idx * 62],
+                      opacity: [0, 0.75, 0.55, 0],
+                      rotate: [0, 14, -14, 0]
+                    }}
+                    transition={{
+                      duration: 3.2 + (idx % 3) * 0.8,
+                      repeat: Infinity,
+                      delay: idx * 0.55,
+                      ease: 'linear'
+                    }}
+                    style={{
+                      position: 'absolute',
+                      top: 4,
+                      fontSize: idx % 2 === 0 ? '18px' : '22px',
+                      color: 'rgba(147, 197, 253, 0.8)',
+                      userSelect: 'none'
+                    }}
+                  >
+                    {note}
+                  </motion.span>
+                ))}
+              </Box>
+            )}
           </Box>
 
           {/* Cột giữa: Đồng hồ + Nút điều khiển */}
@@ -1419,8 +1420,8 @@ function FocusFullscreen({
             </Typography>
           </Box>
 
-          {/* Cột phải: Task đang tập trung & Checklist */}
-          <Box sx={{ flex: 1, width: '100%', display: 'flex', flexDirection: 'column', alignItems: { xs: 'center', md: 'flex-start' }, gap: 1.5, order: { xs: 2, md: 3 } }}>
+          {/* Cột phải: Task đang tập trung & nút hoàn thành */}
+          <Box sx={{ flex: 1, width: '100%', pt: { md: 4 }, display: 'flex', flexDirection: 'column', alignItems: { xs: 'center', md: 'flex-start' }, gap: 1.25, order: { xs: 2, md: 3 } }}>
             {focusTask?.title && (
               <Chip
                 label={`🎯 ${taskQueue.length > 1 ? `[${(taskQueue.findIndex(t => t.cardId === focusTask.cardId) + 1) || 1}/${taskQueue.length}] ` : ''}${t('focusTimer.focusingOn')}: ${focusTask.title}`}
@@ -1431,6 +1432,26 @@ function FocusFullscreen({
                   fontWeight: 600
                 }}
               />
+            )}
+            {focusTask?.cardId && onCompleteActiveCard && (
+              <Button
+                size='small'
+                variant='outlined'
+                startIcon={<CheckCircleRoundedIcon sx={{ fontSize: 16 }} />}
+                onClick={onCompleteActiveCard}
+                sx={{
+                  textTransform: 'none',
+                  fontWeight: 600,
+                  fontSize: '0.82rem',
+                  borderRadius: '5px',
+                  color: '#4ade80',
+                  borderColor: 'rgba(74, 222, 128, 0.45)',
+                  bgcolor: 'rgba(74, 222, 128, 0.08)',
+                  '&:hover': { bgcolor: 'rgba(74, 222, 128, 0.16)', borderColor: '#4ade80' }
+                }}
+              >
+                {t('focusPage.completeCard', 'Hoàn thành thẻ')}
+              </Button>
             )}
           </Box>
         </Box>
