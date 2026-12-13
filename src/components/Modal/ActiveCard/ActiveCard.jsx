@@ -176,9 +176,11 @@ function ActiveCard() {
     })
   }
 
-  const handleSaveScheduleEntry = async (entryId, payload) => {
+  const handleSaveScheduleEntry = async (entryId, payload, options) => {
     const created = await createScheduleEntryAPI(payload)
-    toast.success(t('schedule.scheduledSuccess'))
+    if (!options?.silent) {
+      toast.success(t('schedule.scheduledSuccess'))
+    }
     return created
   }
 

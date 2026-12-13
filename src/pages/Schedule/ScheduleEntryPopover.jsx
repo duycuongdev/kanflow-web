@@ -324,7 +324,7 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
             ...payload,
             startAt: dayjs(`${dStr}T${startTime}`).valueOf(),
             endAt: dayjs(`${dStr}T${endTime}`).valueOf()
-          })
+          }, { silent: cur.isBefore(last, 'day') })
           cur = cur.add(1, 'day')
         }
       } else {

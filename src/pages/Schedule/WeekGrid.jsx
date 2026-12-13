@@ -573,12 +573,10 @@ export default function WeekGrid({ weekStart, entries, isLoading, onSlotClick, o
                         width: `calc(${widthPct}% - 4px)`,
                         zIndex: isCurrentResizing ? 10 : (isCurrentMoving ? 1 : 2),
                         opacity: isCurrentMoving ? 0.35 : 1,
-                        background: (theme) => theme.palette.mode === 'dark'
-                          ? `linear-gradient(${color}2a, ${color}2a), #131c2d`
-                          : `linear-gradient(${color}1c, ${color}1c), #ffffff`,
+                        bgcolor: color,
                         border: '1px solid',
-                        borderColor: (theme) => theme.palette.mode === 'dark' ? `${color}40` : `${color}35`,
-                        borderLeft: `3px solid ${color}`,
+                        borderColor: color,
+                        borderLeft: '4px solid rgba(0,0,0,0.22)',
                         borderRadius: 1,
                         px: 0.75, py: 0.25,
                         overflow: 'hidden',
