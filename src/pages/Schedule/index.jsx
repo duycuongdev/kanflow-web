@@ -403,6 +403,7 @@ export default function Schedule() {
       {/* Popover tạo/sửa entry */}
       <ScheduleEntryPopover
         state={popoverState}
+        entries={entries}
         onClose={() => setPopoverState(null)}
         onSave={handleSaveEntry}
         onDelete={handleDeleteEntry}

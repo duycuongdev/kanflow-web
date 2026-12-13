@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { useSearchParams, useNavigate } from 'react-router-dom'
 import CircularProgress from '@mui/material/CircularProgress'
 import Box from '@mui/material/Box'
@@ -28,6 +28,7 @@ import ExitToAppIcon from '@mui/icons-material/ExitToApp'
 import UndoIcon from '@mui/icons-material/Undo'
 import SubjectRoundedIcon from '@mui/icons-material/SubjectRounded'
 import DvrOutlinedIcon from '@mui/icons-material/DvrOutlined'
+import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import ToggleFocusInput from '~/components/Form/ToggleFocusInput'
 import VisuallyHiddenInput from '~/components/Form/VisuallyHiddenInput'
@@ -63,6 +64,7 @@ import {
   deleteCardAPI,
   addCardAttachmentAPI,
   createScheduleEntryAPI,
+  getScheduleEntriesAPI,
   deleteCardAttachmentAPI,
   updateCardCommentAPI,
   deleteCardCommentAPI,
@@ -176,8 +178,29 @@ function ActiveCard() {
     })
   }
 
+  const [cardSchedules, setCardSchedules] = useState([])
+
+  useEffect(() => {
+    if (!activeCard?._id) {
+      setCardSchedules([])
+      return
+    }
+    const from = dayjs().startOf('day').valueOf()
+    const to = dayjs().add(31, 'day').endOf('day').valueOf()
+    getScheduleEntriesAPI(from, to)
+      .then((list) => {
+        const matched = (Array.isArray(list) ? list : []).filter((item) => item.cardId === activeCard._id)
+        matched.sort((a, b) => a.startAt - b.startAt)
+        setCardSchedules(matched)
+      })
+      .catch(() => {})
+  }, [activeCard?._id])
+
   const handleSaveScheduleEntry = async (entryId, payload, options) => {
     const created = await createScheduleEntryAPI(payload)
+    if (created?._id) {
+      setCardSchedules((prev) => [...prev, created].sort((a, b) => a.startAt - b.startAt))
+    }
     if (!options?.silent) {
       toast.success(t('schedule.scheduledSuccess'))
     }
@@ -679,6 +702,37 @@ function ActiveCard() {
                   )}
 
                   {/* Feature 09: Hiển thị Khối Hạn chót (Due Date) */}
+                  {cardSchedules.length > 0 && (
+                    <Box sx={{ mt: 1.5, mb: 1.5 }}>
+                      <Typography sx={{ fontWeight: '600', color: 'primary.main', mb: 0.75 }}>
+                        {t('schedule.scheduledLabel', 'Lịch đã xếp')}
+                      </Typography>
+                      <Box
+                        onClick={() => navigate('/schedule')}
+                        sx={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 1,
+                          px: 1.5,
+                          py: 0.75,
+                          borderRadius: '5px',
+                          bgcolor: 'rgba(0, 82, 204, 0.1)',
+                          color: '#0052cc',
+                          fontWeight: 600,
+                          fontSize: '0.85rem',
+                          cursor: 'pointer',
+                          '&:hover': { bgcolor: 'rgba(0, 82, 204, 0.18)' }
+                        }}
+                      >
+                        <CalendarMonthRoundedIcon fontSize="small" />
+                        <span>
+                          {dayjs(cardSchedules[0].startAt).format('HH:mm DD/MM')}
+                          {cardSchedules.length > 1 ? ` (+${cardSchedules.length - 1})` : ''}
+                        </span>
+                      </Box>
+                    </Box>
+                  )}
+
                   {activeCard?.dueDate && (
                     <Box>
                       <Typography sx={{ fontWeight: '600', color: 'primary.main', mb: 1 }}>{t('cardModal.dueDateTitle')}</Typography>

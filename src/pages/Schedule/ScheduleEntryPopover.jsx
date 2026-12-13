@@ -20,6 +20,7 @@ import CircularProgress from '@mui/material/CircularProgress'
 import dayjs from 'dayjs'
 
 import DeleteRoundedIcon from '@mui/icons-material/DeleteRounded'
+import DeleteSweepOutlinedIcon from '@mui/icons-material/DeleteSweepOutlined'
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded'
 import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded'
 import TimerRoundedIcon from '@mui/icons-material/TimerRounded'
@@ -33,7 +34,7 @@ import { SCHEDULE_COLOR_PALETTE } from './constants'
 /** Màu entry lịch - map với SCHEDULE_ENTRY_COLORS của backend */
 const COLOR_KEYS = Object.keys(SCHEDULE_COLOR_PALETTE)
 
-export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete }) {
+export default function ScheduleEntryPopover({ state, entries = [], onClose, onSave, onDelete }) {
   const { t } = useTranslation()
   const confirm = useConfirm()
   const navigate = useNavigate()
@@ -357,6 +358,36 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
     }).catch(() => { /* hủy confirm */ })
   }
 
+  const matchingSeries = isEditMode
+    ? entries.filter((e) =>
+      e.title === state.entry.title &&
+      dayjs(e.startAt).format('HH:mm') === dayjs(state.entry.startAt).format('HH:mm') &&
+      dayjs(e.endAt).format('HH:mm') === dayjs(state.entry.endAt).format('HH:mm')
+    )
+    : []
+
+  const handleDeleteSeries = () => {
+    if (!isEditMode || !onDelete || matchingSeries.length <= 1) return
+    confirm({
+      title: t('schedule.deleteSeriesTitle', `Xóa cả ${matchingSeries.length} lịch giống nhau?`),
+      description: t('schedule.deleteSeriesDesc', 'Tất cả các buổi lặp cùng tiêu đề và khung giờ này sẽ bị xóa.'),
+      confirmationText: t('common.confirm'),
+      cancellationText: t('common.cancel')
+    }).then(async () => {
+      setIsDeleting(true)
+      try {
+        for (const item of matchingSeries) {
+          await onDelete(item._id)
+        }
+        onClose()
+      } catch {
+        // lỗi đã toast ở interceptor
+      } finally {
+        setIsDeleting(false)
+      }
+    }).catch(() => { /* hủy confirm */ })
+  }
+
   return (
     <ResponsivePopover
       open={isOpen}
@@ -373,6 +404,13 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
         <Typography sx={{ fontWeight: 700, flex: 1 }}>
           {isEditMode ? t('schedule.editEntry') : t('schedule.createEntry')}
         </Typography>
+        {isEditMode && matchingSeries.length > 1 && (
+          <Tooltip title={t('schedule.deleteSeriesTooltip', `Xóa cả ${matchingSeries.length} lịch giống nhau`)}>
+            <IconButton size='small' color='error' onClick={handleDeleteSeries} disabled={isDeleting}>
+              <DeleteSweepOutlinedIcon fontSize='small' />
+            </IconButton>
+          </Tooltip>
+        )}
         {isEditMode && (
           <IconButton
             size='small'
