@@ -385,7 +385,21 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
         sx={{ mb: 1.5 }}
       />
 
-      {/* Ngày bắt đầu + Ngày kết thúc */}
+      {/* Ngày bắt đầu + Ngày kết thúc + nút nhanh Cả tuần */}
+      <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 0.75 }}>
+        <Chip
+          size='small'
+          label={t('schedule.wholeWeek', 'Cả tuần (+6 ngày)')}
+          variant='outlined'
+          color='primary'
+          onClick={() => {
+            const base = dateStr || todayStr
+            setDateStr(base)
+            setEndDateStr(dayjs(base).add(6, 'day').format('YYYY-MM-DD'))
+          }}
+          sx={{ height: 22, fontSize: '0.72rem', fontWeight: 600, borderRadius: '5px', cursor: 'pointer' }}
+        />
+      </Box>
       <Box sx={{ display: 'flex', gap: 1, mb: 1.5, alignItems: 'center' }}>
         <TextField
           fullWidth
