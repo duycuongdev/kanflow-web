@@ -121,15 +121,12 @@ function GuidedTour({ open, onClose }) {
         description: t('guidedTour.searchDesc'),
         preferredPlacement: 'bottom'
       },
-      {
-        target: isMobileViewport ? '[data-tour="mobile-bottom-nav"]' : '[data-tour="boards-sidebar"]',
-        fallbackTarget: '[data-tour="boards-sidebar"]',
-        title: isMobileViewport ? t('guidedTour.mobileNavTitle', 'Thanh điều hướng nhanh') : t('guidedTour.sidebarTitle'),
-        description: isMobileViewport
-          ? t('guidedTour.mobileNavDesc', 'Chuyển nhanh giữa Danh sách bảng, Bảng lịch và Chế độ Tập trung.')
-          : t('guidedTour.sidebarDesc'),
-        preferredPlacement: isMobileViewport ? 'top' : 'right'
-      },
+      ...(!isMobileViewport ? [{
+        target: '[data-tour="boards-sidebar"]',
+        title: t('guidedTour.sidebarTitle'),
+        description: t('guidedTour.sidebarDesc'),
+        preferredPlacement: 'right'
+      }] : []),
       {
         target: isMobileViewport ? '[data-tour="mobile-create-board-btn"]' : '[data-tour="create-board-tile"]',
         fallbackTarget: '[data-tour="create-board-tile"]',
