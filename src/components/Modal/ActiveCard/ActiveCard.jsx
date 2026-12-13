@@ -703,18 +703,18 @@ function ActiveCard() {
 
                   {/* Feature 09: Hiển thị Khối Hạn chót (Due Date) */}
                   {cardSchedules.length > 0 && (
-                    <Box sx={{ mt: 1.5, mb: 1.5 }}>
-                      <Typography sx={{ fontWeight: '600', color: 'primary.main', mb: 0.75 }}>
+                    <Box>
+                      <Typography sx={{ fontWeight: '600', color: 'primary.main', mb: 1 }}>
                         {t('schedule.scheduledLabel', 'Lịch đã xếp')}
                       </Typography>
                       <Box
-                        onClick={() => navigate('/schedule')}
+                        onClick={() => navigate(`/schedule?date=${dayjs(cardSchedules[0].startAt).format('YYYY-MM-DD')}`)}
                         sx={{
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: 1,
+                          height: 36,
                           px: 1.5,
-                          py: 0.75,
                           borderRadius: '5px',
                           bgcolor: 'rgba(0, 82, 204, 0.1)',
                           color: '#0052cc',

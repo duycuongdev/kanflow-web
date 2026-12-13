@@ -20,7 +20,6 @@ import CircularProgress from '@mui/material/CircularProgress'
 import dayjs from 'dayjs'
 
 import DeleteRoundedIcon from '@mui/icons-material/DeleteRounded'
-import DeleteSweepOutlinedIcon from '@mui/icons-material/DeleteSweepOutlined'
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded'
 import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded'
 import TimerRoundedIcon from '@mui/icons-material/TimerRounded'
@@ -405,11 +404,16 @@ export default function ScheduleEntryPopover({ state, entries = [], onClose, onS
           {isEditMode ? t('schedule.editEntry') : t('schedule.createEntry')}
         </Typography>
         {isEditMode && matchingSeries.length > 1 && (
-          <Tooltip title={t('schedule.deleteSeriesTooltip', `Xóa cả ${matchingSeries.length} lịch giống nhau`)}>
-            <IconButton size='small' color='error' onClick={handleDeleteSeries} disabled={isDeleting}>
-              <DeleteSweepOutlinedIcon fontSize='small' />
-            </IconButton>
-          </Tooltip>
+          <Button
+            size='small'
+            color='error'
+            variant='outlined'
+            onClick={handleDeleteSeries}
+            disabled={isDeleting}
+            sx={{ mr: 0.75, px: 1, py: 0.25, fontSize: '0.75rem', fontWeight: 600, textTransform: 'none', borderRadius: '5px', minWidth: 'auto' }}
+          >
+            {t('schedule.deleteSeriesShort', `Xóa cả ${matchingSeries.length}`)}
+          </Button>
         )}
         {isEditMode && (
           <IconButton
