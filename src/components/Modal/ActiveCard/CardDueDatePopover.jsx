@@ -88,10 +88,8 @@ function CardDueDatePopover({
     if (!dateStr) return
 
     let h24 = Number(hour12)
-    if (!isVi) {
-      if (ampm === 'PM' && h24 < 12) h24 += 12
-      if (ampm === 'AM' && h24 === 12) h24 = 0
-    }
+    if (ampm === 'PM' && h24 < 12) h24 += 12
+    if (ampm === 'AM' && h24 === 12) h24 = 0
 
     const finalDateTime = dayjs(dateStr).hour(h24).minute(Number(minuteStr)).second(0)
 

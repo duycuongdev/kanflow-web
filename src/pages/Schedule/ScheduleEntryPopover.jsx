@@ -11,6 +11,8 @@ import MenuItem from '@mui/material/MenuItem'
 import Select from '@mui/material/Select'
 import Button from '@mui/material/Button'
 import IconButton from '@mui/material/IconButton'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import Checkbox from '@mui/material/Checkbox'
 import Chip from '@mui/material/Chip'
 import Tooltip from '@mui/material/Tooltip'
 import Divider from '@mui/material/Divider'
@@ -385,22 +387,8 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
         sx={{ mb: 1.5 }}
       />
 
-      {/* Ngày bắt đầu + Ngày kết thúc + nút nhanh Cả tuần */}
-      <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 0.75 }}>
-        <Chip
-          size='small'
-          label={t('schedule.wholeWeek', 'Cả tuần (+6 ngày)')}
-          variant='outlined'
-          color='primary'
-          onClick={() => {
-            const base = dateStr || todayStr
-            setDateStr(base)
-            setEndDateStr(dayjs(base).add(6, 'day').format('YYYY-MM-DD'))
-          }}
-          sx={{ height: 22, fontSize: '0.72rem', fontWeight: 600, borderRadius: '5px', cursor: 'pointer' }}
-        />
-      </Box>
-      <Box sx={{ display: 'flex', gap: 1, mb: 1.5, alignItems: 'center' }}>
+      {/* Ngày bắt đầu + Ngày kết thúc */}
+      <Box sx={{ display: 'flex', gap: 1, mb: 0.75, alignItems: 'center' }}>
         <TextField
           fullWidth
           size='small'
@@ -427,6 +415,21 @@ export default function ScheduleEntryPopover({ state, onClose, onSave, onDelete 
           InputLabelProps={{ shrink: true }}
         />
       </Box>
+      <FormControlLabel
+        control={
+          <Checkbox
+            size='small'
+            checked={Boolean(dateStr && endDateStr === dayjs(dateStr).add(6, 'day').format('YYYY-MM-DD'))}
+            onChange={(e) => {
+              const base = dateStr || todayStr
+              setDateStr(base)
+              setEndDateStr(e.target.checked ? dayjs(base).add(6, 'day').format('YYYY-MM-DD') : base)
+            }}
+          />
+        }
+        label={t('schedule.wholeWeek', 'Lên lịch cả tuần')}
+        sx={{ mb: 1, '& .MuiFormControlLabel-label': { fontSize: '0.85rem', color: 'text.secondary' } }}
+      />
       <Box sx={{ display: 'flex', gap: 1, mb: 1.5, alignItems: 'center' }}>
         <Select
           size='small'
