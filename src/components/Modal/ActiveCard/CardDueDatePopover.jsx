@@ -154,6 +154,7 @@ function CardDueDatePopover({
           size="small"
           type="date"
           value={dateStr}
+          inputProps={{ min: new Date().toLocaleDateString('en-CA') }}
           onChange={(e) => setDateStr(e.target.value)}
         />
       </Box>
