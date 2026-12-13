@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
@@ -38,11 +39,15 @@ import {
 
 export default function Schedule() {
   const { t } = useTranslation()
+  const [searchParams] = useSearchParams()
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
   const [view, setView] = useState(() => (window.innerWidth < theme.breakpoints.values.sm ? 'day' : 'week')) // 'day' | 'week' | 'month' | 'year'
-  const [anchorDate, setAnchorDate] = useState(() => dayjs())
+  const [anchorDate, setAnchorDate] = useState(() => {
+    const d = searchParams.get('date')
+    return d && dayjs(d).isValid() ? dayjs(d) : dayjs()
+  })
 
   const [entries, setEntries] = useState([])
   const [isLoading, setIsLoading] = useState(true)
