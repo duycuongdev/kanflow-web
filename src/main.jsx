@@ -31,7 +31,7 @@ injectStore(store)
 // PWA: kiểm tra service worker mới khi người dùng quay lại app.
 // iOS PWA khôi phục nguyên trạng webview khi mở lại (không có navigation) nên trình duyệt
 // không tự check update - phải chủ động gọi registration.update() rồi để plugin auto-reload.
-const checkSWUpdate = () => navigator.serviceWorker?.controller?.update?.()
+const checkSWUpdate = () => navigator.serviceWorker?.getRegistration().then((reg) => reg?.update()).catch(() => {})
 window.addEventListener('focus', checkSWUpdate)
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') checkSWUpdate()

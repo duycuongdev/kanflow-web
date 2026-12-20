@@ -16,16 +16,20 @@ const PUBLIC_PRECACHE = [
 
 function serviceWorkerSource(version, urls) {
   return `const VERSION = '${version}'
-const PRECACHE = 'trello-precache-' + VERSION
-const RUNTIME = 'trello-runtime-' + VERSION
-const META = 'trello-runtime-meta-' + VERSION
+const PRECACHE = 'kanflow-precache-' + VERSION
+const RUNTIME = 'kanflow-runtime-' + VERSION
+const META = 'kanflow-runtime-meta-' + VERSION
 const URLS = ${JSON.stringify(urls)}
 const MAX_ENTRIES = 60
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000
 
 self.addEventListener('install', (event) => {
   self.skipWaiting()
-  event.waitUntil(caches.open(PRECACHE).then((cache) => cache.addAll(URLS)))
+  event.waitUntil(
+    caches.open(PRECACHE).then((cache) =>
+      Promise.allSettled(URLS.map((url) => cache.add(url)))
+    )
+  )
 })
 
 self.addEventListener('activate', (event) => {
@@ -51,17 +55,20 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
 
   if (url.origin === self.location.origin) {
+    // Never cache the service worker or manifest so updates always propagate cleanly
+    if (url.pathname === '/sw.js' || url.pathname === '/manifest.webmanifest') return
+
     if (request.mode === 'navigate') {
-      event.respondWith(fetch(request).catch(() => caches.match('/index.html')))
+      event.respondWith(fetch(request).catch(() => caches.match('/index.html').then((r) => r || caches.match('/'))))
       return
     }
     event.respondWith((async () => {
-      const cached = await caches.match(request)
+      const cached = await caches.match(request, { ignoreSearch: true })
       if (cached) return cached
       const response = await fetch(request)
       if (response.ok && URLS.includes(url.pathname)) {
         const cache = await caches.open(PRECACHE)
-        await cache.put(request, response.clone())
+        await cache.put(url.pathname, response.clone())
       }
       return response
     })())
