@@ -32,7 +32,7 @@ const PageLoading = () => {
 
   return (
     <Box sx={{
-      minHeight: '100vh',
+      minHeight: '100%',
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
@@ -80,7 +80,7 @@ const PageFade = ({ children }) => (
     initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.22, ease: 'easeOut' }}
-    style={{ minHeight: '100vh' }}
+    style={{ minHeight: '100%' }}
   >
     {children}
   </motion.div>

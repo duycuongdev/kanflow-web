@@ -32,8 +32,9 @@ function Auth() {
 
   return (
     <Box sx={{
-      minHeight: { xs: '100%', md: '100vh' },
-      pb: 'env(safe-area-inset-bottom, 0px)',
+      minHeight: '100%',
+      '@supports (height: 100dvh)': { minHeight: { xs: '100%', md: '100dvh' } },
+      pb: 'calc(24px + env(safe-area-inset-bottom, 0px))',
       display: 'flex',
       flexDirection: 'column',
       position: 'relative',
