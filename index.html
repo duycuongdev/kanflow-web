@@ -11,11 +11,13 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- PWA / iOS standalone -->
-  <meta name="theme-color" content="#0052cc" />
+  <meta name="theme-color" content="#0052cc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Kanflow" />
+  <style>html, body { background-color: #0052cc; margin: 0; padding: 0; }</style>
 
   <!-- Primary Meta Tags -->
   <title>Kanflow – Smart Real-Time Kanban Platform &amp; Workflows</title>

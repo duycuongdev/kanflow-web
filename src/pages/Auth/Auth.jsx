@@ -32,8 +32,8 @@ function Auth() {
 
   return (
     <Box sx={{
-      minHeight: '100%',
-      '@supports (height: 100dvh)': { minHeight: { xs: '100%', md: '100dvh' } },
+      minHeight: '100vh',
+      '@supports (height: 100dvh)': { minHeight: '100dvh' },
       pb: 'calc(24px + env(safe-area-inset-bottom, 0px))',
       display: 'flex',
       flexDirection: 'column',
@@ -190,7 +190,7 @@ function Auth() {
         color: 'rgba(255, 255, 255, 0.85)',
         fontSize: '13px'
       }}>
-        <Stack direction="row" spacing={2} justifyContent="center" sx={{ mb: 0.5 }}>
+        <Stack direction="row" flexWrap="wrap" columnGap={1.5} rowGap={0.5} justifyContent="center" sx={{ mb: 0.75, px: 2 }}>
           <Link to="/" style={{ color: 'inherit', textDecoration: 'none', fontWeight: 500 }}>{t('auth.footerHome')}</Link>
           <span>•</span>
           <Link to="/boards" style={{ color: 'inherit', textDecoration: 'none', fontWeight: 500 }}>{t('auth.footerBoards')}</Link>

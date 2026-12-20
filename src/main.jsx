@@ -57,31 +57,26 @@ ReactDOM.createRoot(document.getElementById('root')).render(
               allowClose: false,
               buttonOrder: ['confirm', 'cancel']
             }}>
-              <GlobalStyles styles={{
+              <GlobalStyles styles={(muiTheme) => ({
                 a: { textDecoration: 'none' },
+                html: {
+                  backgroundColor: `${muiTheme.palette.mode === 'dark' ? '#0f172a' : '#0052cc'} !important`,
+                  minHeight: '100%'
+                },
+                body: {
+                  backgroundColor: `${muiTheme.palette.mode === 'dark' ? '#0f172a' : '#0052cc'} !important`,
+                  minHeight: '100%',
+                  overscrollBehaviorY: 'none'
+                },
+                '#root': {
+                  minHeight: '100vh',
+                  '@supports (height: 100dvh)': { minHeight: '100dvh' },
+                  backgroundColor: muiTheme.palette.mode === 'dark' ? '#0b1120' : '#ffffff'
+                },
                 // iOS Safari/PWA tự zoom cả trang khi focus vào input có font-size < 16px
                 // và trong PWA standalone nó không tự reset -> ép 16px trên mobile
                 '@media (max-width: 896px)': {
-                  'input, textarea, select': { fontSize: '16px !important' },
-                  html: {
-                    height: '100%',
-                    overflow: 'hidden',
-                    overscrollBehavior: 'none'
-                  },
-                  body: {
-                    inset: 0,
-                    overflow: 'hidden',
-                    position: 'fixed',
-                    overscrollBehavior: 'none'
-                  },
-                  '#root': {
-                    height: '100%',
-                    width: '100%',
-                    overflowY: 'auto',
-                    overflowX: 'hidden',
-                    overscrollBehaviorY: 'none',
-                    WebkitOverflowScrolling: 'touch'
-                  }
+                  'input, textarea, select': { fontSize: '16px !important' }
                 },
                 // Modern Floating Glass Toast (phong cách iOS / Linear / Sonner):
                 // Nền tối mờ tương phản cao, chỉ tô màu icon, ẩn progress bar, chuẩn safe-area mobile
@@ -154,7 +149,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                   color: '#ffffff !important',
                   opacity: '1 !important'
                 }
-              }} />
+              })} />
               <CssBaseline />
               {/* reducedMotion="user": tự tắt animation khi người dùng bật Reduce Motion trong hệ điều hành */}
               <MotionConfig reducedMotion="user">
