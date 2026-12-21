@@ -10,7 +10,39 @@ import { logoutUserAPI, setAccessToken, setRefreshToken } from '~/redux/user/use
  * https://redux.js.org/faq/code-structure#how-can-i-use-the-redux-store-in-non-component-files
  */
 let axiosReduxStore
-export const injectStore = (mainStore) => { axiosReduxStore = mainStore }
+let authTokenChannel = null
+
+// Đồng bộ cặp token mới giữa các tab trình duyệt khi có tab thực hiện refresh rotation,
+// tránh tab khác gửi lại refresh token cũ và kích hoạt theft detection.
+const initAuthTokenSync = (mainStore) => {
+  if (typeof BroadcastChannel === 'undefined' || authTokenChannel) return
+  try {
+    authTokenChannel = new BroadcastChannel('kanflow-auth-tokens')
+    authTokenChannel.onmessage = (event) => {
+      const { type, accessToken, refreshToken } = event.data || {}
+      if (type !== 'TOKENS_ROTATED') return
+      const currentUser = mainStore?.getState()?.user?.currentUser
+      if (!currentUser) return
+      if (accessToken) mainStore.dispatch(setAccessToken(accessToken))
+      if (refreshToken) mainStore.dispatch(setRefreshToken(refreshToken))
+    }
+  } catch (_err) {
+    authTokenChannel = null
+  }
+}
+
+const broadcastRotatedTokens = (accessToken, refreshToken) => {
+  try {
+    authTokenChannel?.postMessage({ type: 'TOKENS_ROTATED', accessToken, refreshToken })
+  } catch (_err) {
+    // Ignore BroadcastChannel errors
+  }
+}
+
+export const injectStore = (mainStore) => {
+  axiosReduxStore = mainStore
+  initAuthTokenSync(mainStore)
+}
 
 // Khởi tạo một đối tượng Axios (authorizedAxiosInstance) mục đích để custom và cấu hình chung cho dự án.
 let authorizedAxiosInstance = axios.create()
@@ -64,8 +96,15 @@ authorizedAxiosInstance.interceptors.response.use(
     const originalRequests = error.config
 
     /** Quan trọng: Xử lý Refresh Token tự động */
-    // Trường hợp 1: Nếu như nhận mã 401 từ BE, thì gọi api đăng xuất luôn (ngoại trừ khi đang ở endpoint login / register / logout)
-    if (error.response?.status === 401 && !originalRequests?.url?.includes('/users/login') && !originalRequests?.url?.includes('/users/register') && !originalRequests?.url?.includes('/users/logout')) {
+    // Trường hợp 1: Nếu như nhận mã 401 từ BE, thì gọi api đăng xuất luôn
+    // (ngoại trừ endpoint login / register / logout / refresh_token để tránh logout kép)
+    if (
+      error.response?.status === 401 &&
+      !originalRequests?.url?.includes('/users/login') &&
+      !originalRequests?.url?.includes('/users/register') &&
+      !originalRequests?.url?.includes('/users/logout') &&
+      !originalRequests?.url?.includes('/users/refresh_token')
+    ) {
       axiosReduxStore.dispatch(logoutUserAPI(false))
     }
 
@@ -90,10 +129,21 @@ authorizedAxiosInstance.interceptors.response.use(
             if (data?.refreshToken) {
               axiosReduxStore.dispatch(setRefreshToken(data.refreshToken))
             }
+            // Phát token mới sang các tab đang mở khác
+            if (data?.accessToken || data?.refreshToken) {
+              broadcastRotatedTokens(data.accessToken, data.refreshToken)
+            }
             return data?.accessToken
           })
           .catch((_error) => {
-            // Nếu refresh token bị lỗi, thì sẽ logout luôn
+            // Grace window (409): tab khác vừa rotate token này xong cách đây vài trăm ms.
+            // Không logout - chờ ngắn để BroadcastChannel đồng bộ token mới rồi retry request.
+            if (_error?.response?.status === 409) {
+              return new Promise((resolve) => setTimeout(resolve, 350)).then(() => {
+                return axiosReduxStore?.getState()?.user?.currentUser?.accessToken
+              })
+            }
+            // Nếu refresh token bị lỗi thực sự (401/expired), thì logout luôn
             axiosReduxStore.dispatch(logoutUserAPI(false))
             return Promise.reject(_error)
           })
@@ -128,6 +178,8 @@ authorizedAxiosInstance.interceptors.response.use(
       // Lỗi yêu cầu gói Pro: mở modal nâng cấp ngay trên giao diện thay vì chỉ báo lỗi đỏ
       window.dispatchEvent(new CustomEvent('KANFLOW_PRO_REQUIRED', { detail: error.response.data }))
       toast.info(errorMessage, { toastId: `pro-${error.response?.data?.feature || 'upgrade'}` })
+    } else if (error.response?.status === 409 && originalRequests?.url?.includes('/users/refresh_token')) {
+      // Bỏ qua toast lỗi đỏ cho 409 trong grace window (FE tự đồng bộ token và retry ngầm)
     } else if (error.response?.status !== 410) {
       let displayMessage = errorMessage
       // Thân thiện hóa thông báo nếu gặp lỗi xung đột ghi đồng thời từ DB
