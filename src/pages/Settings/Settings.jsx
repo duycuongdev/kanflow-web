@@ -42,7 +42,16 @@ function Settings() {
   const handleChangeTab = (event, selectedTab) => { setActiveTab(selectedTab) }
 
   return (
-    <Container disableGutters maxWidth={false}>
+    <Container
+      disableGutters
+      maxWidth={false}
+      sx={{
+        minHeight: '100vh',
+        '@supports (height: 100dvh)': { minHeight: '100dvh' },
+        bgcolor: 'background.default',
+        color: 'text.primary'
+      }}
+    >
       <AppBar />
       <TabContext value={activeTab}>
         <Box sx={{ borderBottom: 1, borderColor: 'divider', display: 'flex', alignItems: 'center', px: { xs: 1, sm: 0 } }}>

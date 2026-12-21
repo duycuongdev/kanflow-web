@@ -530,7 +530,7 @@ function Board() {
     }
 
     return (
-      <Container disableGutters maxWidth={false} sx={{ minHeight: '100%', '@supports (height: 100dvh)': { minHeight: '100dvh' }, display: 'flex', flexDirection: 'column' }}>
+      <Container disableGutters maxWidth={false} sx={{ minHeight: '100vh', '@supports (height: 100dvh)': { minHeight: '100dvh' }, display: 'flex', flexDirection: 'column' }}>
         <AppBar />
         <Box sx={{
           flex: 1,

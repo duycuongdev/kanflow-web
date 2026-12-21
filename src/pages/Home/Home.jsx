@@ -49,7 +49,8 @@ function Home() {
 
   return (
     <Box sx={{
-      minHeight: '100%',
+      minHeight: '100vh',
+      '@supports (height: 100dvh)': { minHeight: '100dvh' },
       pb: 'env(safe-area-inset-bottom, 0px)',
       bgcolor: (theme) => theme.palette.mode === 'dark' ? '#0b1120' : '#ffffff',
       color: (theme) => theme.palette.mode === 'dark' ? '#f1f5f9' : '#0f172a',

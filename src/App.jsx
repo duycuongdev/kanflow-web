@@ -32,7 +32,8 @@ const PageLoading = () => {
 
   return (
     <Box sx={{
-      minHeight: '100%',
+      minHeight: '100vh',
+      '@supports (height: 100dvh)': { minHeight: '100dvh' },
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
@@ -76,14 +77,18 @@ const ProtectedRoute = ({ user }) => {
  * Tự động tắt khi người dùng bật Reduce Motion (MotionConfig ở main.jsx).
  */
 const PageFade = ({ children }) => (
-  <motion.div
+  <Box
+    component={motion.div}
     initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.22, ease: 'easeOut' }}
-    style={{ minHeight: '100%' }}
+    sx={{
+      minHeight: '100vh',
+      '@supports (height: 100dvh)': { minHeight: '100dvh' }
+    }}
   >
     {children}
-  </motion.div>
+  </Box>
 )
 
 function App() {

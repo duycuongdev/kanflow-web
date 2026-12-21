@@ -71,7 +71,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 '#root': {
                   minHeight: '100vh',
                   '@supports (height: 100dvh)': { minHeight: '100dvh' },
-                  backgroundColor: muiTheme.palette.mode === 'dark' ? '#0b1120' : '#ffffff'
+                  backgroundColor: muiTheme.palette.background.default
                 },
                 // iOS Safari/PWA tự zoom cả trang khi focus vào input có font-size < 16px
                 // và trong PWA standalone nó không tự reset -> ép 16px trên mobile

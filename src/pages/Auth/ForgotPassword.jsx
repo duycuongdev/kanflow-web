@@ -32,8 +32,8 @@ function ForgotPassword() {
 
   return (
     <Box sx={{
-      minHeight: '100%',
-      '@supports (height: 100dvh)': { minHeight: { xs: '100%', md: '100dvh' } },
+      minHeight: '100vh',
+      '@supports (height: 100dvh)': { minHeight: '100dvh' },
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',

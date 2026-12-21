@@ -225,7 +225,8 @@ function Boards() {
   if (loadError) {
     return (
       <Box sx={{
-        minHeight: '100%',
+        minHeight: '100vh',
+        '@supports (height: 100dvh)': { minHeight: '100dvh' },
         height: { xs: boards?.length <= 4 ? '100%' : 'auto', sm: 'auto' },
         overflow: { xs: boards?.length <= 4 ? 'hidden' : 'visible', sm: 'visible' },
         bgcolor: 'background.default',
@@ -241,7 +242,8 @@ function Boards() {
 
   return (
     <Box sx={{
-      minHeight: '100%',
+      minHeight: '100vh',
+      '@supports (height: 100dvh)': { minHeight: '100dvh' },
       height: { xs: boards?.length <= 4 ? '100%' : 'auto', sm: 'auto' },
       overflow: { xs: boards?.length <= 4 ? 'hidden' : 'visible', sm: 'visible' },
       bgcolor: 'background.default',

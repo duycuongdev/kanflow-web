@@ -47,7 +47,20 @@ function ResetPassword() {
   }
 
   return (
-    <Box sx={{ minHeight: '100%', '@supports (height: 100dvh)': { minHeight: '100dvh' }, display: 'flex', alignItems: 'center', justifyContent: 'center', p: 2, pt: 'calc(16px + env(safe-area-inset-top, 0px))', pb: 'calc(16px + env(safe-area-inset-bottom, 0px))' }}>
+    <Box sx={{
+      minHeight: '100vh',
+      '@supports (height: 100dvh)': { minHeight: '100dvh' },
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      p: 2,
+      pt: 'calc(16px + env(safe-area-inset-top, 0px))',
+      pb: 'calc(16px + env(safe-area-inset-bottom, 0px))',
+      background: (theme) => theme.palette.mode === 'dark'
+        ? 'linear-gradient(135deg, #030712 0%, #0b1329 45%, #172554 100%)'
+        : 'linear-gradient(135deg, #0747a6 0%, #0052cc 50%, #0c66e4 100%)',
+      transition: 'background 0.3s ease'
+    }}>
       <CardEntrance delay={0.1}>
         <MuiCard sx={{
           width: '100%',
