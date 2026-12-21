@@ -15,6 +15,7 @@ import KanflowIcon from '~/components/Icons/KanflowIcon'
 import ModeSelect from '~/components/ModeSelect/ModeSelect'
 import LanguageSelect from '~/components/LanguageSelect/LanguageSelect'
 import { useTranslation } from 'react-i18next'
+import AmbientBackdrop3D from '~/components/AmbientBackdrop3D/AmbientBackdrop3D'
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
 import WatchLaterOutlinedIcon from '@mui/icons-material/WatchLaterOutlined'
 import AttachFileIcon from '@mui/icons-material/AttachFile'
@@ -46,6 +47,7 @@ function Auth() {
       transition: 'background 0.3s ease'
     }}>
       {/* Background ambient lighting glows */}
+      <AmbientBackdrop3D mode="auth" />
       <Box sx={{
         position: 'absolute',
         top: '-10%',

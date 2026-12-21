@@ -16,6 +16,7 @@ import KanflowIcon from '~/components/Icons/KanflowIcon'
 import ModeSelect from '~/components/ModeSelect/ModeSelect'
 import LanguageSelect from '~/components/LanguageSelect/LanguageSelect'
 import { useTranslation } from 'react-i18next'
+import AmbientBackdrop3D from '~/components/AmbientBackdrop3D/AmbientBackdrop3D'
 import { selectCurrentUser } from '~/redux/user/userSlice'
 
 // Material UI Icons
@@ -177,7 +178,9 @@ function Home() {
         borderBottom: '1px solid',
         borderColor: 'divider'
       }}>
-        <Container maxWidth="lg">
+        {/* Mạng lưới node 3D tương tác chuột */}
+        <AmbientBackdrop3D mode="home" />
+        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
           <Box sx={{ textAlign: 'center', maxWidth: 840, mx: 'auto', mb: { xs: 5, md: 8 } }}>
             <Chip
               label={t('home.badge')}

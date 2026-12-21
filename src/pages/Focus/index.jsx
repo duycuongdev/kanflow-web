@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
+import AmbientBackdrop3D from '~/components/AmbientBackdrop3D/AmbientBackdrop3D'
 import { motion, AnimatePresence } from 'framer-motion'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
@@ -1225,6 +1226,8 @@ function FocusFullscreen({
         p: 2,
         py: { xs: 2.5, sm: 3.5 }
       }}>
+        {/* Nền hạt sáng 3D nhẹ nhàng */}
+        <AmbientBackdrop3D mode='focus' />
         {/* Chip vòng lặp */}
         {plan.active && (
           <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', justifyContent: 'center', px: 2 }}>
