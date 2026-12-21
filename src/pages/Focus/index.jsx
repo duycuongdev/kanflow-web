@@ -1306,10 +1306,10 @@ function FocusFullscreen({
             >
               <Box sx={{
                 position: 'relative',
-                width: 'min(72vmin, 420px)',
+                width: 'min(72vmin, 440px)',
                 aspectRatio: '1/1'
               }}>
-                <svg viewBox='0 0 200 200' style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)' }}>
+                <svg viewBox='-16 -16 232 232' style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)', overflow: 'visible' }}>
                   <circle
                     cx='100' cy='100' r={ringRadius}
                     fill='none' stroke='rgba(255,255,255,0.10)' strokeWidth={ringStroke}
@@ -1886,7 +1886,7 @@ export default function Focus() {
 
             {/* Vòng tròn đếm ngược */}
             <Box sx={{ position: 'relative', width: 220, height: 220, my: 1.5 }}>
-              <svg viewBox='0 0 200 200' style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)' }}>
+              <svg viewBox='0 0 200 200' style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)', overflow: 'visible' }}>
                 <circle
                   cx='100' cy='100' r={ringRadius}
                   fill='none'
