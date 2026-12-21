@@ -1220,7 +1220,7 @@ function FocusFullscreen({
           : 'radial-gradient(circle at 50% 25%, #1e3a8a 0%, #0b1220 60%)',
         display: 'flex', flexDirection: 'column',
         alignItems: 'center', justifyContent: 'center',
-        gap: hasChecklists ? 1 : 2,
+        gap: 2,
         overflowY: 'auto',
         p: 2,
         py: { xs: 2.5, sm: 3.5 }
@@ -1306,7 +1306,7 @@ function FocusFullscreen({
             >
               <Box sx={{
                 position: 'relative',
-                width: hasChecklists ? 'min(36vmin, 220px)' : 'min(72vmin, 440px)',
+                width: 'min(72vmin, 420px)',
                 aspectRatio: '1/1'
               }}>
                 <svg viewBox='0 0 200 200' style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)' }}>
@@ -1329,7 +1329,7 @@ function FocusFullscreen({
                   alignItems: 'center', justifyContent: 'center', gap: 0.5
                 }}>
                   <Typography sx={{
-                    fontSize: hasChecklists ? 'clamp(36px, 7.5vmin, 62px)' : 'clamp(56px, 11vmin, 120px)',
+                    fontSize: 'clamp(56px, 11vmin, 112px)',
                     fontWeight: 800, letterSpacing: 2,
                     color: '#fff', textShadow: '0 4px 30px rgba(0,0,0,0.35)', lineHeight: 1
                   }}>
@@ -1342,49 +1342,8 @@ function FocusFullscreen({
               </Box>
             </motion.div>
 
-            {/* Danh sách việc cần làm (Checklists) của thẻ ngay trong chế độ toàn màn hình */}
-            {hasChecklists && (
-              <Box sx={{
-                width: 'min(92vw, 440px)',
-                zIndex: 2
-              }}>
-                <CardChecklistPanel
-                  checklists={cardChecklists}
-                  onToggleItemDone={onToggleChecklistItem}
-                  isGlassmorphic
-                  collapsible
-                  defaultExpanded
-                  maxHeight={140}
-                  renderFooter={focusTask?.cardId && onCompleteActiveCard ? (
-                    <Button
-                      variant='contained'
-                      size='small'
-                      startIcon={<CheckCircleRoundedIcon sx={{ fontSize: 18 }} />}
-                      onClick={onCompleteActiveCard}
-                      sx={{
-                        bgcolor: '#00875a',
-                        color: '#fff',
-                        fontWeight: 700,
-                        fontSize: '0.82rem',
-                        textTransform: 'none',
-                        borderRadius: '5px',
-                        px: 2.5,
-                        py: 0.5,
-                        boxShadow: '0 4px 14px rgba(0,135,90,0.4)',
-                        '&:hover': { bgcolor: '#006644' }
-                      }}
-                    >
-                      {taskQueue.length > 1 && taskQueue.filter(t => !t.isCompleted).length > 1
-                        ? t('focusPage.markDoneAndNext')
-                        : t('focusPage.completeCard')}
-                    </Button>
-                  ) : null}
-                />
-              </Box>
-            )}
-
             {/* Điều khiển: chỉ Pause/Resume + Stop - thoát toàn màn hình bằng Dừng */}
-            <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', mt: 1.5, zIndex: 3 }}>
+            <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', mt: 2, zIndex: 3 }}>
               {timerState.isRunning ? (
                 <Button
                   variant='outlined'
@@ -1431,8 +1390,8 @@ function FocusFullscreen({
             </Typography>
           </Box>
 
-          {/* Cột phải: Task đang tập trung & nút hoàn thành */}
-          <Box sx={{ flex: 1, width: '100%', pt: { md: 4 }, display: 'flex', flexDirection: 'column', alignItems: { xs: 'center', md: 'flex-start' }, gap: 1.25, order: { xs: 2, md: 3 } }}>
+          {/* Cột phải: Task đang tập trung, Checklist & nút hoàn thành */}
+          <Box sx={{ flex: 1, width: '100%', pt: { md: 4 }, display: 'flex', flexDirection: 'column', alignItems: { xs: 'center', md: 'flex-start' }, gap: 1.5, order: { xs: 2, md: 3 } }}>
             {focusTask?.title && (
               <Chip
                 label={`🎯 ${taskQueue.length > 1 ? `[${(taskQueue.findIndex(t => t.cardId === focusTask.cardId) + 1) || 1}/${taskQueue.length}] ` : ''}${t('focusTimer.focusingOn')}: ${focusTask.title}`}
@@ -1444,25 +1403,63 @@ function FocusFullscreen({
                 }}
               />
             )}
-            {focusTask?.cardId && onCompleteActiveCard && (
-              <Button
-                size='small'
-                variant='outlined'
-                startIcon={<CheckCircleRoundedIcon sx={{ fontSize: 16 }} />}
-                onClick={onCompleteActiveCard}
-                sx={{
-                  textTransform: 'none',
-                  fontWeight: 600,
-                  fontSize: '0.82rem',
-                  borderRadius: '5px',
-                  color: '#4ade80',
-                  borderColor: 'rgba(74, 222, 128, 0.45)',
-                  bgcolor: 'rgba(74, 222, 128, 0.08)',
-                  '&:hover': { bgcolor: 'rgba(74, 222, 128, 0.16)', borderColor: '#4ade80' }
-                }}
-              >
-                {t('focusPage.completeCard', 'Hoàn thành thẻ')}
-              </Button>
+
+            {hasChecklists ? (
+              <Box sx={{ width: 'min(92vw, 380px)', maxWidth: '100%', zIndex: 2 }}>
+                <CardChecklistPanel
+                  checklists={cardChecklists}
+                  onToggleItemDone={onToggleChecklistItem}
+                  isGlassmorphic
+                  collapsible
+                  defaultExpanded
+                  maxHeight={240}
+                  renderFooter={focusTask?.cardId && onCompleteActiveCard ? (
+                    <Button
+                      variant='contained'
+                      size='small'
+                      startIcon={<CheckCircleRoundedIcon sx={{ fontSize: 18 }} />}
+                      onClick={onCompleteActiveCard}
+                      sx={{
+                        bgcolor: '#00875a',
+                        color: '#fff',
+                        fontWeight: 700,
+                        fontSize: '0.82rem',
+                        textTransform: 'none',
+                        borderRadius: '5px',
+                        px: 2.5,
+                        py: 0.5,
+                        boxShadow: '0 4px 14px rgba(0,135,90,0.4)',
+                        '&:hover': { bgcolor: '#006644' }
+                      }}
+                    >
+                      {taskQueue.length > 1 && taskQueue.filter(t => !t.isCompleted).length > 1
+                        ? t('focusPage.markDoneAndNext')
+                        : t('focusPage.completeCard')}
+                    </Button>
+                  ) : null}
+                />
+              </Box>
+            ) : (
+              focusTask?.cardId && onCompleteActiveCard && (
+                <Button
+                  size='small'
+                  variant='outlined'
+                  startIcon={<CheckCircleRoundedIcon sx={{ fontSize: 16 }} />}
+                  onClick={onCompleteActiveCard}
+                  sx={{
+                    textTransform: 'none',
+                    fontWeight: 600,
+                    fontSize: '0.82rem',
+                    borderRadius: '5px',
+                    color: '#4ade80',
+                    borderColor: 'rgba(74, 222, 128, 0.45)',
+                    bgcolor: 'rgba(74, 222, 128, 0.08)',
+                    '&:hover': { bgcolor: 'rgba(74, 222, 128, 0.16)', borderColor: '#4ade80' }
+                  }}
+                >
+                  {t('focusPage.completeCard', 'Hoàn thành thẻ')}
+                </Button>
+              )
             )}
           </Box>
         </Box>
