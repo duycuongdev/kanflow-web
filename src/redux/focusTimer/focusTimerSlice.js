@@ -290,6 +290,25 @@ const timerSlice = createSlice({
       }
     },
 
+    // Xóa toàn bộ thẻ thuộc 1 board (khi board bị xóa vĩnh viễn hoặc không còn tồn tại)
+    removeBoardFromQueue: (state, action) => {
+      const boardId = action.payload
+      if (!boardId || !Array.isArray(state.taskQueue)) return
+      state.taskQueue = state.taskQueue.filter((c) => c.boardId !== boardId)
+      if (state.task?.boardId === boardId) {
+        const next = state.taskQueue.find((c) => !c.isCompleted)
+        state.task = next
+          ? {
+            cardId: next.cardId,
+            boardId: next.boardId,
+            title: next.cardTitle,
+            cardTitle: next.cardTitle,
+            boardTitle: next.boardTitle
+          }
+          : null
+      }
+    },
+
     // Đánh dấu hoàn thành thẻ hiện tại và tự động chuyển thẻ tiếp theo
     completeCurrentCardAndNext: (state) => {
       const currentCardId = state.task?.cardId
@@ -521,6 +540,7 @@ export const {
   setFocusPlan,
   addCardToQueue,
   removeCardFromQueue,
+  removeBoardFromQueue,
   completeCurrentCardAndNext,
   selectCardFromQueue,
   clearTaskQueue

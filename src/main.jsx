@@ -28,16 +28,7 @@ import { MotionConfig } from 'framer-motion'
 import ErrorBoundary from '~/components/ErrorBoundary/ErrorBoundary'
 injectStore(store)
 
-// PWA: kiểm tra service worker mới khi người dùng quay lại app.
-// iOS PWA khôi phục nguyên trạng webview khi mở lại (không có navigation) nên trình duyệt
-// không tự check update - phải chủ động gọi registration.update() rồi để plugin auto-reload.
-const checkSWUpdate = () => navigator.serviceWorker?.getRegistration().then((reg) => reg?.update()).catch(() => {})
-window.addEventListener('focus', checkSWUpdate)
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') checkSWUpdate()
-})
-
-// SW chỉ tồn tại ở bản build (vite.config.js emit sw.js); dev không cache để tránh giữ mã cũ
+// Đăng ký Service Worker chuẩn PWA (chỉ bản build; dev không cache để tránh giữ mã cũ)
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {})
@@ -60,11 +51,11 @@ ReactDOM.createRoot(document.getElementById('root')).render(
               <GlobalStyles styles={(muiTheme) => ({
                 a: { textDecoration: 'none' },
                 html: {
-                  backgroundColor: `${muiTheme.palette.mode === 'dark' ? '#0f172a' : '#0052cc'} !important`,
+                  backgroundColor: muiTheme.palette.background.default,
                   minHeight: '100%'
                 },
                 body: {
-                  backgroundColor: `${muiTheme.palette.mode === 'dark' ? '#0f172a' : '#0052cc'} !important`,
+                  backgroundColor: muiTheme.palette.background.default,
                   minHeight: '100%',
                   overscrollBehaviorY: 'none'
                 },
@@ -160,7 +151,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
               <ToastContainer
                 position='top-center'
                 autoClose={2800}
-                limit={2}
+                limit={1}
                 hideProgressBar
                 newestOnTop
                 closeOnClick

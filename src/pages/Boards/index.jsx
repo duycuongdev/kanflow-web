@@ -23,6 +23,8 @@ import CardContent from '@mui/material/CardContent'
 import Pagination from '@mui/material/Pagination'
 import PaginationItem from '@mui/material/PaginationItem'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useDispatch } from 'react-redux'
+import { removeBoardFromQueue } from '~/redux/focusTimer/focusTimerSlice'
 import { motion } from 'framer-motion'
 import { CreateBoardModal } from './create'
 import ImportBoardModal from './ImportBoardModal'
@@ -148,6 +150,7 @@ function ImportBoardTile({ onClick }) {
 function Boards() {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const dispatch = useDispatch()
   const confirm = useConfirm()
   // Số lượng bản ghi boards hiển thị tối đa trên 1 page tùy dự án (thường sẽ là 12 cái)
   const [boards, setBoards] = useState(null)
@@ -209,6 +212,7 @@ function Boards() {
     }).then(async () => {
       try {
         await deleteBoardDetailsAPI(b._id)
+        dispatch(removeBoardFromQueue(b._id))
         toast.success(t('boards.permanentlyDeleted'))
         fetchBoardsAPI(location.search).then(updateStateData).catch(() => {})
       } catch (error) {

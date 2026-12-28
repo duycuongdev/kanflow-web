@@ -20,7 +20,6 @@ import ToggleButton from '@mui/material/ToggleButton'
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
 import LinearProgress from '@mui/material/LinearProgress'
 import Divider from '@mui/material/Divider'
-import Avatar from '@mui/material/Avatar'
 import Slider from '@mui/material/Slider'
 import { useTheme } from '@mui/material/styles'
 import dayjs from 'dayjs'
@@ -63,7 +62,6 @@ import { updateCurrentActiveCard } from '~/redux/activeCard/activeCardSlice'
 import {
   TIMER_MODES,
   formatCountdown,
-  formatDurationShort,
   selectFocusTimerState,
   selectFocusPlan,
   selectFocusTask,
@@ -77,6 +75,7 @@ import {
   selectFocusQueue,
   addCardToQueue,
   removeCardFromQueue,
+  removeBoardFromQueue,
   completeCurrentCardAndNext,
   toggleQueueCardCompleted,
   selectCardFromQueue,
@@ -95,7 +94,7 @@ import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded'
 import Checkbox from '@mui/material/Checkbox'
 import EditRoundedIcon from '@mui/icons-material/EditRounded'
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded'
-import { fetchBoardsAPI, fetchBoardDetailsAPI, getFocusStatsAPI, getFocusLeaderboardAPI, updateCardDetailsAPI } from '~/apis'
+import { fetchBoardsAPI, fetchBoardDetailsAPI, updateCardDetailsAPI } from '~/apis'
 import { mapOrder } from '~/utils/sorts'
 
 // Cache danh sách boards ở tầng module để tránh fetch lại mỗi lần component TaskCascade mount
@@ -1172,7 +1171,6 @@ function FocusQueueSection({
   )
 }
 
-const RANK_MEDALS = { 1: '🥇', 2: '🥈', 3: '🥉' }
 
 /**
  * Chế độ TOÀN MÀN HÌNH: hiện khi timer đang chạy / đang nghỉ / tạm dừng giữa chừng.
@@ -1487,7 +1485,8 @@ export default function Focus() {
   // Quản lý dữ liệu Thẻ đang được chọn (để hiển thị và tương tác Checklist cả trong và ngoài Fullscreen)
   const [activeCardData, setActiveCardData] = useState(null)
 
-  // Tự động tải dữ liệu thẻ khi focusTask có cardId & boardId (ví dụ khi từ ActiveCard nhảy sang hoặc hydrate lại)
+  // Tự động tải dữ liệu thẻ khi focusTask có cardId & boardId
+  // Nếu bảng/thẻ đã bị xóa (404 hoặc không còn trong DB), tự động dọn khỏi hàng đợi
   useEffect(() => {
     if (!focusTask?.cardId || !focusTask?.boardId) {
       if (!focusTask?.cardId) setActiveCardData(null)
@@ -1502,12 +1501,47 @@ export default function Focus() {
         const card = (boardDetails?.columns || []).flatMap((col) => col.cards || []).find((c) => c._id === focusTask.cardId)
         if (card) {
           setActiveCardData(card)
+        } else {
+          dispatch(removeCardFromQueue(focusTask.cardId))
+          setActiveCardData(null)
         }
       })
-      .catch(() => {})
+      .catch((error) => {
+        if (!isMounted) return
+        const status = error?.response?.status
+        if (status === 404 || status === 403 || status === 410) {
+          dispatch(removeBoardFromQueue(focusTask.boardId))
+          setActiveCardData(null)
+        }
+      })
 
     return () => { isMounted = false }
-  }, [focusTask?.cardId, focusTask?.boardId, activeCardData?._id])
+  }, [focusTask?.cardId, focusTask?.boardId, activeCardData?._id, dispatch])
+
+  // Tự động dọn các thẻ trong queue thuộc bảng đã bị xóa khi vào trang Focus
+  useEffect(() => {
+    if (!currentUser || taskQueue.length === 0) return
+    const uniqueBoardIds = [...new Set(taskQueue.map((item) => item.boardId).filter(Boolean))]
+    if (uniqueBoardIds.length === 0) return
+
+    let isMounted = true
+    Promise.allSettled(uniqueBoardIds.map((bId) => fetchBoardDetailsAPI(bId))).then((results) => {
+      if (!isMounted) return
+      results.forEach((res, idx) => {
+        const bId = uniqueBoardIds[idx]
+        if (res.status === 'rejected') {
+          const status = res.reason?.response?.status
+          if (status === 404 || status === 403 || status === 410) {
+            dispatch(removeBoardFromQueue(bId))
+          }
+        }
+      })
+    })
+
+    return () => { isMounted = false }
+    // Chỉ kiểm tra khi mount / đổi user / số lượng thẻ trong queue đổi
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser?._id, taskQueue.length])
 
   const [soundPlaying, setSoundPlaying] = useState(false)
   const audioRef = useRef(null)
@@ -1529,22 +1563,24 @@ export default function Focus() {
   }, [plan.active])
 
   const playTrackAt = (nextIndex) => {
-    setTrackIndex(nextIndex)
+    const wrapped = (nextIndex + FOCUS_TRACKS.length) % FOCUS_TRACKS.length
+    setTrackIndex(wrapped)
     setSoundPlaying(true)
-    setTimeout(() => {
-      if (audioRef.current) {
-        audioRef.current.load()
-        audioRef.current.play().catch(() => setSoundPlaying(false))
-      }
-    }, 50)
+    const audio = audioRef.current
+    if (audio) {
+      audio.src = FOCUS_TRACKS[wrapped].src
+      audio.currentTime = 0
+      audio.volume = audioVolume
+      audio.play().catch(() => setSoundPlaying(false))
+    }
   }
 
   const handlePrevTrack = () => {
-    playTrackAt((trackIndex - 1 + FOCUS_TRACKS.length) % FOCUS_TRACKS.length)
+    playTrackAt(trackIndex - 1)
   }
 
   const handleNextTrack = () => {
-    playTrackAt((trackIndex + 1) % FOCUS_TRACKS.length)
+    playTrackAt(trackIndex + 1)
   }
 
   const handleToggleSound = () => {
@@ -1742,41 +1778,6 @@ export default function Focus() {
   // Phiên đang diễn ra (đang chạy / nghỉ trong chuỗi / tạm dừng giữa chừng) -> toàn màn hình
   const sessionActive = timerState.isRunning || plan.active || remainingMs !== timerState.durationMs
 
-  // ==================== Insights (stats + leaderboard preview) ====================
-  const [stats, setStats] = useState(null)
-  const [leaderboardPeriod, setLeaderboardPeriod] = useState('week')
-  const [leaderboard, setLeaderboard] = useState(null)
-  const [mobileTab, setMobileTab] = useState('focus')
-
-  const loadInsights = useCallback(async () => {
-    if (!currentUser) return
-    try {
-      const nowDayjs = dayjs()
-      const ranges = {
-        day: [nowDayjs.startOf('day').valueOf(), nowDayjs.endOf('day').valueOf() + 1],
-        week: [nowDayjs.startOf('week').valueOf(), nowDayjs.endOf('week').valueOf() + 1],
-        month: [nowDayjs.startOf('month').valueOf(), nowDayjs.endOf('month').valueOf() + 1]
-      }
-      const [day, week, month] = await Promise.all([
-        getFocusStatsAPI(ranges.day[0], ranges.day[1]),
-        getFocusStatsAPI(ranges.week[0], ranges.week[1]),
-        getFocusStatsAPI(ranges.month[0], ranges.month[1])
-      ])
-      setStats({ day, week, month })
-
-      const [from, to] = leaderboardPeriod === 'month'
-        ? [nowDayjs.startOf('month').valueOf(), nowDayjs.endOf('month').valueOf() + 1]
-        : [nowDayjs.startOf('week').valueOf(), nowDayjs.endOf('week').valueOf() + 1]
-      setLeaderboard(await getFocusLeaderboardAPI(from, to, 1))
-    } catch {
-      // im lặng
-    }
-  }, [currentUser, leaderboardPeriod])
-
-  useEffect(() => {
-    loadInsights()
-  }, [loadInsights, timerState.pomodoroCount])
-
   const modeConfig = TIMER_MODES[timerState.mode]
   const isBreak = timerState.mode !== 'focus'
   const phaseLabel = plan.active
@@ -1799,20 +1800,6 @@ export default function Focus() {
     dispatch(stopFocusSession())
   }
 
-  const renderStatRow = (label, data) => (
-    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', py: 0.75 }}>
-      <Typography variant='body2' sx={{ color: 'text.secondary' }}>{label}</Typography>
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-        <Typography sx={{ fontWeight: 700, fontSize: '0.95rem' }}>
-          {stats ? formatDurationShort(data?.totalMs || 0) : '—'}
-        </Typography>
-        <Typography variant='caption' sx={{ color: 'text.secondary' }}>
-          {stats ? `· ${data?.sessionCount || 0} ${t('focusTimer.sessionsUnit')}` : ''}
-        </Typography>
-      </Box>
-    </Box>
-  )
-
   return (
     <Box sx={{
       minHeight: '100vh',
@@ -1825,40 +1812,11 @@ export default function Focus() {
       <AppBar />
 
       <Container maxWidth='xl' sx={{ pt: 2 }}>
-        {/* Mobile tab switcher: Tập trung | Thống kê & Xếp hạng */}
-        <Box sx={{ display: { xs: 'block', md: 'none' }, mb: 2 }}>
-          <ToggleButtonGroup
-            fullWidth
-            exclusive
-            size='small'
-            value={mobileTab}
-            onChange={(e, v) => v && setMobileTab(v)}
-            sx={{
-              bgcolor: 'background.paper',
-              borderRadius: '5px',
-              '& .MuiToggleButtonGroup-grouped': {
-                borderRadius: '5px !important',
-                textTransform: 'none',
-                fontWeight: 600,
-                py: 0.75,
-                '&.Mui-selected': {
-                  bgcolor: 'rgba(0, 82, 204, 0.12)',
-                  color: '#0052cc',
-                  '&:hover': { bgcolor: 'rgba(0, 82, 204, 0.18)' }
-                }
-              }
-            }}
-          >
-            <ToggleButton value='focus'>{t('focusPage.titleMobile', 'Tập trung')}</ToggleButton>
-            <ToggleButton value='stats'>{t('focusPage.statsTab', 'Thống kê & Xếp hạng')}</ToggleButton>
-          </ToggleButtonGroup>
-        </Box>
-
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 2.5, alignItems: 'flex-start' }}>
-          {/* CỘT TRÁI (380px - 400px): Đồng hồ Pomodoro, Nút Start, Cấu hình chuỗi lặp & Thống kê cá nhân */}
+          {/* CỘT TRÁI (380px - 400px): Đồng hồ Pomodoro, Nút Start, Cấu hình chuỗi lặp & nút Ranking */}
           <Paper elevation={0} sx={{
             flexShrink: 0, width: { xs: '100%', md: 400 },
-            display: { xs: mobileTab === 'focus' ? 'flex' : 'none', md: 'flex' }, flexDirection: 'column', alignItems: 'center',
+            display: 'flex', flexDirection: 'column', alignItems: 'center',
             p: { xs: 2.5, md: 3 }, borderRadius: '5px',
             border: '1px solid', borderColor: 'divider',
             bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#101828' : '#fff',
@@ -1992,18 +1950,6 @@ export default function Focus() {
             </Box>
 
             {/* Tổng focus hôm nay */}
-            {stats && (
-              <Chip
-                label={`${t('focusPage.todayFocus')}: ${formatDurationShort(stats.day?.totalMs || 0)}`}
-                sx={{
-                  mt: 2,
-                  fontWeight: 700,
-                  bgcolor: 'rgba(0,82,204,0.10)',
-                  color: '#0052cc'
-                }}
-              />
-            )}
-
             <Divider sx={{ my: 2.5, alignSelf: 'stretch' }} />
 
             {/* Cấu hình chuỗi lặp (Repeat plan) */}
@@ -2074,49 +2020,39 @@ export default function Focus() {
               </Box>
             </Box>
 
-            <Divider sx={{ my: 2.5, alignSelf: 'stretch', display: { xs: 'none', md: 'block' } }} />
+            <Divider sx={{ my: 2, alignSelf: 'stretch' }} />
 
-            {/* Thống kê cá nhân (Your stats) trong cột trái (desktop) */}
-            <Box sx={{ alignSelf: 'stretch', width: '100%', display: { xs: 'none', md: 'block' } }}>
-              <Typography sx={{ fontWeight: 700, mb: 1 }}>
-                {t('focusTimer.myStats')}
-              </Typography>
-              <Box sx={{ px: 0.5 }}>
-                {renderStatRow(t('focusTimer.period.today'), stats?.day)}
-                <Divider />
-                {renderStatRow(t('focusTimer.period.thisWeek'), stats?.week)}
-                <Divider />
-                {renderStatRow(t('focusTimer.period.thisMonth'), stats?.month)}
-              </Box>
-            </Box>
+            {/* Nút mở trang Ranking */}
+            <Button
+              fullWidth
+              variant='outlined'
+              startIcon={<EmojiEventsRoundedIcon sx={{ color: '#f59e0b' }} />}
+              endIcon={<ArrowForwardRoundedIcon />}
+              onClick={() => navigate('/focus/leaderboard')}
+              sx={{
+                justifyContent: 'space-between',
+                px: 2,
+                py: 1.2,
+                borderRadius: '5px',
+                textTransform: 'none',
+                fontWeight: 700,
+                borderColor: 'divider',
+                color: 'text.primary',
+                '& .MuiButton-startIcon': { mr: 1 },
+                '&:hover': {
+                  borderColor: '#f59e0b',
+                  bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? 'rgba(245, 158, 11, 0.1)' : 'rgba(245, 158, 11, 0.06)'
+                }
+              }}
+            >
+              {t('focusTimer.leaderboard', 'Ranking')}
+            </Button>
           </Paper>
 
-          {/* CỘT PHẢI (flex: 1): Không gian làm việc Focus Queue + Bảng xếp hạng */}
+          {/* CỘT PHẢI (flex: 1): Không gian làm việc Focus Queue */}
           <Box sx={{ flex: 1, width: '100%', display: 'flex', flexDirection: 'column', gap: 2.5 }}>
-            {/* Thống kê cá nhân riêng cho mobile khi chọn tab Thống kê */}
-            {mobileTab === 'stats' && (
-              <Paper elevation={0} sx={{
-                display: { xs: 'block', md: 'none' },
-                p: 2.5, borderRadius: '5px',
-                border: '1px solid', borderColor: 'divider',
-                bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#101828' : '#fff'
-              }}>
-                <Typography sx={{ fontWeight: 700, mb: 1 }}>
-                  {t('focusTimer.myStats')}
-                </Typography>
-                <Box sx={{ px: 0.5 }}>
-                  {renderStatRow(t('focusTimer.period.today'), stats?.day)}
-                  <Divider />
-                  {renderStatRow(t('focusTimer.period.thisWeek'), stats?.week)}
-                  <Divider />
-                  {renderStatRow(t('focusTimer.period.thisMonth'), stats?.month)}
-                </Box>
-              </Paper>
-            )}
-
             {/* CARD 1: HÀNG ĐỢI TẬP TRUNG (FOCUS QUEUE) & ACTIVE CARD WORKSPACE */}
             <Paper elevation={0} sx={{
-              display: { xs: mobileTab === 'focus' ? 'block' : 'none', md: 'block' },
               p: { xs: 2.5, md: 3 }, borderRadius: '5px',
               border: '1px solid', borderColor: 'divider',
               bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#101828' : '#fff',
@@ -2135,115 +2071,6 @@ export default function Focus() {
                   dispatch(addCardToQueue(cardInfo))
                 }}
               />
-            </Paper>
-
-            {/* CARD 2: BẢNG XẾP HẠNG (LEADERBOARD) */}
-            <Paper elevation={0} sx={{
-              display: { xs: mobileTab === 'stats' ? 'block' : 'none', md: 'block' },
-              p: { xs: 2, md: 2.5 }, borderRadius: '5px',
-              border: '1px solid', borderColor: 'divider',
-              bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#101828' : '#fff',
-              boxShadow: '0 4px 18px rgba(0, 82, 204, 0.07)'
-            }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
-                  <EmojiEventsRoundedIcon sx={{ fontSize: 22, color: '#ffab00' }} />
-                  <Typography sx={{ fontWeight: 700, fontSize: '1rem' }}>
-                    {t('focusTimer.leaderboard')}
-                  </Typography>
-                </Box>
-                <Box sx={{ display: 'flex', gap: 0.75 }}>
-                  {['week', 'month'].map((period) => (
-                    <Chip
-                      key={period}
-                      label={t(`focusTimer.period.${period === 'week' ? 'thisWeekShort' : 'thisMonthShort'}`)}
-                      size='small'
-                      onClick={() => setLeaderboardPeriod(period)}
-                      sx={{
-                        fontWeight: 600,
-                        ...(leaderboardPeriod === period
-                          ? { bgcolor: '#0052cc', color: '#fff' }
-                          : { bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#1e293b' : '#f1f3f5' })
-                      }}
-                    />
-                  ))}
-                </Box>
-              </Box>
-
-              <Paper variant='outlined' sx={{ overflow: 'hidden', bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#0b1220' : '#fafbfc' }}>
-                {(leaderboard?.top || []).length === 0 && (
-                  <Typography sx={{ px: 1.5, py: 2.5, color: 'text.secondary', textAlign: 'center', fontSize: '0.85rem' }}>
-                    {t('focusTimer.leaderboardEmpty')}
-                  </Typography>
-                )}
-                {(leaderboard?.top || []).slice(0, 3).map((row, idx, arr) => {
-                  const isMe = row.userId === currentUser._id
-                  return (
-                    <Box
-                      key={row.userId}
-                      sx={{
-                        display: 'flex', alignItems: 'center', gap: 1.25, px: 1.5, py: 1,
-                        borderBottom: idx < arr.length - 1 ? '1px solid' : 'none',
-                        borderColor: 'divider',
-                        ...(isMe ? { bgcolor: 'rgba(0, 82, 204, 0.10)' } : {})
-                      }}
-                    >
-                      <Typography sx={{ width: 26, textAlign: 'center', fontWeight: 700, fontSize: '0.95rem', flexShrink: 0 }}>
-                        {RANK_MEDALS[row.rank] || row.rank}
-                      </Typography>
-                      <Avatar
-                        src={row.avatar || undefined}
-                        alt={row.displayName}
-                        sx={{ width: 32, height: 32, fontSize: '0.85rem', fontWeight: 700, bgcolor: '#0052cc', flexShrink: 0 }}
-                      >
-                        {row.displayName?.charAt(0)?.toUpperCase()}
-                      </Avatar>
-                      <Typography noWrap sx={{ flex: 1, minWidth: 0, fontSize: '0.9rem', fontWeight: isMe ? 700 : 500 }}>
-                        {row.displayName}{isMe ? ` (${t('focusTimer.you')})` : ''}
-                      </Typography>
-                      <Typography sx={{ fontWeight: 700, fontSize: '0.85rem', color: '#0052cc', flexShrink: 0 }}>
-                        {formatDurationShort(row.totalMs)}
-                      </Typography>
-                    </Box>
-                  )
-                })}
-
-                {leaderboard?.me && leaderboard.me.rank > 3 && (
-                  <>
-                    <Divider />
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, px: 1.5, py: 1, bgcolor: 'rgba(0, 82, 204, 0.10)' }}>
-                      <Typography sx={{ width: 26, textAlign: 'center', fontWeight: 700, fontSize: '0.95rem', flexShrink: 0 }}>
-                        {leaderboard.me.rank}
-                      </Typography>
-                      <Avatar
-                        src={leaderboard.me.avatar || undefined}
-                        alt={leaderboard.me.displayName}
-                        sx={{ width: 32, height: 32, fontSize: '0.85rem', fontWeight: 700, bgcolor: '#0052cc', flexShrink: 0 }}
-                      >
-                        {leaderboard.me.displayName?.charAt(0)?.toUpperCase()}
-                      </Avatar>
-                      <Typography noWrap sx={{ flex: 1, minWidth: 0, fontSize: '0.9rem', fontWeight: 700 }}>
-                        {leaderboard.me.displayName} ({t('focusTimer.you')})
-                      </Typography>
-                      <Typography sx={{ fontWeight: 700, fontSize: '0.85rem', color: '#0052cc', flexShrink: 0 }}>
-                        {formatDurationShort(leaderboard.me.totalMs)}
-                      </Typography>
-                    </Box>
-                  </>
-                )}
-              </Paper>
-
-              <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 1.25 }}>
-                <Button
-                  size='small'
-                  endIcon={<ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />}
-                  onClick={() => navigate('/focus/leaderboard')}
-                  sx={{ textTransform: 'none', fontWeight: 600, fontSize: '0.82rem' }}
-                >
-                  {t('common.viewAll', 'View all')}
-                  {leaderboard?.totalRankedUsers > 0 ? ` (${leaderboard.totalRankedUsers})` : ''}
-                </Button>
-              </Box>
             </Paper>
           </Box>
         </Box>

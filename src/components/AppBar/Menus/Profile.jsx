@@ -104,32 +104,47 @@ function Profile({ onOpenTour, onOpenShortcuts, openUpward = false, showPreferen
         anchorOrigin={openUpward ? { vertical: 'top', horizontal: 'right' } : { vertical: 'bottom', horizontal: 'right' }}
         transformOrigin={openUpward ? { vertical: 'bottom', horizontal: 'right' } : { vertical: 'top', horizontal: 'right' }}
         MenuListProps={{
-          'aria-labelledby': buttonId
+          'aria-labelledby': buttonId,
+          sx: { py: 0 }
+        }}
+        PaperProps={{
+          sx: {
+            overflow: 'hidden',
+            '& .MuiDivider-root': { my: 0 }
+          }
         }}
       >
-        <Link to='/settings/account' style={{ color: 'inherit' }}>
-          <MenuItem sx={{ '&:hover': { color: 'success.light' } }}>
-            <Avatar
-              sx={{ width: 28, height: 28, mr: 2 }}
-              alt={currentUser?.displayName || t('common.avatar')}
-              src={currentUser?.avatar}
-            /> {t('profileMenu.profile')}
-          </MenuItem>
-        </Link>
+        <MenuItem
+          component={Link}
+          to='/settings/account'
+          sx={{ py: 1.25, '&:hover': { color: 'success.light' } }}
+        >
+          <Avatar
+            sx={{ width: 28, height: 28, mr: 2 }}
+            alt={currentUser?.displayName || t('common.avatar')}
+            src={currentUser?.avatar}
+          /> {t('profileMenu.profile')}
+        </MenuItem>
         <Divider />
-        <MenuItem onClick={() => {
-          handleClose()
-          if (onOpenTour) onOpenTour()
-        }}>
+        <MenuItem
+          sx={{ py: 1.25 }}
+          onClick={() => {
+            handleClose()
+            if (onOpenTour) onOpenTour()
+          }}
+        >
           <ListItemIcon>
             <HelpOutlineIcon fontSize="small" sx={{ color: '#0052cc' }} />
           </ListItemIcon>
           {t('profileMenu.productTour')}
         </MenuItem>
-        <MenuItem onClick={() => {
-          handleClose()
-          if (onOpenShortcuts) onOpenShortcuts()
-        }}>
+        <MenuItem
+          sx={{ py: 1.25 }}
+          onClick={() => {
+            handleClose()
+            if (onOpenShortcuts) onOpenShortcuts()
+          }}
+        >
           <ListItemIcon>
             <KeyboardOutlinedIcon fontSize="small" sx={{ color: '#0ea5e9' }} />
           </ListItemIcon>
@@ -140,6 +155,7 @@ function Profile({ onOpenTour, onOpenShortcuts, openUpward = false, showPreferen
           <>
             <Divider />
             <MenuItem
+              sx={{ py: 1.25 }}
               onClick={(event) => { event.stopPropagation(); setThemeAnchor(event.currentTarget) }}
               aria-haspopup="menu"
               aria-expanded={themeAnchor ? 'true' : undefined}
@@ -151,6 +167,7 @@ function Profile({ onOpenTour, onOpenShortcuts, openUpward = false, showPreferen
               <ChevronRightIcon fontSize="small" sx={{ color: 'text.secondary' }} />
             </MenuItem>
             <MenuItem
+              sx={{ py: 1.25 }}
               onClick={(event) => { event.stopPropagation(); setLangAnchor(event.currentTarget) }}
               aria-haspopup="menu"
               aria-expanded={langAnchor ? 'true' : undefined}
@@ -165,6 +182,7 @@ function Profile({ onOpenTour, onOpenShortcuts, openUpward = false, showPreferen
         )}
         <Divider />
         <MenuItem onClick={handleLogout} sx={{
+          py: 1.25,
           '&:hover': {
             color: 'error.main',
             '& .icon-logout': { color: 'error.main' }
