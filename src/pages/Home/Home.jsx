@@ -16,6 +16,7 @@ import KanflowIcon from '~/components/Icons/KanflowIcon'
 import ModeSelect from '~/components/ModeSelect/ModeSelect'
 import LanguageSelect from '~/components/LanguageSelect/LanguageSelect'
 import { useTranslation } from 'react-i18next'
+import { motion } from 'framer-motion'
 import AmbientBackdrop3D from '~/components/AmbientBackdrop3D/AmbientBackdrop3D'
 import { selectCurrentUser } from '~/redux/user/userSlice'
 
@@ -52,7 +53,6 @@ function Home() {
     <Box sx={{
       minHeight: '100vh',
       '@supports (height: 100dvh)': { minHeight: '100dvh' },
-      pb: 'env(safe-area-inset-bottom, 0px)',
       bgcolor: (theme) => theme.palette.mode === 'dark' ? '#0b1120' : '#ffffff',
       color: (theme) => theme.palette.mode === 'dark' ? '#f1f5f9' : '#0f172a',
       transition: 'background-color 0.3s ease'
@@ -181,105 +181,111 @@ function Home() {
         {/* Mạng lưới node 3D tương tác chuột */}
         <AmbientBackdrop3D mode="home" />
         <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
-          <Box sx={{ textAlign: 'center', maxWidth: 840, mx: 'auto', mb: { xs: 5, md: 8 } }}>
-            <Chip
-              label={t('home.badge')}
-              color="primary"
-              variant="outlined"
-              sx={{
-                mb: 3,
-                fontWeight: 600,
-                fontSize: { xs: '0.75rem', sm: '0.85rem' },
-                borderRadius: '5px',
-                maxWidth: '100%',
-                height: 'auto',
-                py: { xs: 0.5, sm: 0.8 },
-                borderColor: 'primary.light',
-                bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(37, 99, 235, 0.1)' : 'rgba(0, 82, 204, 0.08)',
-                '& .MuiChip-label': {
-                  whiteSpace: 'normal',
-                  textAlign: 'center',
-                  px: { xs: 1, sm: 1.5 }
-                }
-              }}
-            />
-
-            <Typography
-              component="h1"
-              variant="h2"
-              sx={{
-                fontWeight: 700,
-                letterSpacing: { xs: '-0.02em', sm: '-0.025em' },
-                lineHeight: 1.18,
-                fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.75rem' },
-                mb: { xs: 2, sm: 2.5 }
-              }}
-            >
-              {t('home.heroTitle')}
-            </Typography>
-
-            <Typography
-              variant="body1"
-              sx={{
-                color: (theme) => theme.palette.mode === 'dark' ? '#94a3b8' : '#475569',
-                fontWeight: 400,
-                lineHeight: 1.6,
-                maxWidth: 640,
-                mx: 'auto',
-                mb: { xs: 3, sm: 4 },
-                fontSize: { xs: '0.9375rem', md: '1.0625rem' }
-              }}
-            >
-              {t('home.heroSubtitle')}
-            </Typography>
-
-            <Stack
-              direction={{ xs: 'column', sm: 'row' }}
-              spacing={2}
-              justifyContent="center"
-              alignItems="center"
-              sx={{ width: '100%' }}
-            >
-              <Button
-                component={Link}
-                to={currentUser ? '/boards' : '/register'}
-                variant="contained"
-                size="large"
-                endIcon={<ArrowForwardIcon />}
-                sx={{
-                  py: { xs: 1.4, sm: 1.6 },
-                  px: { xs: 3, sm: 4 },
-                  fontSize: { xs: '1rem', sm: '1.1rem' },
-                  fontWeight: 700,
-                  borderRadius: '5px',
-                  textTransform: 'none',
-                  width: { xs: '100%', sm: 'auto' },
-                  maxWidth: { xs: '320px', sm: 'none' },
-                  boxShadow: '0 1px 2px rgba(15, 23, 42, 0.08)'
-                }}
-              >
-                {currentUser ? t('home.goToBoards') : t('home.getTrelloFree')}
-              </Button>
-
-              <Button
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+          >
+            <Box sx={{ textAlign: 'center', maxWidth: 840, mx: 'auto', mb: { xs: 5, md: 8 } }}>
+              <Chip
+                label={t('home.badge')}
+                color="primary"
                 variant="outlined"
-                size="large"
-                onClick={scrollToFeatures}
                 sx={{
-                  py: { xs: 1.4, sm: 1.6 },
-                  px: { xs: 3, sm: 3.5 },
-                  fontSize: { xs: '1rem', sm: '1.1rem' },
+                  mb: 3,
                   fontWeight: 600,
+                  fontSize: { xs: '0.75rem', sm: '0.85rem' },
                   borderRadius: '5px',
-                  textTransform: 'none',
-                  width: { xs: '100%', sm: 'auto' },
-                  maxWidth: { xs: '320px', sm: 'none' }
+                  maxWidth: '100%',
+                  height: 'auto',
+                  py: { xs: 0.5, sm: 0.8 },
+                  borderColor: 'primary.light',
+                  bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(37, 99, 235, 0.1)' : 'rgba(0, 82, 204, 0.08)',
+                  '& .MuiChip-label': {
+                    whiteSpace: 'normal',
+                    textAlign: 'center',
+                    px: { xs: 1, sm: 1.5 }
+                  }
+                }}
+              />
+
+              <Typography
+                component="h1"
+                variant="h2"
+                sx={{
+                  fontWeight: 700,
+                  letterSpacing: { xs: '-0.02em', sm: '-0.025em' },
+                  lineHeight: 1.18,
+                  fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.75rem' },
+                  mb: { xs: 2, sm: 2.5 }
                 }}
               >
-                {t('home.exploreFeatures')}
-              </Button>
-            </Stack>
-          </Box>
+                {t('home.heroTitle')}
+              </Typography>
+
+              <Typography
+                variant="body1"
+                sx={{
+                  color: (theme) => theme.palette.mode === 'dark' ? '#94a3b8' : '#475569',
+                  fontWeight: 400,
+                  lineHeight: 1.6,
+                  maxWidth: 640,
+                  mx: 'auto',
+                  mb: { xs: 3, sm: 4 },
+                  fontSize: { xs: '0.9375rem', md: '1.0625rem' }
+                }}
+              >
+                {t('home.heroSubtitle')}
+              </Typography>
+
+              <Stack
+                direction={{ xs: 'column', sm: 'row' }}
+                spacing={2}
+                justifyContent="center"
+                alignItems="center"
+                sx={{ width: '100%' }}
+              >
+                <Button
+                  component={Link}
+                  to={currentUser ? '/boards' : '/register'}
+                  variant="contained"
+                  size="large"
+                  endIcon={<ArrowForwardIcon />}
+                  sx={{
+                    py: { xs: 1.4, sm: 1.6 },
+                    px: { xs: 3, sm: 4 },
+                    fontSize: { xs: '1rem', sm: '1.1rem' },
+                    fontWeight: 700,
+                    borderRadius: '5px',
+                    textTransform: 'none',
+                    width: { xs: '100%', sm: 'auto' },
+                    maxWidth: { xs: '320px', sm: 'none' },
+                    boxShadow: '0 1px 2px rgba(15, 23, 42, 0.08)'
+                  }}
+                >
+                  {currentUser ? t('home.goToBoards') : t('home.getTrelloFree')}
+                </Button>
+
+                <Button
+                  variant="outlined"
+                  size="large"
+                  onClick={scrollToFeatures}
+                  sx={{
+                    py: { xs: 1.4, sm: 1.6 },
+                    px: { xs: 3, sm: 3.5 },
+                    fontSize: { xs: '1rem', sm: '1.1rem' },
+                    fontWeight: 600,
+                    borderRadius: '5px',
+                    textTransform: 'none',
+                    width: { xs: '100%', sm: 'auto' },
+                    maxWidth: { xs: '320px', sm: 'none' }
+                  }}
+                >
+                  {t('home.exploreFeatures')}
+                </Button>
+              </Stack>
+            </Box>
+          </motion.div>
 
           {/* 3. Interactive-Style Kanban Mockup Preview */}
           <Box sx={{
@@ -950,41 +956,49 @@ function Home() {
         textAlign: 'center'
       }}>
         <Container maxWidth="md">
-          <Typography component="h2" variant="h3" fontWeight={700} letterSpacing="-0.02em" sx={{ mb: 1.5, fontSize: { xs: '1.5rem', md: '2.125rem' } }}>
-            {t('home.ctaTitle')}
-          </Typography>
-          <Typography variant="body1" sx={{ opacity: 0.9, fontWeight: 400, mb: 3.5, maxWidth: 560, mx: 'auto', fontSize: '0.95rem' }}>
-            {t('home.ctaSubtitle')}
-          </Typography>
-          <Button
-            component={Link}
-            to={currentUser ? '/boards' : '/register'}
-            variant="contained"
-            size="large"
-            endIcon={<ArrowForwardIcon />}
-            sx={{
-              bgcolor: 'white',
-              color: 'primary.main',
-              py: 1.5,
-              px: 3.5,
-              fontSize: '0.95rem',
-              fontWeight: 700,
-              borderRadius: '5px',
-              textTransform: 'none',
-              '&:hover': {
-                bgcolor: '#f8fafc',
-                boxShadow: '0 8px 24px rgba(0, 0, 0, 0.2)'
-              }
-            }}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
           >
-            {currentUser ? t('home.goToBoards') : t('home.getStartedFree')}
-          </Button>
+            <Typography component="h2" variant="h3" fontWeight={700} letterSpacing="-0.02em" sx={{ mb: 1.5, fontSize: { xs: '1.5rem', md: '2.125rem' } }}>
+              {t('home.ctaTitle')}
+            </Typography>
+            <Typography variant="body1" sx={{ opacity: 0.9, fontWeight: 400, mb: 3.5, maxWidth: 560, mx: 'auto', fontSize: '0.95rem' }}>
+              {t('home.ctaSubtitle')}
+            </Typography>
+            <Button
+              component={Link}
+              to={currentUser ? '/boards' : '/register'}
+              variant="contained"
+              size="large"
+              endIcon={<ArrowForwardIcon />}
+              sx={{
+                bgcolor: 'white',
+                color: 'primary.main',
+                py: 1.5,
+                px: 3.5,
+                fontSize: '0.95rem',
+                fontWeight: 700,
+                borderRadius: '5px',
+                textTransform: 'none',
+                '&:hover': {
+                  bgcolor: '#f8fafc',
+                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.2)'
+                }
+              }}
+            >
+              {currentUser ? t('home.goToBoards') : t('home.getStartedFree')}
+            </Button>
+          </motion.div>
         </Container>
       </Box>
 
       {/* 7. Footer */}
       <Box sx={{
-        py: 5,
+        pt: 5,
+        pb: 'calc(40px + env(safe-area-inset-bottom, 0px))',
         bgcolor: (theme) => theme.palette.mode === 'dark' ? '#070d18' : '#0f172a',
         color: '#94a3b8',
         borderTop: '1px solid',

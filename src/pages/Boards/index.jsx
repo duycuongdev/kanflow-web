@@ -299,7 +299,7 @@ function Boards() {
                 to="/boards"
                 className={!isClosedView ? 'active' : ''}
               >
-                <SpaceDashboardIcon fontSize="small" />
+                <SpaceDashboardIcon fontSize="small" sx={{ color: '#2563eb' }} />
                 {t('boards.sidebarBoards')}
               </SidebarItem>
 
@@ -308,7 +308,7 @@ function Boards() {
                 to="/boards?closed=true"
                 className={isClosedView ? 'active' : ''}
               >
-                <FolderOffOutlinedIcon fontSize="small" />
+                <FolderOffOutlinedIcon fontSize="small" sx={{ color: '#f97316' }} />
                 {t('boards.sidebarClosedBoards')}
               </SidebarItem>
 
@@ -318,7 +318,7 @@ function Boards() {
                 to="/schedule"
                 className={location.pathname.startsWith('/schedule') ? 'active' : ''}
               >
-                <CalendarMonthRoundedIcon fontSize="small" />
+                <CalendarMonthRoundedIcon fontSize="small" sx={{ color: '#10b981' }} />
                 {t('appBar.schedule')}
               </SidebarItem>
 
@@ -328,7 +328,7 @@ function Boards() {
                 to="/focus"
                 className={location.pathname.startsWith('/focus') ? 'active' : ''}
               >
-                <TimerRoundedIcon fontSize="small" />
+                <TimerRoundedIcon fontSize="small" sx={{ color: '#8b5cf6' }} />
                 {t('focusTimer.title')}
               </SidebarItem>
 

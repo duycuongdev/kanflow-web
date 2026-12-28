@@ -53,19 +53,19 @@ function MobileBottomNav() {
     }}>
       <TabLink
         to="/boards/"
-        icon={<SpaceDashboardIcon />}
+        icon={<SpaceDashboardIcon sx={{ color: isBoardsActive ? '#93c5fd' : '#ffffff' }} />}
         label={t('appBar.boardList')}
         active={isBoardsActive}
       />
       <TabLink
         to="/schedule"
-        icon={<CalendarMonthRoundedIcon />}
+        icon={<CalendarMonthRoundedIcon sx={{ color: isScheduleActive ? '#6ee7b7' : '#ffffff' }} />}
         label={t('appBar.schedule')}
         active={isScheduleActive}
       />
       <TabLink
         to="/focus"
-        icon={<SelfImprovementRoundedIcon />}
+        icon={<SelfImprovementRoundedIcon sx={{ color: isFocusActive ? '#fcd34d' : '#ffffff' }} />}
         label={t('focusPage.titleMobile')}
         active={isFocusActive}
       />

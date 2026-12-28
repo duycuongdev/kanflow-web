@@ -21,7 +21,7 @@ function MobileShortcutsPage() {
       <Box sx={{ maxWidth: 600, mx: 'auto', px: 2, pt: 2 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
           <IconButton onClick={() => navigate('/profile')} size='small' sx={{ borderRadius: '5px' }}>
-            <ArrowBackRoundedIcon />
+            <ArrowBackRoundedIcon sx={{ color: '#2563eb' }} />
           </IconButton>
           <Typography variant='h6' sx={{ fontWeight: 700 }}>
             {t('shortcuts.title')}

@@ -187,8 +187,24 @@ const theme = extendTheme({
     },
     MuiMenu: {
       styleOverrides: {
+        list: {
+          paddingTop: 0,
+          paddingBottom: 0
+        },
         paper: {
-          borderRadius: 5
+          borderRadius: 5,
+          overflow: 'hidden',
+          '& .MuiDivider-root': {
+            marginTop: '0 !important',
+            marginBottom: '0 !important'
+          }
+        }
+      }
+    },
+    MuiMenuItem: {
+      styleOverrides: {
+        root: {
+          margin: 0
         }
       }
     },

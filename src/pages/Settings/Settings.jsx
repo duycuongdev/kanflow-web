@@ -67,14 +67,14 @@ function Settings() {
             <Tab
               label={t('settings.account')}
               value={TABS.ACCOUNT}
-              icon={<PersonIcon />}
+              icon={<PersonIcon sx={{ color: '#2563eb' }} />}
               iconPosition="start"
               component={Link}
               to="/settings/account" />
             <Tab
               label={t('settings.security')}
               value={TABS.SECURITY}
-              icon={<SecurityIcon />}
+              icon={<SecurityIcon sx={{ color: '#7c3aed' }} />}
               iconPosition="start"
               component={Link}
               to="/settings/security" />

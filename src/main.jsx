@@ -52,12 +52,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 a: { textDecoration: 'none' },
                 html: {
                   backgroundColor: muiTheme.palette.background.default,
-                  minHeight: '100%'
+                  minHeight: '100%',
+                  overscrollBehavior: 'none'
                 },
                 body: {
                   backgroundColor: muiTheme.palette.background.default,
                   minHeight: '100%',
-                  overscrollBehaviorY: 'none'
+                  overscrollBehavior: 'none'
                 },
                 '#root': {
                   minHeight: '100vh',
