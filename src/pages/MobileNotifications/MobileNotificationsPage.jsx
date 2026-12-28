@@ -50,6 +50,20 @@ function MobileNotificationsPage() {
   })
 
   useEffect(() => {
+    const syncFromStorage = () => {
+      if (readStorageKey) {
+        try { setReadIds(JSON.parse(localStorage.getItem(readStorageKey) || '[]')) } catch { setReadIds([]) }
+      }
+      if (dismissedStorageKey) {
+        try { setDismissedIds(JSON.parse(localStorage.getItem(dismissedStorageKey) || '[]')) } catch { setDismissedIds([]) }
+      }
+    }
+    syncFromStorage()
+    window.addEventListener('KANFLOW_NOTIS_UPDATED', syncFromStorage)
+    return () => window.removeEventListener('KANFLOW_NOTIS_UPDATED', syncFromStorage)
+  }, [readStorageKey, dismissedStorageKey])
+
+  useEffect(() => {
     dispatch(fetchInvitationsAPI())
   }, [dispatch])
 
@@ -67,14 +81,20 @@ function MobileNotificationsPage() {
     if (!readStorageKey || readIds.includes(id)) return
     const updated = [...readIds, id]
     setReadIds(updated)
-    try { localStorage.setItem(readStorageKey, JSON.stringify(updated)) } catch { /* ignore */ }
+    try {
+      localStorage.setItem(readStorageKey, JSON.stringify(updated))
+      window.dispatchEvent(new CustomEvent('KANFLOW_NOTIS_UPDATED'))
+    } catch { /* ignore */ }
   }, [readIds, readStorageKey])
 
   const handleMarkAllAsRead = useCallback(() => {
     if (!readStorageKey) return
     const updated = Array.from(new Set([...readIds, ...activeNotifications.map((n) => n._id)]))
     setReadIds(updated)
-    try { localStorage.setItem(readStorageKey, JSON.stringify(updated)) } catch { /* ignore */ }
+    try {
+      localStorage.setItem(readStorageKey, JSON.stringify(updated))
+      window.dispatchEvent(new CustomEvent('KANFLOW_NOTIS_UPDATED'))
+    } catch { /* ignore */ }
   }, [activeNotifications, readIds, readStorageKey])
 
   const handleClearOne = useCallback((id, e) => {
@@ -82,14 +102,20 @@ function MobileNotificationsPage() {
     if (!dismissedStorageKey || dismissedIds.includes(id)) return
     const updated = [...dismissedIds, id]
     setDismissedIds(updated)
-    try { localStorage.setItem(dismissedStorageKey, JSON.stringify(updated)) } catch { /* ignore */ }
+    try {
+      localStorage.setItem(dismissedStorageKey, JSON.stringify(updated))
+      window.dispatchEvent(new CustomEvent('KANFLOW_NOTIS_UPDATED'))
+    } catch { /* ignore */ }
   }, [dismissedIds, dismissedStorageKey])
 
   const handleClearAll = useCallback(() => {
     if (!dismissedStorageKey) return
     const updated = Array.from(new Set([...dismissedIds, ...activeNotifications.map((n) => n._id)]))
     setDismissedIds(updated)
-    try { localStorage.setItem(dismissedStorageKey, JSON.stringify(updated)) } catch { /* ignore */ }
+    try {
+      localStorage.setItem(dismissedStorageKey, JSON.stringify(updated))
+      window.dispatchEvent(new CustomEvent('KANFLOW_NOTIS_UPDATED'))
+    } catch { /* ignore */ }
   }, [activeNotifications, dismissedIds, dismissedStorageKey])
 
   const handleUpdateInvitation = (status, invitationId) => {

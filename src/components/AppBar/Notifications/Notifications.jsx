@@ -77,22 +77,28 @@ function Notifications({ openUpward = false }) {
     }
   })
 
-  // Đồng bộ lại khi đổi tài khoản
+  // Đồng bộ lại khi đổi tài khoản hoặc khi trang/chuông thông báo khác cập nhật
   useEffect(() => {
-    if (readStorageKey) {
-      try {
-        setReadIds(JSON.parse(localStorage.getItem(readStorageKey) || '[]'))
-      } catch {
-        setReadIds([])
+    const syncFromStorage = () => {
+      if (readStorageKey) {
+        try {
+          setReadIds(JSON.parse(localStorage.getItem(readStorageKey) || '[]'))
+        } catch {
+          setReadIds([])
+        }
+      }
+      if (dismissedStorageKey) {
+        try {
+          setDismissedIds(JSON.parse(localStorage.getItem(dismissedStorageKey) || '[]'))
+        } catch {
+          setDismissedIds([])
+        }
       }
     }
-    if (dismissedStorageKey) {
-      try {
-        setDismissedIds(JSON.parse(localStorage.getItem(dismissedStorageKey) || '[]'))
-      } catch {
-        setDismissedIds([])
-      }
-    }
+
+    syncFromStorage()
+    window.addEventListener('KANFLOW_NOTIS_UPDATED', syncFromStorage)
+    return () => window.removeEventListener('KANFLOW_NOTIS_UPDATED', syncFromStorage)
   }, [readStorageKey, dismissedStorageKey])
 
   // Lọc các thông báo chưa bị xóa
@@ -127,6 +133,7 @@ function Notifications({ openUpward = false }) {
     setReadIds(updated)
     try {
       localStorage.setItem(readStorageKey, JSON.stringify(updated))
+      window.dispatchEvent(new CustomEvent('KANFLOW_NOTIS_UPDATED'))
     } catch {
       // ignore storage quota error
     }
@@ -139,6 +146,7 @@ function Notifications({ openUpward = false }) {
     setReadIds(updated)
     try {
       localStorage.setItem(readStorageKey, JSON.stringify(updated))
+      window.dispatchEvent(new CustomEvent('KANFLOW_NOTIS_UPDATED'))
     } catch {
       // ignore storage quota error
     }
@@ -152,6 +160,7 @@ function Notifications({ openUpward = false }) {
     setDismissedIds(updated)
     try {
       localStorage.setItem(dismissedStorageKey, JSON.stringify(updated))
+      window.dispatchEvent(new CustomEvent('KANFLOW_NOTIS_UPDATED'))
     } catch {
       // ignore storage quota error
     }
@@ -165,6 +174,7 @@ function Notifications({ openUpward = false }) {
     setDismissedIds(updated)
     try {
       localStorage.setItem(dismissedStorageKey, JSON.stringify(updated))
+      window.dispatchEvent(new CustomEvent('KANFLOW_NOTIS_UPDATED'))
     } catch {
       // ignore storage quota error
     }

@@ -501,12 +501,23 @@ function BoardBar({ board, onlineUsers = [] }) {
           open={isMoreOpen}
           onClose={() => setMoreAnchorEl(null)}
         >
-          <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', p: 2 }}>
+          <Box sx={{
+            minHeight: '100vh',
+            '@supports (height: 100dvh)': { minHeight: '100dvh' },
+            bgcolor: 'background.default',
+            px: 2,
+            pt: 'calc(16px + env(safe-area-inset-top, 0px))',
+            pb: 'calc(24px + env(safe-area-inset-bottom, 0px))'
+          }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
-              <IconButton onClick={() => setMoreAnchorEl(null)} size="small" sx={{ borderRadius: '5px' }}>
-                <ArrowBackRoundedIcon />
+              <IconButton
+                onClick={() => setMoreAnchorEl(null)}
+                aria-label={t('common.back', 'Back')}
+                sx={{ width: 40, height: 40, borderRadius: '6px' }}
+              >
+                <ArrowBackRoundedIcon sx={{ color: '#2563eb' }} />
               </IconButton>
-              <Typography variant="h6" sx={{ fontWeight: 700 }}>
+              <Typography variant="h6" sx={{ fontWeight: 700 }} noWrap>
                 {board?.title || t('boardBar.options', 'Tùy chọn bảng')}
               </Typography>
             </Box>
