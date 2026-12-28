@@ -319,8 +319,13 @@ function BoardBar({ board, onlineUsers = [] }) {
                   whiteSpace: 'nowrap',
                   textAlign: 'left'
                 },
-                '&:hover': {
-                  bgcolor: 'rgba(255, 255, 255, 0.25)'
+                '&:hover, &:focus, &:active, &.MuiChip-clickable:hover, &.MuiChip-clickable:active': {
+                  bgcolor: 'transparent'
+                },
+                '@media (hover: hover)': {
+                  '&:hover': {
+                    bgcolor: 'rgba(255, 255, 255, 0.14)'
+                  }
                 }
               }}
               icon={<DashboardIcon sx={{ color: 'white !important', fontSize: '18px' }} />}

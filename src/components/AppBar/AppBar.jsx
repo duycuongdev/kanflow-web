@@ -34,9 +34,27 @@ function AppBar() {
   const activeBoard = useSelector(selectCurrentActiveBoard)
   const currentUser = useSelector(selectCurrentUser)
   const rawNotifications = useSelector(selectCurrentNotifications)
-  const unreadCount = Array.isArray(rawNotifications)
-    ? rawNotifications.filter((n) => n?.boardInvitation?.status === 'PENDING').length
-    : 0
+  const userId = currentUser?._id
+  const [notiSyncVersion, setNotiSyncVersion] = useState(0)
+
+  useEffect(() => {
+    const handleNotisUpdated = () => setNotiSyncVersion((v) => v + 1)
+    window.addEventListener('KANFLOW_NOTIS_UPDATED', handleNotisUpdated)
+    return () => window.removeEventListener('KANFLOW_NOTIS_UPDATED', handleNotisUpdated)
+  }, [])
+
+  const unreadCount = (() => {
+    if (!Array.isArray(rawNotifications)) return 0
+    // notiSyncVersion kích hoạt tính lại khi user đọc/xóa thông báo ở bất kỳ đâu
+    void notiSyncVersion
+    let readIds = []
+    let dismissedIds = []
+    if (userId) {
+      try { readIds = JSON.parse(localStorage.getItem(`trello_read_notis_${userId}`) || '[]') } catch { readIds = [] }
+      try { dismissedIds = JSON.parse(localStorage.getItem(`trello_dismissed_notis_${userId}`) || '[]') } catch { dismissedIds = [] }
+    }
+    return rawNotifications.filter((n) => !dismissedIds.includes(n?._id) && !readIds.includes(n?._id)).length
+  })()
   const [openTour, setOpenTour] = useState(false)
   const [openShortcuts, setOpenShortcuts] = useState(false)
 
@@ -118,7 +136,7 @@ function AppBar() {
       }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 2 } }}>
           {/* Logo Kanflow đứng đầu - bấm về danh sách bảng */}
-          <Link to='/boards' style={{ textDecoration: 'none' }}>
+          <Link to='/boards' style={{ textDecoration: 'none', outline: 'none', WebkitTapHighlightColor: 'transparent' }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
               <KanflowIcon fontSize='small' sx={{ color: 'white' }} />
               <Typography variant='span' sx={{ fontSize: '1.2rem', fontWeight: 800, color: 'white', letterSpacing: '0.5px' }}>Kanflow</Typography>
