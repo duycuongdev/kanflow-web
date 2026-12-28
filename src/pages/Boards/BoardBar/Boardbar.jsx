@@ -23,6 +23,7 @@ import ExitToAppIcon from '@mui/icons-material/ExitToApp'
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz'
 import Tooltip from '@mui/material/Tooltip'
 import { selectCardFilter, setCardFilter, updateCurrentActiveBoard } from '~/redux/activeBoard/activeBoardSlice'
+import { removeBoardFromQueue } from '~/redux/focusTimer/focusTimerSlice'
 import { updateBoardDetailsAPI, closeBoardAPI, removeBoardMemberAPI } from '~/apis'
 import { selectCurrentUser } from '~/redux/user/userSlice'
 import { toast } from 'react-toastify'
@@ -97,6 +98,7 @@ function BoardBar({ board, onlineUsers = [] }) {
     }).then(async () => {
       try {
         await closeBoardAPI(board._id)
+        dispatch(removeBoardFromQueue(board._id))
         toast.success(t('boardBar.boardClosed'))
         navigate('/boards')
       } catch (error) {

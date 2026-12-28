@@ -1498,6 +1498,11 @@ export default function Focus() {
     fetchBoardDetailsAPI(focusTask.boardId)
       .then((boardDetails) => {
         if (!isMounted) return
+        if (!boardDetails || boardDetails._destroy) {
+          dispatch(removeBoardFromQueue(focusTask.boardId))
+          setActiveCardData(null)
+          return
+        }
         const card = (boardDetails?.columns || []).flatMap((col) => col.cards || []).find((c) => c._id === focusTask.cardId)
         if (card) {
           setActiveCardData(card)
@@ -1529,6 +1534,10 @@ export default function Focus() {
       if (!isMounted) return
       results.forEach((res, idx) => {
         const bId = uniqueBoardIds[idx]
+        if (res.status === 'fulfilled' && (!res.value || res.value._destroy)) {
+          dispatch(removeBoardFromQueue(bId))
+          return
+        }
         if (res.status === 'rejected') {
           const status = res.reason?.response?.status
           if (status === 404 || status === 403 || status === 410) {

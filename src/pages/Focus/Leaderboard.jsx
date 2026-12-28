@@ -313,7 +313,7 @@ export default function FocusLeaderboard() {
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, color: 'text.secondary' }}>
                 <PeopleOutlineRoundedIcon sx={{ fontSize: 18 }} />
                 <Typography variant='caption' sx={{ fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  {leaderboard?.totalRankedUsers || 0} users
+                  {leaderboard?.totalRankedUsers || 0} {t('focusTimer.usersUnit', 'users')}
                 </Typography>
               </Box>
               {(leaderboard?.totalPages || 1) > 1 && (

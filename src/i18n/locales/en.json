@@ -24,6 +24,7 @@
     "add": "Add",
     "dateChipFormat": "MMM D",
     "open": "Open",
+    "back": "Back",
     "avatar": "Avatar"
   },
   "validation": {
@@ -724,6 +725,7 @@
       "thisMonthShort": "Month"
     },
     "sessionsUnit": "sessions",
+    "usersUnit": "users",
     "leaderboard": "Focus leaderboard",
     "leaderboardEmpty": "Nobody has focused in this period yet. Start now to lead the board!",
     "you": "you"
