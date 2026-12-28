@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import AmbientBackdrop3D from '~/components/AmbientBackdrop3D/AmbientBackdrop3D'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -89,7 +90,7 @@ import RadioButtonUncheckedRoundedIcon from '@mui/icons-material/RadioButtonUnch
 import RadioButtonCheckedRoundedIcon from '@mui/icons-material/RadioButtonCheckedRounded'
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded'
 import SwapHorizRoundedIcon from '@mui/icons-material/SwapHorizRounded'
-import Pagination from '@mui/material/Pagination'
+import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded'
 
 import Checkbox from '@mui/material/Checkbox'
 import EditRoundedIcon from '@mui/icons-material/EditRounded'
@@ -1475,6 +1476,7 @@ export default function Focus() {
   const { t } = useTranslation()
   const theme = useTheme()
   const dispatch = useDispatch()
+  const navigate = useNavigate()
 
   const timerState = useSelector(selectFocusTimerState)
   const plan = useSelector(selectFocusPlan)
@@ -1740,10 +1742,9 @@ export default function Focus() {
   // Phiên đang diễn ra (đang chạy / nghỉ trong chuỗi / tạm dừng giữa chừng) -> toàn màn hình
   const sessionActive = timerState.isRunning || plan.active || remainingMs !== timerState.durationMs
 
-  // ==================== Insights (stats + leaderboard) ====================
+  // ==================== Insights (stats + leaderboard preview) ====================
   const [stats, setStats] = useState(null)
   const [leaderboardPeriod, setLeaderboardPeriod] = useState('week')
-  const [leaderboardPage, setLeaderboardPage] = useState(1)
   const [leaderboard, setLeaderboard] = useState(null)
   const [mobileTab, setMobileTab] = useState('focus')
 
@@ -1766,11 +1767,11 @@ export default function Focus() {
       const [from, to] = leaderboardPeriod === 'month'
         ? [nowDayjs.startOf('month').valueOf(), nowDayjs.endOf('month').valueOf() + 1]
         : [nowDayjs.startOf('week').valueOf(), nowDayjs.endOf('week').valueOf() + 1]
-      setLeaderboard(await getFocusLeaderboardAPI(from, to, leaderboardPage))
+      setLeaderboard(await getFocusLeaderboardAPI(from, to, 1))
     } catch {
       // im lặng
     }
-  }, [currentUser, leaderboardPeriod, leaderboardPage])
+  }, [currentUser, leaderboardPeriod])
 
   useEffect(() => {
     loadInsights()
@@ -2175,48 +2176,56 @@ export default function Focus() {
                     {t('focusTimer.leaderboardEmpty')}
                   </Typography>
                 )}
-                {(leaderboard?.top || []).map((row) => {
+                {(leaderboard?.top || []).slice(0, 3).map((row, idx, arr) => {
                   const isMe = row.userId === currentUser._id
                   return (
                     <Box
                       key={row.userId}
                       sx={{
-                        display: 'flex', alignItems: 'center', gap: 1, px: 1.5, py: 1,
-                        borderBottom: '1px solid',
+                        display: 'flex', alignItems: 'center', gap: 1.25, px: 1.5, py: 1,
+                        borderBottom: idx < arr.length - 1 ? '1px solid' : 'none',
                         borderColor: 'divider',
                         ...(isMe ? { bgcolor: 'rgba(0, 82, 204, 0.10)' } : {})
                       }}
                     >
-                      <Typography sx={{ width: 26, textAlign: 'center', fontWeight: 700, fontSize: '0.95rem' }}>
+                      <Typography sx={{ width: 26, textAlign: 'center', fontWeight: 700, fontSize: '0.95rem', flexShrink: 0 }}>
                         {RANK_MEDALS[row.rank] || row.rank}
                       </Typography>
-                      <Avatar src={row.avatar || undefined} sx={{ width: 26, height: 26, fontSize: '0.8rem' }}>
+                      <Avatar
+                        src={row.avatar || undefined}
+                        alt={row.displayName}
+                        sx={{ width: 32, height: 32, fontSize: '0.85rem', fontWeight: 700, bgcolor: '#0052cc', flexShrink: 0 }}
+                      >
                         {row.displayName?.charAt(0)?.toUpperCase()}
                       </Avatar>
-                      <Typography sx={{ flex: 1, fontSize: '0.9rem', fontWeight: isMe ? 700 : 500, noWrap: true, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <Typography noWrap sx={{ flex: 1, minWidth: 0, fontSize: '0.9rem', fontWeight: isMe ? 700 : 500 }}>
                         {row.displayName}{isMe ? ` (${t('focusTimer.you')})` : ''}
                       </Typography>
-                      <Typography sx={{ fontWeight: 700, fontSize: '0.85rem', color: '#0052cc' }}>
+                      <Typography sx={{ fontWeight: 700, fontSize: '0.85rem', color: '#0052cc', flexShrink: 0 }}>
                         {formatDurationShort(row.totalMs)}
                       </Typography>
                     </Box>
                   )
                 })}
 
-                {leaderboard?.me && leaderboard.me.rank > (leaderboard?.top?.length || 0) && (
+                {leaderboard?.me && leaderboard.me.rank > 3 && (
                   <>
                     <Divider />
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, px: 1.5, py: 1, bgcolor: 'rgba(0, 82, 204, 0.10)' }}>
-                      <Typography sx={{ width: 26, textAlign: 'center', fontWeight: 700, fontSize: '0.95rem' }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, px: 1.5, py: 1, bgcolor: 'rgba(0, 82, 204, 0.10)' }}>
+                      <Typography sx={{ width: 26, textAlign: 'center', fontWeight: 700, fontSize: '0.95rem', flexShrink: 0 }}>
                         {leaderboard.me.rank}
                       </Typography>
-                      <Avatar src={leaderboard.me.avatar || undefined} sx={{ width: 26, height: 26, fontSize: '0.8rem' }}>
+                      <Avatar
+                        src={leaderboard.me.avatar || undefined}
+                        alt={leaderboard.me.displayName}
+                        sx={{ width: 32, height: 32, fontSize: '0.85rem', fontWeight: 700, bgcolor: '#0052cc', flexShrink: 0 }}
+                      >
                         {leaderboard.me.displayName?.charAt(0)?.toUpperCase()}
                       </Avatar>
-                      <Typography sx={{ flex: 1, fontSize: '0.9rem', fontWeight: 700, noWrap: true, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <Typography noWrap sx={{ flex: 1, minWidth: 0, fontSize: '0.9rem', fontWeight: 700 }}>
                         {leaderboard.me.displayName} ({t('focusTimer.you')})
                       </Typography>
-                      <Typography sx={{ fontWeight: 700, fontSize: '0.85rem', color: '#0052cc' }}>
+                      <Typography sx={{ fontWeight: 700, fontSize: '0.85rem', color: '#0052cc', flexShrink: 0 }}>
                         {formatDurationShort(leaderboard.me.totalMs)}
                       </Typography>
                     </Box>
@@ -2224,18 +2233,17 @@ export default function Focus() {
                 )}
               </Paper>
 
-              {/* Phân trang khi nhiều user */}
-              {(leaderboard?.totalPages || 1) > 1 && (
-                <Box sx={{ display: 'flex', justifyContent: 'center', py: 1 }}>
-                  <Pagination
-                    count={leaderboard.totalPages}
-                    page={leaderboard?.page || 1}
-                    onChange={(e, newPage) => setLeaderboardPage(newPage)}
-                    size='small'
-                    color='primary'
-                  />
-                </Box>
-              )}
+              <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 1.25 }}>
+                <Button
+                  size='small'
+                  endIcon={<ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />}
+                  onClick={() => navigate('/focus/leaderboard')}
+                  sx={{ textTransform: 'none', fontWeight: 600, fontSize: '0.82rem' }}
+                >
+                  {t('common.viewAll', 'View all')}
+                  {leaderboard?.totalRankedUsers > 0 ? ` (${leaderboard.totalRankedUsers})` : ''}
+                </Button>
+              </Box>
             </Paper>
           </Box>
         </Box>

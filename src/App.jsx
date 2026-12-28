@@ -24,6 +24,7 @@ const MobileNotificationsPage = lazy(() => import('~/pages/MobileNotifications/M
 const MobileShortcutsPage = lazy(() => import('~/pages/MobileShortcuts/MobileShortcutsPage'))
 const Schedule = lazy(() => import('~/pages/Schedule/index.jsx'))
 const Focus = lazy(() => import('~/pages/Focus/index.jsx'))
+const FocusLeaderboard = lazy(() => import('~/pages/Focus/Leaderboard.jsx'))
 const NotFound = lazy(() => import('~/pages/404/NotFound'))
 
 // Giữ nền theo theme trong lúc tải route để tránh lóe màu.
@@ -151,6 +152,7 @@ function App() {
           <Route path='schedule' element={<PageFade><Schedule /></PageFade>} />
           {/* Focus (trang tập trung với chuỗi lặp) */}
           <Route path='focus' element={<PageFade><Focus /></PageFade>} />
+          <Route path='focus/leaderboard' element={<PageFade><FocusLeaderboard /></PageFade>} />
 
           {/* User Settings & Mobile Profile/Notifications */}
           <Route path='settings/account' element={<PageFade><Settings /></PageFade>} />
