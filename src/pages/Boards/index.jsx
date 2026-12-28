@@ -376,7 +376,7 @@ function Boards() {
 
               <Button
                 variant="outlined"
-                startIcon={<FileUploadOutlinedIcon />}
+                startIcon={<FileUploadOutlinedIcon sx={{ color: '#0ea5e9' }} />}
                 onClick={() => setOpenImportBoardModal(true)}
                 sx={{
                   justifyContent: 'flex-start',

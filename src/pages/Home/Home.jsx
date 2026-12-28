@@ -353,10 +353,10 @@ function Home() {
                         {t('home.mockCard1')}
                       </Typography>
                       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'text.secondary', fontSize: 12 }}>
-                        <Chip size="small" icon={<WatchLaterOutlinedIcon sx={{ fontSize: '14px !important' }} />} label="Oct 28" sx={{ height: 22, fontSize: 11 }} />
+                        <Chip size="small" icon={<WatchLaterOutlinedIcon sx={{ fontSize: '14px !important', color: '#f59e0b !important' }} />} label="Oct 28" sx={{ height: 22, fontSize: 11 }} />
                         <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
                           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.3 }}>
-                            <TaskAltIcon sx={{ fontSize: 14 }} /> 2/5
+                            <TaskAltIcon sx={{ fontSize: 14, color: '#10b981' }} /> 2/5
                           </Box>
                           <Avatar sx={{ width: 22, height: 22, fontSize: 10, bgcolor: '#0284c7' }}>B</Avatar>
                         </Box>
@@ -412,8 +412,8 @@ function Home() {
                       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'text.secondary', fontSize: 12 }}>
                         <Chip size="small" label={t('card.completed')} color="success" sx={{ height: 20, fontSize: 10, fontWeight: 700 }} />
                         <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.3 }}><AttachFileIcon sx={{ fontSize: 14 }} /> 2</Box>
-                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.3 }}><ChatBubbleOutlineIcon sx={{ fontSize: 14 }} /> 4</Box>
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.3 }}><AttachFileIcon sx={{ fontSize: 14, color: '#0ea5e9' }} /> 2</Box>
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.3 }}><ChatBubbleOutlineIcon sx={{ fontSize: 14, color: '#6366f1' }} /> 4</Box>
                           <Avatar sx={{ width: 22, height: 22, fontSize: 10, bgcolor: '#e11d48' }}>A</Avatar>
                         </Box>
                       </Box>
@@ -507,13 +507,13 @@ function Home() {
               </Typography>
               <Stack spacing={1.5}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-                  <AutoAwesomeOutlinedIcon sx={{ fontSize: 18, color: 'primary.main', flexShrink: 0 }} />
+                  <AutoAwesomeOutlinedIcon sx={{ fontSize: 18, color: '#8b5cf6', flexShrink: 0 }} />
                   <Typography variant="body2" fontWeight={500}>
                     {t('home.aiPoint1')}
                   </Typography>
                 </Box>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-                  <TranslateIcon sx={{ fontSize: 18, color: 'primary.main', flexShrink: 0 }} />
+                  <TranslateIcon sx={{ fontSize: 18, color: '#10b981', flexShrink: 0 }} />
                   <Typography variant="body2" fontWeight={500}>
                     {t('home.aiPoint2')}
                   </Typography>
@@ -546,7 +546,7 @@ function Home() {
                           justifyContent: 'center'
                         }}
                       >
-                        <SmartToyOutlinedIcon sx={{ fontSize: 18 }} />
+                        <SmartToyOutlinedIcon sx={{ fontSize: 18, color: '#0ea5e9' }} />
                       </Box>
                       <Typography variant="subtitle1" fontWeight={700}>
                         {t('home.aiDemoTitle')}
@@ -930,13 +930,13 @@ function Home() {
 
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'text.secondary' }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
-                    <AttachFileIcon sx={{ fontSize: 16 }} />
+                    <AttachFileIcon sx={{ fontSize: 16, color: '#0ea5e9' }} />
                     <Typography variant="caption" fontWeight={500}>
                       {t('home.deepCardAttachment')}
                     </Typography>
                   </Box>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
-                    <ArchiveOutlinedIcon sx={{ fontSize: 16 }} />
+                    <ArchiveOutlinedIcon sx={{ fontSize: 16, color: '#f97316' }} />
                     <Typography variant="caption" fontWeight={500}>
                       {t('home.deepCardArchive')}
                     </Typography>

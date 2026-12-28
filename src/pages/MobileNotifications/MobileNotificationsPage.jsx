@@ -118,7 +118,7 @@ function MobileNotificationsPage() {
                     aria-label={t('notifications.markAllAsRead')}
                     sx={{ borderRadius: '5px' }}
                   >
-                    <DoneAllIcon fontSize='small' />
+                    <DoneAllIcon fontSize='small' sx={{ color: '#10b981' }} />
                   </IconButton>
                 </span>
               </Tooltip>
@@ -130,7 +130,7 @@ function MobileNotificationsPage() {
                   aria-label={t('notifications.clearAll')}
                   sx={{ borderRadius: '5px' }}
                 >
-                  <DeleteSweepOutlinedIcon fontSize='small' />
+                  <DeleteSweepOutlinedIcon fontSize='small' sx={{ color: '#ef4444' }} />
                 </IconButton>
               </Tooltip>
             </Box>
@@ -191,7 +191,7 @@ function MobileNotificationsPage() {
                       aria-label={t('common.delete', 'Xóa')}
                       sx={{ p: 0.5, borderRadius: '5px' }}
                     >
-                      <CloseIcon fontSize='small' />
+                      <CloseIcon fontSize='small' sx={{ color: '#64748b' }} />
                     </IconButton>
                   </Box>
 
@@ -226,7 +226,7 @@ function MobileNotificationsPage() {
 
                   {notification.boardInvitation?.status === BOARD_INVITATION_STATUS.REJECTED && (
                     <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
-                      <Chip icon={<NotInterestedIcon />} label={t('notifications.rejected')} size='small' sx={{ borderRadius: '5px' }} />
+                      <Chip icon={<NotInterestedIcon sx={{ color: '#ef4444 !important' }} />} label={t('notifications.rejected')} size='small' sx={{ borderRadius: '5px' }} />
                     </Box>
                   )}
                 </Paper>
