@@ -14,7 +14,7 @@ const BOARD_CONTENT_HEIGHT = 'var(--trello-board-content-height)'
 // Create a theme instance.
 const theme = extendTheme({
   shape: {
-    borderRadius: 5
+    borderRadius: 8
   },
   // kích thước giao diện
   trello: {
@@ -174,14 +174,14 @@ const theme = extendTheme({
       styleOverrides: {
         root: {
           backgroundImage: 'none',
-          borderRadius: 5
+          borderRadius: 8
         }
       }
     },
     MuiDialog: {
       styleOverrides: {
         paper: {
-          borderRadius: 5
+          borderRadius: 12
         }
       }
     },
@@ -192,7 +192,7 @@ const theme = extendTheme({
           paddingBottom: 0
         },
         paper: {
-          borderRadius: 5,
+          borderRadius: 8,
           overflow: 'hidden',
           '& .MuiDivider-root': {
             marginTop: '0 !important',
@@ -211,7 +211,7 @@ const theme = extendTheme({
     MuiChip: {
       styleOverrides: {
         root: {
-          borderRadius: 5,
+          borderRadius: 6,
           fontSize: '0.75rem'
         }
       }
@@ -219,7 +219,7 @@ const theme = extendTheme({
     MuiAlert: {
       styleOverrides: {
         root: {
-          borderRadius: 5,
+          borderRadius: 8,
           fontSize: '0.8125rem'
         }
       }
@@ -227,7 +227,7 @@ const theme = extendTheme({
     MuiPopover: {
       styleOverrides: {
         paper: {
-          borderRadius: 5
+          borderRadius: 8
         }
       }
     },
@@ -235,7 +235,7 @@ const theme = extendTheme({
       styleOverrides: {
         root: ({ theme }) => ({
           backgroundImage: 'none',
-          borderRadius: 5,
+          borderRadius: 8,
           border: `1px solid ${theme.palette.divider}`,
           boxShadow: theme.palette.mode === 'dark'
             ? '0 1px 2px rgba(0, 0, 0, 0.25)'
@@ -248,7 +248,7 @@ const theme = extendTheme({
       styleOverrides: {
         root: {
           textTransform: 'none',
-          borderRadius: 5,
+          borderRadius: 6,
           fontWeight: 600,
           boxShadow: 'none',
           '&:hover': {
@@ -279,7 +279,7 @@ const theme = extendTheme({
       styleOverrides: {
         root: {
           fontSize: '0.875rem',
-          borderRadius: 5,
+          borderRadius: 6,
           '& fieldset': { borderWidth: '1px' },
           '&:hover fieldset': { borderWidth: '1px' },
           '&.Mui-focused fieldset': { borderWidth: '1.5px' }

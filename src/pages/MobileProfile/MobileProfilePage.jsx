@@ -38,7 +38,7 @@ function ColoredIcon({ icon, color, bg }) {
     <Box sx={{
       width: 34,
       height: 34,
-      borderRadius: '5px',
+      borderRadius: '6px',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -104,7 +104,7 @@ function MobileProfilePage() {
   }
 
   const groupPaperSx = {
-    borderRadius: '5px',
+    borderRadius: '8px',
     border: '1px solid',
     borderColor: 'divider',
     bgcolor: 'background.paper',
@@ -131,7 +131,7 @@ function MobileProfilePage() {
           elevation={0}
           sx={{
             p: 2.5,
-            borderRadius: '5px',
+            borderRadius: '12px',
             background: isDark
               ? 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)'
               : 'linear-gradient(135deg, #0052cc 0%, #2563eb 60%, #0ea5e9 100%)',
@@ -181,19 +181,6 @@ function MobileProfilePage() {
             <Typography variant='body2' sx={{ opacity: 0.85, fontSize: '0.82rem', mt: 0.25 }} noWrap>
               {currentUser?.email}
             </Typography>
-            <Chip
-              size='small'
-              label={`@${currentUser?.username || 'user'}`}
-              sx={{
-                mt: 0.9,
-                height: 20,
-                fontSize: '0.7rem',
-                fontWeight: 600,
-                bgcolor: 'rgba(255,255,255,0.18)',
-                color: '#fff',
-                backdropFilter: 'blur(6px)'
-              }}
-            />
           </Box>
         </Paper>
 
@@ -381,7 +368,7 @@ function MobileProfilePage() {
           sx={{
             mt: 2.5,
             py: 1.35,
-            borderRadius: '5px',
+            borderRadius: '8px',
             fontWeight: 700,
             fontSize: '0.95rem',
             textTransform: 'none',
