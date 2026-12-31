@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import ActionResultCard from './ActionResultCard'
 import { toast } from 'react-toastify'
 import Box from '@mui/material/Box'
 import Paper from '@mui/material/Paper'
@@ -23,8 +24,6 @@ import MDEditor from '@uiw/react-md-editor'
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded'
 import SendRoundedIcon from '@mui/icons-material/SendRounded'
 import DeleteSweepRoundedIcon from '@mui/icons-material/DeleteSweepRounded'
-import LaunchRoundedIcon from '@mui/icons-material/LaunchRounded'
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded'
 import AttachFileRoundedIcon from '@mui/icons-material/AttachFileRounded'
 import CancelRoundedIcon from '@mui/icons-material/CancelRounded'
 import ReplayRoundedIcon from '@mui/icons-material/ReplayRounded'
@@ -34,7 +33,7 @@ import KanflowIcon from '~/components/Icons/KanflowIcon'
 import { selectCurrentActiveBoard, fetchBoardDetailsAPI } from '~/redux/activeBoard/activeBoardSlice'
 import { fetchInvitationsAPI } from '~/redux/notifications/notificationsSlice'
 import { selectCurrentUser } from '~/redux/user/userSlice'
-import { chatWithAiCopilotAPI, closeBoardAPI } from '~/apis'
+import { chatWithAiCopilotAPI } from '~/apis'
 import { getPageLoading, subscribePageLoading } from '~/utils/pageLoadingState'
 
 const MAX_ATTACHMENTS = 5
@@ -650,117 +649,14 @@ export default function AiCopilotWidget() {
 
                     {/* Action Execution Result Card */}
                     {msg.actionResult && (
-                      <Box
-                        sx={{
-                          mt: 1.5,
-                          p: 1.25,
-                          borderRadius: '5px',
-                          bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(16, 185, 129, 0.08)',
-                          border: '1px solid rgba(16, 185, 129, 0.3)',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: 1
-                        }}
-                      >
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                          <CheckCircleRoundedIcon sx={{ fontSize: 18, color: '#10b981' }} />
-                          <Typography sx={{ fontSize: '0.8rem', fontWeight: 600, color: '#10b981' }}>
-                            {msg.actionResult.type === 'BOARD_CREATED' && t('copilot.boardCreatedSuccess')}
-                            {msg.actionResult.type === 'COLUMN_CREATED' && t('copilot.columnCreatedSuccess', { title: msg.actionResult.data?.title })}
-                            {msg.actionResult.type === 'CARD_CREATED' && t('copilot.cardCreatedSuccess', { title: msg.actionResult.data?.title })}
-                            {msg.actionResult.type === 'SCHEDULE_CREATED' && t('copilot.scheduleCreatedSuccess', { title: msg.actionResult.data?.title, time: msg.actionResult.data?.startAt ? dayjs(msg.actionResult.data.startAt).format('DD/MM/YYYY HH:mm') : '' })}
-                            {msg.actionResult.type === 'CARDS_DUE_DATE_UPDATED' && t('copilot.cardsDueDateUpdated', { count: msg.actionResult.data?.updatedCount || 0 })}
-                            {['COLUMN_UPDATED', 'COLUMN_ARCHIVED', 'COLUMN_RESTORED', 'CARD_UPDATED', 'CARD_ARCHIVED', 'CARD_RESTORED', 'CARD_MEMBER_ADDED', 'CARD_MEMBER_REMOVED', 'MEMBER_INVITED', 'BOARD_REOPENED'].includes(msg.actionResult.type) && t('copilot.boardActionDone')}
-                          </Typography>
-
-                          {msg.actionResult?.type === 'BOARD_CLOSE_CONFIRMATION' && (
-                            <Box
-                              sx={{
-                                mt: 1.5,
-                                p: 1.25,
-                                borderRadius: '5px',
-                                bgcolor: (t) => t.palette.mode === 'dark' ? 'rgba(255, 86, 48, 0.12)' : 'rgba(255, 86, 48, 0.08)',
-                                border: '1px solid rgba(255, 86, 48, 0.35)',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                gap: 1
-                              }}
-                            >
-                              <Typography sx={{ fontSize: '0.8rem', fontWeight: 600, color: '#ff5630' }}>
-                                {t('copilot.boardCloseConfirmation', { title: msg.actionResult.data?.title })}
-                              </Typography>
-                              <Button
-                                size="small"
-                                variant="contained"
-                                color="error"
-                                onClick={async () => {
-                                  try {
-                                    await closeBoardAPI(msg.actionResult.data._id)
-                                    toast.success(t('copilot.boardClosedDone', { title: msg.actionResult.data?.title }))
-                                    if (currentBoard?._id === msg.actionResult.data._id) {
-                                      navigate('/boards/')
-                                    }
-                                    setMessages(prev => prev.map(m => (m.id === msg.id ? { ...m, actionResult: { ...m.actionResult, type: 'BOARD_CLOSED', data: m.actionResult.data } } : m)))
-                                  } catch { /* lỗi đã toast ở interceptor */ }
-                                }}
-                                sx={{
-                                  textTransform: 'none',
-                                  fontSize: '0.775rem',
-                                  fontWeight: 700,
-                                  py: 0.5,
-                                  borderRadius: '5px'
-                                }}
-                              >
-                                {t('copilot.confirmCloseBoard')}
-                              </Button>
-                            </Box>
-                          )}
-                        </Box>
-
-                        {msg.actionResult.type === 'BOARD_CREATED' && msg.actionResult.data?._id && (
-                          <Button
-                            size="small"
-                            variant="contained"
-                            color="success"
-                            endIcon={<LaunchRoundedIcon sx={{ fontSize: '16px !important' }} />}
-                            onClick={() => {
-                              navigate(`/boards/${msg.actionResult.data._id}`)
-                              if (isMobile) setIsOpen(false)
-                            }}
-                            sx={{
-                              textTransform: 'none',
-                              fontSize: '0.775rem',
-                              fontWeight: 600,
-                              py: 0.5,
-                              borderRadius: '5px'
-                            }}
-                          >
-                            {t('copilot.openBoard')}
-                          </Button>
-                        )}
-
-                        {msg.actionResult.type === 'SCHEDULE_CREATED' && (
-                          <Button
-                            size="small"
-                            variant="contained"
-                            color="success"
-                            endIcon={<LaunchRoundedIcon sx={{ fontSize: '16px !important' }} />}
-                            onClick={() => {
-                              navigate('/schedule')
-                              if (isMobile) setIsOpen(false)
-                            }}
-                            sx={{
-                              textTransform: 'none',
-                              fontSize: '0.775rem',
-                              fontWeight: 600,
-                              py: 0.5,
-                              borderRadius: '5px'
-                            }}
-                          >
-                            {t('copilot.openSchedule')}
-                          </Button>
-                        )}
-                      </Box>
+                      <ActionResultCard
+                        msg={msg}
+                        currentBoard={currentBoard}
+                        isMobile={isMobile}
+                        navigate={navigate}
+                        setIsOpen={setIsOpen}
+                        setMessages={setMessages}
+                      />
                     )}
                   </Box>
                 </Box>
