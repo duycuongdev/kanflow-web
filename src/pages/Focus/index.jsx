@@ -144,8 +144,20 @@ export default function Focus() {
   const [soundPlaying, setSoundPlaying] = useState(false)
   const audioRef = useRef(null)
   const [trackIndex, setTrackIndex] = useState(0)
+  const trackIndexRef = useRef(0)
   const [audioVolume, setAudioVolume] = useState(0.5)
   const currentTrack = FOCUS_TRACKS[trackIndex]
+
+  // Khởi tạo src đúng 1 lần khi mount (tránh React re-render ghi đè thuộc tính src
+  // làm hủy audio.play() với AbortError khi tự động chuyển bài)
+  useEffect(() => {
+    const audio = audioRef.current
+    if (audio && !audio.getAttribute('src')) {
+      audio.src = FOCUS_TRACKS[trackIndexRef.current].src
+      audio.volume = audioVolume
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     if (audioRef.current) {
@@ -162,6 +174,7 @@ export default function Focus() {
 
   const playTrackAt = (nextIndex) => {
     const wrapped = (nextIndex + FOCUS_TRACKS.length) % FOCUS_TRACKS.length
+    trackIndexRef.current = wrapped
     setTrackIndex(wrapped)
     setSoundPlaying(true)
     const audio = audioRef.current
@@ -169,16 +182,20 @@ export default function Focus() {
       audio.src = FOCUS_TRACKS[wrapped].src
       audio.currentTime = 0
       audio.volume = audioVolume
-      audio.play().catch(() => setSoundPlaying(false))
+      audio.play().catch((err) => {
+        if (err?.name !== 'AbortError') {
+          setSoundPlaying(false)
+        }
+      })
     }
   }
 
   const handlePrevTrack = () => {
-    playTrackAt(trackIndex - 1)
+    playTrackAt(trackIndexRef.current - 1)
   }
 
   const handleNextTrack = () => {
-    playTrackAt(trackIndex + 1)
+    playTrackAt(trackIndexRef.current + 1)
   }
 
   const handleToggleSound = () => {
@@ -694,7 +711,7 @@ export default function Focus() {
           />
         )}
       </AnimatePresence>
-      <audio ref={audioRef} src={currentTrack.src} onEnded={handleNextTrack} />
+      <audio ref={audioRef} preload='auto' onEnded={handleNextTrack} />
     </Box>
   )
 }
