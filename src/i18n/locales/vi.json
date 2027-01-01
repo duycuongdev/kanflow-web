@@ -121,7 +121,10 @@
     "searchBoard": "Tìm kiếm bảng",
     "notifications": "Thông báo",
     "typeToSearchBoard": "Nhập để tìm bảng...",
-    "noBoardFound": "Không tìm thấy bảng!"
+    "noBoardFound": "Không tìm thấy bảng!",
+    "darkMode": "Chế độ tối",
+    "language": "Ngôn ngữ",
+    "searchBoards": "Tìm kiếm bảng..."
   },
   "profileMenu": {
     "accountSettings": "Cài đặt tài khoản",
@@ -133,7 +136,9 @@
     "shortcuts": "Phím tắt (?)",
     "logout": "Đăng xuất",
     "logoutTitle": "Đăng xuất khỏi tài khoản?",
-    "logoutSuccess": "Đăng xuất thành công!"
+    "logoutSuccess": "Đăng xuất thành công!",
+    "logoutConfirmTitle": "Bạn có chắc muốn đăng xuất?",
+    "guidedTour": "Hướng dẫn sử dụng"
   },
   "boards": {
     "sidebarMenu": "Danh mục",
@@ -438,7 +443,9 @@
     "accepted": "Đã chấp nhận",
     "rejected": "Đã từ chối",
     "assignedCardFallback": "thẻ được giao",
-    "onBoardSuffix": " trong bảng {{board}}"
+    "onBoardSuffix": " trong bảng {{board}}",
+    "empty": "Bạn chưa có thông báo nào.",
+    "invitedToBoard": "đã mời bạn vào bảng"
   },
   "boardBar": {
     "closeBoardTitle": "Đóng bảng?",
@@ -465,7 +472,8 @@
     "keyword": "Từ khóa",
     "onlyMyCards": "Chỉ thẻ của tôi",
     "onlineNow": "Đang trực tuyến",
-    "copyTo": "SAO CHÉP ĐẾN..."
+    "copyTo": "SAO CHÉP ĐẾN...",
+    "options": "Tùy chọn bảng"
   },
   "background": {
     "photos": "Ảnh",
@@ -781,7 +789,14 @@
     "startFocus": "Bắt đầu Focus",
     "startFocusHint": "Tập trung làm nhiệm vụ này với đồng hồ Focus",
     "nextDayHint": "Kết thúc vào ngày hôm sau (+1 ngày)",
-    "scheduledSuccess": "Đã lên lịch thành công!"
+    "scheduledSuccess": "Đã lên lịch thành công!",
+    "scheduledLabel": "Lịch đã xếp",
+    "deleteSeriesTitle": "Xóa chuỗi lịch lặp?",
+    "deleteSeriesDesc": "Tất cả các buổi lặp cùng tiêu đề và khung giờ này sẽ bị xóa.",
+    "deleteWeek": "Xóa cả tuần",
+    "startDateLabel": "Ngày bắt đầu",
+    "endDateLabel": "Ngày kết thúc",
+    "wholeWeek": "Lên lịch cả tuần"
   },
   "focusPage": {
     "title": "Trang tập trung",

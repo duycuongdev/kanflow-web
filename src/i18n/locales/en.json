@@ -121,7 +121,10 @@
     "searchBoard": "Search boards",
     "notifications": "Notifications",
     "typeToSearchBoard": "Type to search board...",
-    "noBoardFound": "No board found!"
+    "noBoardFound": "No board found!",
+    "darkMode": "Dark mode",
+    "language": "Language",
+    "searchBoards": "Search boards..."
   },
   "profileMenu": {
     "accountSettings": "Account settings",
@@ -133,7 +136,9 @@
     "shortcuts": "Shortcuts (?)",
     "logout": "Logout",
     "logoutTitle": "Log out of your account?",
-    "logoutSuccess": "Logged out successfully!"
+    "logoutSuccess": "Logged out successfully!",
+    "logoutConfirmTitle": "Are you sure you want to log out?",
+    "guidedTour": "Product tour"
   },
   "boards": {
     "sidebarMenu": "Menu",
@@ -438,7 +443,9 @@
     "accepted": "Accepted",
     "rejected": "Rejected",
     "assignedCardFallback": "assigned card",
-    "onBoardSuffix": " on {{board}}"
+    "onBoardSuffix": " on {{board}}",
+    "empty": "No notifications yet.",
+    "invitedToBoard": "invited you to board"
   },
   "boardBar": {
     "closeBoardTitle": "Close board?",
@@ -465,7 +472,8 @@
     "keyword": "Keyword",
     "onlyMyCards": "Only my cards",
     "onlineNow": "Online now",
-    "copyTo": "COPY TO..."
+    "copyTo": "COPY TO...",
+    "options": "Board options"
   },
   "background": {
     "photos": "Photos",
@@ -781,7 +789,14 @@
     "startFocus": "Start Focus",
     "startFocusHint": "Focus on this task with Focus Timer",
     "nextDayHint": "Ends on the next day (+1 day)",
-    "scheduledSuccess": "Scheduled successfully!"
+    "scheduledSuccess": "Scheduled successfully!",
+    "scheduledLabel": "Scheduled",
+    "deleteSeriesTitle": "Delete recurring series?",
+    "deleteSeriesDesc": "All recurring events with the same title and time slot will be deleted.",
+    "deleteWeek": "Delete whole week",
+    "startDateLabel": "Start date",
+    "endDateLabel": "End date",
+    "wholeWeek": "Schedule whole week"
   },
   "focusPage": {
     "title": "Focus",
