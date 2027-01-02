@@ -196,7 +196,10 @@ const theme = extendTheme({
         },
         paper: {
           borderRadius: 8,
-          overflow: 'hidden',
+          maxHeight: 'min(320px, 60dvh)',
+          overflowX: 'hidden',
+          overflowY: 'auto',
+          WebkitOverflowScrolling: 'touch',
           '& .MuiDivider-root': {
             marginTop: '0 !important',
             marginBottom: '0 !important'
