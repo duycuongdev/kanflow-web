@@ -734,6 +734,11 @@
     },
     "sessionsUnit": "phiên",
     "usersUnit": "người dùng",
+    "timingMode": {
+      "countdown": "Đếm ngược",
+      "stopwatch": "Bấm giờ"
+    },
+    "stopwatchHint": "Tự do bấm giờ và dừng bất cứ lúc nào. Phiên ≥ 1 phút sẽ tự lưu vào bảng xếp hạng.",
     "leaderboard": "Bảng xếp hạng tập trung",
     "leaderboardEmpty": "Chưa có ai tập trung trong kỳ này. Bắt đầu ngay để dẫn đầu nhé!",
     "you": "bạn"

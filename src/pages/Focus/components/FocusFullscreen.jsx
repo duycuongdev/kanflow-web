@@ -41,12 +41,15 @@ export default function FocusFullscreen({
   const ringCircumference = 2 * Math.PI * ringRadius
 
   const hasChecklists = (cardChecklists || []).length > 0
-  const isBreak = timerState.mode !== 'focus'
-  const phaseLabel = plan.active
-    ? (isBreak
-      ? t(`focusTimer.mode.${modeConfig.label}`)
-      : t('focusPage.roundOf', { round: plan.round, repeats: plan.repeats }))
-    : t(`focusTimer.mode.${modeConfig.label}`)
+  const isStopwatch = timerState.timingMode === 'stopwatch'
+  const isBreak = !isStopwatch && timerState.mode !== 'focus'
+  const phaseLabel = isStopwatch
+    ? t('focusTimer.timingMode.stopwatch', 'Stopwatch')
+    : (plan.active
+      ? (isBreak
+        ? t(`focusTimer.mode.${modeConfig.label}`)
+        : t('focusPage.roundOf', { round: plan.round, repeats: plan.repeats }))
+      : t(`focusTimer.mode.${modeConfig.label}`))
 
   return (
     <motion.div

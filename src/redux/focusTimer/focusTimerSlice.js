@@ -56,7 +56,10 @@ const initialState = {
   // Hàng đợi thẻ tập trung trong phiên: [{ id, cardId, boardId, cardTitle, boardTitle, isCompleted, completedAt }]
   taskQueue: [],
   // Chuỗi lặp: tập trung focusMinutes' × repeats lượt, nghỉ breakMode giữa các lượt
-  plan: { active: false, focusMinutes: 25, repeats: 4, breakMode: 'short', round: 1, phase: 'idle' }
+  plan: { active: false, focusMinutes: 25, repeats: 4, breakMode: 'short', round: 1, phase: 'idle' },
+  // Kiểu tính giờ: 'countdown' (đếm ngược Pomodoro) | 'stopwatch' (bấm giờ tự do)
+  timingMode: 'countdown',
+  stopwatchActive: false
 }
 
 const timerSlice = createSlice({
@@ -109,9 +112,9 @@ const timerSlice = createSlice({
         state.task = { cardId: null, boardId: null, title: null }
       }
 
-      // Sau hydrate: nếu đang idle ở mode Focus, vòng đếm phản ánh đúng cấu hình chuỗi đã lưu
+      // Sau hydrate: nếu đang idle ở mode Focus (countdown), vòng đếm phản ánh đúng cấu hình chuỗi đã lưu
       // (tránh lệch giữa vòng đếm và form "Chế độ lặp" trên trang Focus)
-      if (!state.plan?.active && !state.isRunning && state.mode === 'focus') {
+      if (state.timingMode !== 'stopwatch' && !state.plan?.active && !state.isRunning && state.mode === 'focus') {
         const minutes = Math.min(180, Math.max(1, Number(state.plan?.focusMinutes) || 1))
         state.customMinutes = minutes
         state.durationMs = minutes * 60 * 1000
@@ -122,11 +125,28 @@ const timerSlice = createSlice({
       state.hydrated = true
     },
 
+    setTimingMode: (state, action) => {
+      const next = action.payload === 'stopwatch' ? 'stopwatch' : 'countdown'
+      if (state.isRunning || state.plan?.active || state.stopwatchActive) return
+      state.timingMode = next
+      state.mode = 'focus'
+      state.endAt = null
+      state.segStartAt = null
+      state.focusedMs = 0
+      state.stopwatchActive = false
+    },
+
     startFocusTimer: (state, action) => {
       const now = action.payload?.now ?? Date.now()
       state.isRunning = true
-      state.endAt = now + state.remainingMs
       state.segStartAt = now
+      if (state.timingMode === 'stopwatch') {
+        state.mode = 'focus'
+        state.endAt = null
+        state.stopwatchActive = true
+      } else {
+        state.endAt = now + state.remainingMs
+      }
     },
 
     pauseFocusTimer: (state, action) => {
@@ -148,6 +168,7 @@ const timerSlice = createSlice({
       state.endAt = null
       state.segStartAt = null
       state.focusedMs = 0
+      state.stopwatchActive = false
       state.remainingMs = state.durationMs
     },
 
@@ -533,6 +554,7 @@ export const {
   resetFocusTimer,
   switchTimerMode,
   setCustomMinutes,
+  setTimingMode,
   applyCompleted,
   toggleQueueCardCompleted,
   incrementPomodoro,

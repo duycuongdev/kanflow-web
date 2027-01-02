@@ -734,6 +734,11 @@
     },
     "sessionsUnit": "sessions",
     "usersUnit": "users",
+    "timingMode": {
+      "countdown": "Countdown",
+      "stopwatch": "Stopwatch"
+    },
+    "stopwatchHint": "Count up freely and stop anytime. Sessions ≥ 1 minute are saved to the leaderboard.",
     "leaderboard": "Focus leaderboard",
     "leaderboardEmpty": "Nobody has focused in this period yet. Start now to lead the board!",
     "you": "you"

@@ -41,11 +41,13 @@ import {
   selectFocusTimerState,
   selectFocusPlan,
   selectFocusTask,
+  startFocusTimer,
   pauseFocusTimer,
   stopFocusSession,
   resetFocusTimer,
   switchTimerMode,
   setCustomMinutes,
+  setTimingMode,
   startFocusPlan,
   selectFocusQueue,
   addCardToQueue,
@@ -378,35 +380,52 @@ export default function Focus() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated])
 
+  const isStopwatch = timerState.timingMode === 'stopwatch'
+  const stopwatchElapsedMs = isStopwatch
+    ? (timerState.focusedMs || 0) + (timerState.isRunning && timerState.segStartAt ? Math.max(0, now - timerState.segStartAt) : 0)
+    : 0
+
   const remainingMs = timerState.isRunning && timerState.endAt
     ? Math.max(0, timerState.endAt - now)
     : timerState.remainingMs
 
-  // Khi idle ở mode Focus: vòng đếm luôn phản ánh đúng cấu hình chuỗi (plan form là nguồn chuẩn)
+  const displayMs = isStopwatch ? stopwatchElapsedMs : remainingMs
+
+  // Khi idle ở mode Focus (countdown): vòng đếm luôn phản ánh đúng cấu hình chuỗi (plan form là nguồn chuẩn)
   useEffect(() => {
-    if (!hydrated) return
+    if (!hydrated || isStopwatch) return
     if (!plan.active && !timerState.isRunning && timerState.mode === 'focus') {
       dispatch(setCustomMinutes(plan.focusMinutes))
     }
-  }, [hydrated, plan.focusMinutes, plan.active, timerState.isRunning, timerState.mode, dispatch])
+  }, [hydrated, isStopwatch, plan.focusMinutes, plan.active, timerState.isRunning, timerState.mode, dispatch])
 
-  // Phiên đang diễn ra (đang chạy / nghỉ trong chuỗi / tạm dừng giữa chừng) -> toàn màn hình
-  const sessionActive = timerState.isRunning || plan.active || remainingMs !== timerState.durationMs
+  // Phiên đang diễn ra (đang chạy / nghỉ trong chuỗi / tạm dừng giữa chừng / stopwatch active) -> toàn màn hình
+  const sessionActive = isStopwatch
+    ? (timerState.isRunning || Boolean(timerState.stopwatchActive))
+    : (timerState.isRunning || plan.active || remainingMs !== timerState.durationMs)
 
   const modeConfig = TIMER_MODES[timerState.mode]
   const isBreak = timerState.mode !== 'focus'
-  const phaseLabel = plan.active
-    ? (isBreak
-      ? t(`focusTimer.mode.${modeConfig.label}`)
-      : t('focusPage.roundOf', { round: plan.round, repeats: plan.repeats }))
-    : t(`focusTimer.mode.${modeConfig.label}`)
-  const progress = timerState.durationMs > 0 ? 1 - remainingMs / timerState.durationMs : 0
+  const phaseLabel = isStopwatch
+    ? t('focusTimer.timingMode.stopwatch', 'Stopwatch')
+    : (plan.active
+      ? (isBreak
+        ? t(`focusTimer.mode.${modeConfig.label}`)
+        : t('focusPage.roundOf', { round: plan.round, repeats: plan.repeats }))
+      : t(`focusTimer.mode.${modeConfig.label}`))
+  const progress = isStopwatch
+    ? (stopwatchElapsedMs % 60000) / 60000
+    : (timerState.durationMs > 0 ? 1 - remainingMs / timerState.durationMs : 0)
   const ringStroke = 10
   const ringRadius = (200 - ringStroke) / 2
   const ringCircumference = 2 * Math.PI * ringRadius
 
   const handleStartPlan = () => {
     unlockFocusAudio()
+    if (isStopwatch) {
+      dispatch(startFocusTimer({ now: Date.now() }))
+      return
+    }
     dispatch(startFocusPlan({ focusMinutes: Math.max(1, Number(focusMinutes) || 1), repeats: Math.max(1, Number(repeats) || 1), breakMode }))
   }
   const handleStartWithPlan = handleStartPlan
@@ -437,8 +456,39 @@ export default function Focus() {
             bgcolor: (themeBg) => themeBg.palette.mode === 'dark' ? '#101828' : '#fff',
             boxShadow: (themeBg) => themeBg.palette.mode === 'dark' ? '0 2px 12px rgba(0, 0, 0, 0.35)' : '0 1px 3px rgba(15, 23, 42, 0.06)'
           }}>
+            {/* Chọn kiểu tính giờ (bên ngoài; khóa khi vào fullscreen) */}
+            <ToggleButtonGroup
+              fullWidth
+              exclusive
+              size='small'
+              value={isStopwatch ? 'stopwatch' : 'countdown'}
+              onChange={(_e, val) => val && dispatch(setTimingMode(val))}
+              disabled={sessionActive}
+              sx={{
+                mb: 1.5,
+                gap: 1,
+                '& .MuiToggleButtonGroup-grouped': {
+                  borderRadius: '6px !important',
+                  border: '1px solid',
+                  borderColor: 'divider',
+                  textTransform: 'none',
+                  fontWeight: 600,
+                  py: 0.65,
+                  '&.Mui-selected': {
+                    bgcolor: 'rgba(0, 82, 204, 0.12)',
+                    color: '#0052cc',
+                    borderColor: 'rgba(0, 82, 204, 0.45)',
+                    '&:hover': { bgcolor: 'rgba(0, 82, 204, 0.18)' }
+                  }
+                }
+              }}
+            >
+              <ToggleButton value='countdown'>{t('focusTimer.timingMode.countdown', 'Countdown')}</ToggleButton>
+              <ToggleButton value='stopwatch'>{t('focusTimer.timingMode.stopwatch', 'Stopwatch')}</ToggleButton>
+            </ToggleButtonGroup>
+
             {/* Vòng lặp đang chạy */}
-            {plan.active && (
+            {!isStopwatch && plan.active && (
               <Box sx={{ display: 'flex', gap: 0.75, mb: 2, flexWrap: 'wrap', justifyContent: 'center' }}>
                 {Array.from({ length: plan.repeats }, (_, i) => {
                   const roundNo = i + 1
@@ -485,7 +535,7 @@ export default function Focus() {
                 alignItems: 'center', justifyContent: 'center', gap: 0.5
               }}>
                 <Typography sx={{ fontSize: '2.5rem', fontWeight: 800, letterSpacing: 1, color: 'text.primary', lineHeight: 1 }}>
-                  {formatCountdown(remainingMs)}
+                  {formatCountdown(displayMs)}
                 </Typography>
                 <Typography sx={{ color: 'text.secondary', fontWeight: 600, fontSize: '0.9rem' }}>
                   {phaseLabel}
@@ -567,73 +617,79 @@ export default function Focus() {
             {/* Tổng focus hôm nay */}
             <Divider sx={{ my: 2.5, alignSelf: 'stretch' }} />
 
-            {/* Cấu hình chuỗi lặp (Repeat plan) */}
-            <Box sx={{ alignSelf: 'stretch', width: '100%' }}>
-              <Typography sx={{ fontWeight: 700, mb: 1.5, display: 'flex', alignItems: 'center', gap: 1 }}>
-                <TimerRoundedIcon sx={{ fontSize: 18, color: '#0052cc' }} />
-                {t('focusPage.planSection')}
+            {/* Cấu hình chuỗi lặp (chỉ hiện ở chế độ Đếm ngược) */}
+            {isStopwatch ? (
+              <Typography variant='body2' sx={{ color: 'text.secondary', textAlign: 'center', fontSize: '0.84rem', px: 1 }}>
+                {t('focusTimer.stopwatchHint', 'Count up freely and stop anytime. Sessions ≥ 1 minute are saved to the leaderboard.')}
               </Typography>
-              <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'flex-end', mb: 1.5 }}>
-                <TextField
-                  type='number'
-                  size='small'
-                  label={t('focusPage.focusMinutes')}
-                  value={focusMinutes}
-                  disabled={plan.active}
-                  onChange={(e) => {
-                    setFocusMinutes(e.target.value)
-                    dispatch(setCustomMinutes(e.target.value))
-                    if (!timerState.isRunning && timerState.mode !== 'focus') {
-                      dispatch(switchTimerMode('focus'))
-                    }
-                  }}
-                  InputProps={{ inputProps: { min: 1, max: 180 } }}
-                  sx={{ width: 130, '& input': { textAlign: 'center' } }}
-                />
-                <TextField
-                  type='number'
-                  size='small'
-                  label={t('focusPage.repeats')}
-                  value={repeats}
-                  disabled={plan.active}
-                  onChange={(e) => setRepeats(e.target.value)}
-                  InputProps={{ inputProps: { min: 1, max: 12 } }}
-                  sx={{ width: 120, '& input': { textAlign: 'center' } }}
-                />
-                <Box sx={{ width: '100%' }}>
-                  <Typography variant='caption' sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
-                    {t('focusPage.breakMode')}
-                  </Typography>
-                  <ToggleButtonGroup
-                    fullWidth
-                    value={breakMode}
-                    exclusive
-                    onChange={(e, v) => v && setBreakMode(v)}
+            ) : (
+              <Box sx={{ alignSelf: 'stretch', width: '100%' }}>
+                <Typography sx={{ fontWeight: 700, mb: 1.5, display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <TimerRoundedIcon sx={{ fontSize: 18, color: '#0052cc' }} />
+                  {t('focusPage.planSection')}
+                </Typography>
+                <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'flex-end', mb: 1.5 }}>
+                  <TextField
+                    type='number'
                     size='small'
+                    label={t('focusPage.focusMinutes')}
+                    value={focusMinutes}
                     disabled={plan.active}
-                    sx={{
-                      gap: 1.5,
-                      '& .MuiToggleButtonGroup-grouped': {
-                        borderRadius: '5px !important',
-                        border: '1px solid',
-                        borderColor: 'divider',
-                        textTransform: 'none',
-                        fontWeight: 600,
-                        '&.Mui-selected': {
-                          bgcolor: 'rgba(0, 82, 204, 0.12)',
-                          color: '#0052cc',
-                          borderColor: 'rgba(0, 82, 204, 0.45)',
-                          '&:hover': { bgcolor: 'rgba(0, 82, 204, 0.18)' }
-                        }
+                    onChange={(e) => {
+                      setFocusMinutes(e.target.value)
+                      dispatch(setCustomMinutes(e.target.value))
+                      if (!timerState.isRunning && timerState.mode !== 'focus') {
+                        dispatch(switchTimerMode('focus'))
                       }
                     }}
-                  >
-                    <ToggleButton value='short'>{t('focusPage.breakShort')}</ToggleButton>
-                    <ToggleButton value='long'>{t('focusPage.breakLong')}</ToggleButton>
-                  </ToggleButtonGroup>
+                    InputProps={{ inputProps: { min: 1, max: 180 } }}
+                    sx={{ width: 130, '& input': { textAlign: 'center' } }}
+                  />
+                  <TextField
+                    type='number'
+                    size='small'
+                    label={t('focusPage.repeats')}
+                    value={repeats}
+                    disabled={plan.active}
+                    onChange={(e) => setRepeats(e.target.value)}
+                    InputProps={{ inputProps: { min: 1, max: 12 } }}
+                    sx={{ width: 120, '& input': { textAlign: 'center' } }}
+                  />
+                  <Box sx={{ width: '100%' }}>
+                    <Typography variant='caption' sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
+                      {t('focusPage.breakMode')}
+                    </Typography>
+                    <ToggleButtonGroup
+                      fullWidth
+                      value={breakMode}
+                      exclusive
+                      onChange={(e, v) => v && setBreakMode(v)}
+                      size='small'
+                      disabled={plan.active}
+                      sx={{
+                        gap: 1.5,
+                        '& .MuiToggleButtonGroup-grouped': {
+                          borderRadius: '5px !important',
+                          border: '1px solid',
+                          borderColor: 'divider',
+                          textTransform: 'none',
+                          fontWeight: 600,
+                          '&.Mui-selected': {
+                            bgcolor: 'rgba(0, 82, 204, 0.12)',
+                            color: '#0052cc',
+                            borderColor: 'rgba(0, 82, 204, 0.45)',
+                            '&:hover': { bgcolor: 'rgba(0, 82, 204, 0.18)' }
+                          }
+                        }
+                      }}
+                    >
+                      <ToggleButton value='short'>{t('focusPage.breakShort')}</ToggleButton>
+                      <ToggleButton value='long'>{t('focusPage.breakLong')}</ToggleButton>
+                    </ToggleButtonGroup>
+                  </Box>
                 </Box>
               </Box>
-            </Box>
+            )}
 
             <Divider sx={{ my: 2, alignSelf: 'stretch' }} />
 
@@ -701,7 +757,7 @@ export default function Focus() {
             focusTask={focusTask}
             taskQueue={taskQueue}
             onCompleteActiveCard={handleCompleteActiveCard}
-            remainingMs={remainingMs}
+            remainingMs={displayMs}
             modeConfig={modeConfig}
             progress={progress}
             cardChecklists={activeCardData?.checklists || []}
