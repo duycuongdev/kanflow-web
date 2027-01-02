@@ -30,8 +30,12 @@ function ResponsivePopover({
         onClose={onClose}
         onOpen={() => {}}
         disableSwipeToOpen
-        ModalProps={{ keepMounted: false }}
-        sx={{ zIndex: 1400 }}
+        ModalProps={{
+          keepMounted: false,
+          disableEnforceFocus: true,
+          disableRestoreFocus: true
+        }}
+        sx={{ zIndex: 1350 }}
         PaperProps={{
           sx: {
             borderTopLeftRadius: '20px',

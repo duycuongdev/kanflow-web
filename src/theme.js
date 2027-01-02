@@ -187,6 +187,9 @@ const theme = extendTheme({
     },
     MuiMenu: {
       styleOverrides: {
+        root: {
+          zIndex: 1500
+        },
         list: {
           paddingTop: 0,
           paddingBottom: 0
